@@ -530,7 +530,7 @@
     .act-list { display: flex; flex-direction: column; }
     .act-row {
       display: flex; align-items: center; justify-content: space-between; gap: 14px;
-      padding: 12px 0; border-top: 1px solid var(--surface-well);
+      padding: 15px 0; border-top: 1px solid var(--surface-well);
     }
     .act-row:first-child { border-top: none; padding-top: 0; }
     .act-row:last-child { padding-bottom: 0; }
@@ -930,11 +930,8 @@
         <!-- LEFT COLUMN: MOTOR JOG DECK + AKTUATOR -->
         <div class="ctrl-col">
           <div class="bento-card" style="padding:22px 24px;display:flex;flex-direction:column;gap:16px;">
-            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
-              <div>
-                <h2 class="ctrl-title">Kontrol Motor Katrol</h2>
-                <p class="ctrl-sub">Tahan tombol Jog untuk menggerakkan katrol JGY-370 (BTS7960) saat kalibrasi tali.</p>
-              </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <h2 class="ctrl-title">Kontrol Motor Katrol</h2>
               <span id="cal-home-chip" class="meta-pill mono" style="flex-shrink:0;">HOME: OFF</span>
             </div>
 
@@ -973,10 +970,7 @@
           <div class="bento-card" style="padding:20px 24px;flex:1;display:flex;flex-direction:column;justify-content:center;">
             <div class="act-list">
               <div class="act-row">
-                <div>
-                  <p style="font-size:13px;font-weight:700;color:var(--ink);margin:0;">Aerator 5V (D33) &amp; Motor Getar (D23)</p>
-                  <p style="font-size:11.5px;color:var(--ink-muted);margin:2px 0 0;">Menyala otomatis saat aktif / simulasi</p>
-                </div>
+                <p style="font-size:13px;font-weight:700;color:var(--ink);margin:0;">Simulasi Getaran Gempa</p>
                 <div style="background:#F1F5F9;padding:4px;border-radius:9999px;display:inline-flex;gap:4px;">
                   <button id="cal-relay-on" onclick="sendCmd('relay_on')" aria-pressed="true" class="seg-btn is-on" style="min-height:30px;padding:4px 14px;font-size:11px;">Nyalakan</button>
                   <button id="cal-relay-off" onclick="sendCmd('relay_off')" aria-pressed="false" class="seg-btn" style="min-height:30px;padding:4px 14px;font-size:11px;">Matikan</button>
@@ -984,18 +978,12 @@
               </div>
 
               <div class="act-row">
-                <div>
-                  <p style="font-size:13px;font-weight:700;color:var(--ink);margin:0;">Buzzer Alarm (GPIO 5)</p>
-                  <p style="font-size:11.5px;color:var(--ink-muted);margin:2px 0 0;">Uji bunyi pola peringatan 5 detik</p>
-                </div>
+                <p style="font-size:13px;font-weight:700;color:var(--ink);margin:0;">Buzzer</p>
                 <button onclick="sendCmd('buzzer_toggle')" id="cal-buzzer-btn" aria-pressed="false" class="act-pill-btn">Test Buzzer</button>
               </div>
 
               <div class="act-row">
-                <div>
-                  <p style="font-size:13px;font-weight:700;color:var(--ink);margin:0;">Auto-Homing Pasca Simulasi</p>
-                  <p style="font-size:11.5px;color:var(--ink-muted);margin:2px 0 0;">Kembali ke sensor D4 setelah simulasi selesai</p>
-                </div>
+                <p style="font-size:13px;font-weight:700;color:var(--ink);margin:0;">Auto-Homing Pasca Simulasi</p>
                 <button onclick="sendCmd('auto_home_toggle')" id="cal-autohome-btn" aria-pressed="false" class="act-pill-btn">OFF</button>
               </div>
             </div>
@@ -1031,7 +1019,6 @@
           <div class="bento-card" style="padding:24px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:18px;">
             <div>
               <h2 class="ctrl-title">Kalibrasi Mekanik &amp; Tangki</h2>
-              <p class="ctrl-sub">Parameter tersimpan permanen di memori flash NVS ESP32.</p>
 
               <div style="display:flex;flex-direction:column;gap:16px;margin-top:20px;">
                 <div>
@@ -1040,7 +1027,6 @@
                     <input id="inp-mspercm" type="number" step="5" value="320" class="cal-input" />
                     <span class="field-unit mono">ms / cm</span>
                   </div>
-                  <p class="field-hint">Durasi putaran motor untuk mengangkat papan sejauh 1 cm.</p>
                 </div>
 
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
@@ -1075,10 +1061,7 @@
     <div id="view-Data Record" class="tab-view hidden">
       <div class="bento-card" style="padding:28px;flex:1;display:flex;flex-direction:column;">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;">
-          <div>
-            <h2 style="font-size:20px;font-weight:700;color:var(--ink);margin:0;">Rekaman Data Sensor (Live Log)</h2>
-            <p style="font-size:12.5px;color:var(--ink-muted);margin:3px 0 0;">Menyimpan 50 pembacaan terbaru untuk dokumentasi &amp; ekspor CSV.</p>
-          </div>
+          <h2 style="font-size:20px;font-weight:700;color:var(--ink);margin:0;">Rekaman Data Sensor (Live Log)</h2>
           <button onclick="exportCSV()" class="btn-primary">Download CSV</button>
         </div>
         <div style="overflow:auto;flex:1;min-height:380px;max-height:430px;border:1px solid #E2E8F0;border-radius:18px;">
