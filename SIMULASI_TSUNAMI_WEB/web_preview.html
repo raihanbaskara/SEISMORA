@@ -981,12 +981,12 @@
                   <button id="btn-small" onclick="sendCmd('small')" class="mode-btn">
                     <span style="font-size:9.5px;font-weight:700;color:var(--teal);">WASPADA</span>
                     <span style="font-size:13px;">Kecil</span>
-                    <span class="kpi-num" style="font-size:10.5px;color:var(--ink-muted);">8 cm</span>
+                    <span class="kpi-num" style="font-size:10.5px;color:var(--ink-muted);">5 cm</span>
                   </button>
                   <button id="btn-medium" onclick="sendCmd('medium')" class="mode-btn">
                     <span style="font-size:9.5px;font-weight:700;color:var(--amber);">BAHAYA</span>
                     <span style="font-size:13px;">Sedang</span>
-                    <span class="kpi-num" style="font-size:10.5px;color:var(--ink-muted);">12 cm</span>
+                    <span class="kpi-num" style="font-size:10.5px;color:var(--ink-muted);">10 cm</span>
                   </button>
                   <button id="btn-large" onclick="sendCmd('large')" class="mode-btn">
                     <span style="font-size:9.5px;font-weight:700;color:var(--crimson);">DARURAT</span>
@@ -1199,12 +1199,12 @@
                 </div>
                 <div class="cal-est-grid">
                   <div class="cal-est-chip">
-                    <span class="cal-est-lbl">Kecil (8 cm)</span>
-                    <span id="est-small" class="cal-est-val mono">2.6 s</span>
+                    <span class="cal-est-lbl">Kecil (5 cm)</span>
+                    <span id="est-small" class="cal-est-val mono">1.6 s</span>
                   </div>
                   <div class="cal-est-chip">
-                    <span class="cal-est-lbl">Sedang (12 cm)</span>
-                    <span id="est-medium" class="cal-est-val mono">3.8 s</span>
+                    <span class="cal-est-lbl">Sedang (10 cm)</span>
+                    <span id="est-medium" class="cal-est-val mono">3.2 s</span>
                   </div>
                   <div class="cal-est-chip">
                     <span class="cal-est-lbl">Besar (15 cm)</span>
@@ -1822,7 +1822,7 @@
         }, 1200);
       } else if (action === 'small' || action === 'medium' || action === 'large') {
         if (mock.state !== 'READY') { showToast('Tekan RESET dulu sampai HOME!'); return; }
-        const map = { small: ['KECIL', 8, 'WASPADA'], medium: ['SEDANG', 12, 'BAHAYA'], large: ['BESAR', 15, 'SANGAT BAHAYA'] };
+        const map = { small: ['KECIL', 5, 'WASPADA'], medium: ['SEDANG', 10, 'BAHAYA'], large: ['BESAR', 15, 'SANGAT BAHAYA'] };
         const [mName, target, sev] = map[action];
         mock.state = 'MOVING_UP'; mock.mode = mName; mock.warning = sev; mock.relayOn = true; mock.homeActive = false;
         showToast(`Mode ${mName} (${target} cm) dimulai!`);
@@ -1865,8 +1865,8 @@
       const smallEl = document.getElementById('est-small');
       const medEl = document.getElementById('est-medium');
       const largeEl = document.getElementById('est-large');
-      if (smallEl) smallEl.textContent = `${((8 * ms) / 1000).toFixed(1)} s`;
-      if (medEl) medEl.textContent = `${((12 * ms) / 1000).toFixed(1)} s`;
+      if (smallEl) smallEl.textContent = `${((5 * ms) / 1000).toFixed(1)} s`;
+      if (medEl) medEl.textContent = `${((10 * ms) / 1000).toFixed(1)} s`;
       if (largeEl) largeEl.textContent = `${((15 * ms) / 1000).toFixed(1)} s`;
 
       const clearance = emp - mx;

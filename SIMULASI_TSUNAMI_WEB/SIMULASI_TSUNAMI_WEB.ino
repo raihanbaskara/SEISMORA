@@ -431,7 +431,7 @@ void startHoming() {
 
 void startMode(int m) {
   if (runState != READY) return;
-  float target = (m == 1) ? 8.0f : (m == 2) ? 12.0f : 15.0f;
+  float target = (m == 1) ? 5.0f : (m == 2) ? 10.0f : 15.0f;
   activeMode = (m == 1) ? "KECIL" : (m == 2) ? "SEDANG" : "BESAR";
   activeWarning = severityFor(m);
   temporaryWarning = "";
@@ -450,7 +450,7 @@ void startMode(int m) {
 void finishUp() {
   motorStop();
   runState = SIMULATION_ACTIVE;
-  unsigned long alarm = (activeMode == "KECIL") ? 10000UL : (activeMode == "SEDANG") ? 20000UL : 60000UL;
+  unsigned long alarm = (activeMode == "KECIL") ? 5000UL : (activeMode == "SEDANG") ? 10000UL : 15000UL;
   startBuzzer(alarm);
 }
 
