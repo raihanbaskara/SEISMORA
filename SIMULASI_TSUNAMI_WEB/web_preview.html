@@ -291,13 +291,13 @@
     .chart-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .sensor-pill-btn {
       background: var(--surface-well); border: 1px solid rgba(15, 23, 42, 0.07); border-radius: 9999px;
-      padding: 5px 12px; font-size: 10.5px; font-weight: 600; color: var(--ink);
+      padding: 5px 11px; font-size: 10.5px; font-weight: 600; color: var(--ink);
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-      display: inline-flex; align-items: center; gap: 5px;
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
       cursor: pointer; font-family: inherit;
     }
     .dropdown-menu {
-      position: absolute; left: 0; top: 32px; width: 164px;
+      position: absolute; left: 0; top: 32px; min-width: 188px;
       background: #FFFFFF; border-radius: 16px;
       box-shadow: 0 14px 28px rgba(15, 23, 42, 0.12);
       border: 1px solid rgba(15, 23, 42, 0.06); padding: 6px; z-index: 30;
@@ -578,17 +578,6 @@
       border-color: rgba(14, 124, 134, 0.30);
       color: #0B5F68;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 8px rgba(14, 124, 134, 0.08);
-    }
-
-    @keyframes pulseSonar {
-      0% { transform: scale(1); opacity: 0.65; }
-      75%, 100% { transform: scale(2.2); opacity: 0; }
-    }
-    .live-dot-wrap { position: relative; width: 8px; height: 8px; display: inline-flex; align-items: center; justify-content: center; }
-    .live-dot-core { width: 7px; height: 7px; border-radius: 9999px; background: var(--emerald); position: relative; z-index: 2; }
-    .live-dot-ring {
-      position: absolute; inset: 0; border-radius: 9999px; background: var(--emerald);
-      animation: pulseSonar 2.2s cubic-bezier(0.32, 0.72, 0, 1) infinite;
     }
 
     .cal-live-card {
@@ -881,8 +870,8 @@
               <g transform="translate(232, 408)"><circle r="8.5" fill="url(#bubbleGrad)" stroke="#0E445A" stroke-width="0.9" /></g>
             </svg>
 
-            <div class="float-metric-card" style="top:25%;left:1%;min-width:116px;">
-              <p class="float-lbl">Getaran</p>
+            <div class="float-metric-card" style="top:25%;left:1%;min-width:126px;">
+              <p class="float-lbl">Frekuensi Getaran</p>
               <p id="hero-vib" class="float-val">0.0 Hz</p>
             </div>
 
@@ -936,7 +925,7 @@
                     </button>
                     <div id="sensor-dropdown-menu" class="dropdown-menu hidden">
                       <button onclick="selectSensor('water')" class="dropdown-item">Tinggi Air (cm)</button>
-                      <button onclick="selectSensor('vib')" class="dropdown-item">Getaran (Hz)</button>
+                      <button onclick="selectSensor('vib')" class="dropdown-item">Frekuensi Getaran (Hz)</button>
                       <button onclick="selectSensor('dist')" class="dropdown-item">Jarak HC-SR04 (cm)</button>
                     </div>
                   </div>
@@ -1145,10 +1134,7 @@
         <div class="ctrl-col">
           <div class="cal-live-card stagger-3">
             <div style="display:flex;align-items:center;justify-content:space-between;">
-              <div style="display:flex;align-items:center;gap:9px;">
-                <span class="live-dot-wrap" aria-hidden="true"><span class="live-dot-ring"></span><span class="live-dot-core"></span></span>
-                <span style="font-size:12.5px;font-weight:700;color:var(--ink);">Pembacaan Sensor Langsung</span>
-              </div>
+              <span style="font-size:12.5px;font-weight:700;color:var(--ink);">Pembacaan Sensor Langsung</span>
               <span id="cal-live-state" class="mono" style="font-size:10px;font-weight:700;color:var(--teal);background:#FFFFFF;border:1px solid rgba(14,124,134,0.18);padding:3px 10px;border-radius:9999px;box-shadow:0 2px 6px rgba(14,124,134,0.06);">NEED_HOME</span>
             </div>
             <div class="cal-kpi-grid">
@@ -1161,7 +1147,7 @@
                 <p id="cal-live-water" class="cal-kpi-val">0.0 cm</p>
               </div>
               <div class="cal-kpi-box">
-                <p class="cal-kpi-lbl">Getaran</p>
+                <p class="cal-kpi-lbl">Frekuensi Getaran</p>
                 <p id="cal-live-vib" class="cal-kpi-val">0.0 Hz</p>
               </div>
             </div>
@@ -1258,7 +1244,7 @@
           <div class="table-core">
             <table>
               <thead>
-                <tr><th>Waktu</th><th>Status / Mode</th><th>Jarak (cm)</th><th>Tinggi Air</th><th>Getaran (Hz)</th><th>HOME (D4)</th></tr>
+                <tr><th>Waktu</th><th>Status / Mode</th><th>Jarak (cm)</th><th>Tinggi Air</th><th>Frekuensi Getaran (Hz)</th><th>HOME (D4)</th></tr>
               </thead>
               <tbody id="record-tbody" class="mono"></tbody>
             </table>
@@ -1327,7 +1313,7 @@
     };
     const sensorMeta = {
       water: { label: 'Tinggi Air (cm)', prefix: 'Air : ', suffix: ' cm', max: 18.0 },
-      vib:   { label: 'Getaran (Hz)',    prefix: 'Getar : ', suffix: ' Hz', max: 15.0 },
+      vib:   { label: 'Frekuensi Getaran (Hz)', prefix: 'Frekuensi : ', suffix: ' Hz', max: 15.0 },
       dist:  { label: 'Jarak HC-SR04 (cm)', prefix: 'Jarak : ', suffix: ' cm', max: 30.0 }
     };
 
@@ -1896,7 +1882,7 @@
     }
 
     function exportCSV() {
-      const rows = ['Waktu,Status,Jarak_cm,Tinggi_Air,Getaran_Hz,HOME'];
+      const rows = ['Waktu,Status,Jarak_cm,Tinggi_Air,Frekuensi_Getaran_Hz,HOME'];
       recordLog.forEach(r => rows.push(`"${r.time}","${r.state}",${r.dist},"${r.water}",${r.vib},${r.home}`));
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' }));
