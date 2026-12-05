@@ -306,16 +306,46 @@
       background-size: 100% 25%;
       border: 1px solid rgba(15, 23, 42, 0.04);
       border-radius: 16px;
-      padding: 16px 14px 0; position: relative;
+      padding: 16px 14px 0 40px; position: relative;
       display: flex; align-items: flex-end; justify-content: space-between; gap: 4px;
       overflow: hidden;
     }
+    .chart-y-axis {
+      position: absolute; left: 8px; top: 10px; bottom: 6px; width: 28px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      pointer-events: none; z-index: 5;
+    }
+    .chart-y-lbl {
+      font-family: 'IBM Plex Mono', monospace; font-size: 9px; font-weight: 500;
+      color: var(--ink-muted); line-height: 1; text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .chart-peak-tag {
+      font-size: 10px; font-weight: 600; color: var(--ink-2);
+      background: var(--surface-well); border: 1px solid rgba(15, 23, 42, 0.06);
+      border-radius: 9999px; padding: 4px 9px; white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .chart-pause-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      height: 30px; padding: 0 11px; border-radius: 9999px;
+      border: 1px solid rgba(14, 124, 134, 0.22); background: var(--teal-soft);
+      color: #0B5F68; font-size: 10.5px; font-weight: 700; font-family: inherit;
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .chart-pause-btn:hover { background: var(--teal-tint); border-color: rgba(14, 124, 134, 0.35); }
+    .chart-pause-btn.is-paused {
+      background: #FEF3C7; color: #92400E; border-color: rgba(217, 119, 6, 0.28);
+    }
+    .chart-pause-dot { width: 6px; height: 6px; border-radius: 9999px; background: var(--emerald); }
+    .chart-pause-btn.is-paused .chart-pause-dot { background: var(--amber); }
     .chart-bar {
-      flex: 1; border-radius: 6px 6px 0 0; background-color: #CBD5E1;
+      flex: 1; border: none; padding: 0; font: inherit;
+      border-radius: 6px 6px 0 0; background-color: #CBD5E1;
       cursor: pointer; min-width: 5px;
       transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
     }
-    .chart-bar:hover { background-color: #93C5CC; }
+    .chart-bar:hover, .chart-bar:focus-visible { background-color: #93C5CC; outline: none; }
     .chart-bar.active { background-color: #389AA4; }
     .chart-tooltip {
       position: absolute; background: #FFFFFF; border-radius: 12px;
@@ -583,6 +613,24 @@
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
+    .notif-item {
+      padding: 9px 10px; border-radius: 10px;
+      background: var(--teal-soft); border: 1px solid rgba(14, 124, 134, 0.14);
+    }
+    .notif-item-title { font-weight: 700; color: var(--ink); margin: 0; font-size: 11px; }
+    .notif-item-desc { color: var(--ink-2); margin: 2px 0; font-size: 10.5px; line-height: 1.35; }
+    .notif-item-time { font-size: 9.5px; color: var(--ink-muted); }
+
+    button:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 2px solid var(--teal); outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
 
     @media (max-width: 1024px) {
       .dashboard-frame { min-height: auto; padding: 22px 24px 28px; }
@@ -610,20 +658,20 @@
       <a href="#dashboard" onclick="event.preventDefault(); switchTab('Dashboard');" class="brand">
         <svg id="wqms-logo" width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"></svg>
         <div>
-          <span class="brand-title">TSUNAMI</span>
+          <span class="brand-title">SEISMORA</span>
           <span id="conn-badge" class="brand-sub mono">CONNECTING...</span>
         </div>
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <button data-tab="Dashboard" onclick="switchTab('Dashboard')" class="nav-tab active">Dashboard</button>
-        <button data-tab="Control" onclick="switchTab('Control')" class="nav-tab">Control &amp; Cal</button>
-        <button data-tab="Data Record" onclick="switchTab('Data Record')" class="nav-tab">Data Record</button>
+        <button data-tab="Dashboard" onclick="switchTab('Dashboard')" aria-pressed="true" class="nav-tab active">Dashboard</button>
+        <button data-tab="Control" onclick="switchTab('Control')" aria-pressed="false" class="nav-tab">Control &amp; Cal</button>
+        <button data-tab="Data Record" onclick="switchTab('Data Record')" aria-pressed="false" class="nav-tab">Data Record</button>
       </nav>
 
       <div class="topbar-right">
         <button onclick="sendCmd('stop')" class="btn-stop">STOP</button>
-        <button id="notif-btn" onclick="toggleNotifications()" aria-label="Log Sistem" class="btn-icon">
+        <button id="notif-btn" onclick="toggleNotifications()" aria-label="Log Sistem" aria-expanded="false" class="btn-icon">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
             <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
@@ -755,7 +803,7 @@
                 <div style="display:flex;align-items:center;gap:8px;position:relative;">
                   <span style="font-size:11px;color:var(--ink-2);">Pilih grafik :</span>
                   <div style="position:relative;">
-                    <button id="sensor-dropdown-btn" onclick="toggleSensorMenu()" class="sensor-pill-btn">
+                    <button id="sensor-dropdown-btn" onclick="toggleSensorMenu()" aria-expanded="false" class="sensor-pill-btn">
                       <span id="selected-sensor-label">Tinggi Air (cm)</span>
                       <svg width="8" height="8" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
                     </button>
@@ -766,14 +814,26 @@
                     </div>
                   </div>
                 </div>
-                <button onclick="switchTab('Data Record')" aria-label="Buka Data Record" class="btn-icon" style="width:32px;height:32px;background:#E8F4F5;color:#0B5F68;border:1px solid rgba(14,124,134,0.22);">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="7" y1="17" x2="17" y2="7"></line><polyline points="8 7 17 7 17 16"></polyline>
-                  </svg>
-                </button>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span id="chart-peak-tag" class="chart-peak-tag mono">Peak: 0.0 cm</span>
+                  <button id="chart-pause-btn" type="button" onclick="toggleStreamPause()" aria-pressed="false" class="chart-pause-btn">
+                    <span class="chart-pause-dot"></span>
+                    <span id="chart-pause-label">Live</span>
+                  </button>
+                  <button onclick="switchTab('Data Record')" aria-label="Buka Data Record" class="btn-icon" style="width:30px;height:30px;background:#E8F4F5;color:#0B5F68;border:1px solid rgba(14,124,134,0.22);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="7" y1="17" x2="17" y2="7"></line><polyline points="8 7 17 7 17 16"></polyline>
+                    </svg>
+                  </button>
+                </div>
               </div>
 
               <div id="chart-container" class="chart-panel">
+                <div class="chart-y-axis" aria-hidden="true">
+                  <span id="y-axis-max" class="chart-y-lbl">18</span>
+                  <span id="y-axis-mid" class="chart-y-lbl">9</span>
+                  <span id="y-axis-min" class="chart-y-lbl">0</span>
+                </div>
                 <div id="chart-tooltip" class="chart-tooltip" style="left:52%;bottom:48%;">
                   <p id="tooltip-time" class="mono" style="font-size:9.5px;color:var(--ink-muted);margin:0;white-space:nowrap;">--:--:--</p>
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px;">
@@ -798,7 +858,7 @@
 
                 <div class="telemetry-strip">
                   <span id="pill-wifi" class="mono" style="font-size:10px;color:var(--ink-2);">WiFi: --</span>
-                  <button id="pill-buzzer" onclick="sendCmd('buzzer_toggle')" class="mono" style="background:#FFFFFF;border:1px solid #CBD5E1;border-radius:9999px;padding:2px 9px;font-size:10px;color:var(--ink);cursor:pointer;">Buzzer: OFF</button>
+                  <button id="pill-buzzer" onclick="sendCmd('buzzer_toggle')" aria-pressed="false" class="mono" style="background:#FFFFFF;border:1px solid #CBD5E1;border-radius:9999px;padding:2px 9px;font-size:10px;color:var(--ink);cursor:pointer;">Buzzer: OFF</button>
                 </div>
 
                 <div class="mode-grid">
@@ -823,8 +883,8 @@
                 <div class="bezel-tray">
                   <div class="bezel-core">
                     <div class="seg-grid">
-                      <button id="btn-relay-on" onclick="sendCmd('relay_on')" class="seg-btn is-on">Nyalakan Getar</button>
-                      <button id="btn-relay-off" onclick="sendCmd('relay_off')" class="seg-btn">Matikan Getar</button>
+                      <button id="btn-relay-on" onclick="sendCmd('relay_on')" aria-pressed="true" class="seg-btn is-on">Nyalakan Getar</button>
+                      <button id="btn-relay-off" onclick="sendCmd('relay_off')" aria-pressed="false" class="seg-btn">Matikan Getar</button>
                     </div>
                   </div>
                 </div>
@@ -902,9 +962,9 @@
               <div class="pwm-preset-row">
                 <span style="font-size:11px;font-weight:600;color:var(--ink-muted);">Preset cepat:</span>
                 <div style="display:flex;gap:6px;">
-                  <button type="button" data-pwm="110" onclick="commitMotorPwm(110)" class="pwm-chip">Halus 110</button>
-                  <button type="button" data-pwm="200" onclick="commitMotorPwm(200)" class="pwm-chip is-active">Standar 200</button>
-                  <button type="button" data-pwm="255" onclick="commitMotorPwm(255)" class="pwm-chip">Cepat 255</button>
+                  <button type="button" data-pwm="110" onclick="commitMotorPwm(110)" aria-pressed="false" class="pwm-chip">Halus 110</button>
+                  <button type="button" data-pwm="200" onclick="commitMotorPwm(200)" aria-pressed="true" class="pwm-chip is-active">Standar 200</button>
+                  <button type="button" data-pwm="255" onclick="commitMotorPwm(255)" aria-pressed="false" class="pwm-chip">Cepat 255</button>
                 </div>
               </div>
             </div>
@@ -918,8 +978,8 @@
                   <p style="font-size:11.5px;color:var(--ink-muted);margin:2px 0 0;">Menyala otomatis saat aktif / simulasi</p>
                 </div>
                 <div style="background:#F1F5F9;padding:4px;border-radius:9999px;display:inline-flex;gap:4px;">
-                  <button id="cal-relay-on" onclick="sendCmd('relay_on')" class="seg-btn is-on" style="min-height:30px;padding:4px 14px;font-size:11px;">Nyalakan</button>
-                  <button id="cal-relay-off" onclick="sendCmd('relay_off')" class="seg-btn" style="min-height:30px;padding:4px 14px;font-size:11px;">Matikan</button>
+                  <button id="cal-relay-on" onclick="sendCmd('relay_on')" aria-pressed="true" class="seg-btn is-on" style="min-height:30px;padding:4px 14px;font-size:11px;">Nyalakan</button>
+                  <button id="cal-relay-off" onclick="sendCmd('relay_off')" aria-pressed="false" class="seg-btn" style="min-height:30px;padding:4px 14px;font-size:11px;">Matikan</button>
                 </div>
               </div>
 
@@ -928,7 +988,7 @@
                   <p style="font-size:13px;font-weight:700;color:var(--ink);margin:0;">Buzzer Alarm (GPIO 5)</p>
                   <p style="font-size:11.5px;color:var(--ink-muted);margin:2px 0 0;">Uji bunyi pola peringatan 5 detik</p>
                 </div>
-                <button onclick="sendCmd('buzzer_toggle')" id="cal-buzzer-btn" class="act-pill-btn">Test Buzzer</button>
+                <button onclick="sendCmd('buzzer_toggle')" id="cal-buzzer-btn" aria-pressed="false" class="act-pill-btn">Test Buzzer</button>
               </div>
 
               <div class="act-row">
@@ -936,7 +996,7 @@
                   <p style="font-size:13px;font-weight:700;color:var(--ink);margin:0;">Auto-Homing Pasca Simulasi</p>
                   <p style="font-size:11.5px;color:var(--ink-muted);margin:2px 0 0;">Kembali ke sensor D4 setelah simulasi selesai</p>
                 </div>
-                <button onclick="sendCmd('auto_home_toggle')" id="cal-autohome-btn" class="act-pill-btn">OFF</button>
+                <button onclick="sendCmd('auto_home_toggle')" id="cal-autohome-btn" aria-pressed="false" class="act-pill-btn">OFF</button>
               </div>
             </div>
           </div>
@@ -1098,6 +1158,7 @@
 
     let currentSensorKey = 'water';
     let activeBarIndex = MAX_BARS - 1;
+    let streamPaused = false;
     let calInitialized = false;
     const recordLog = [];
     const notifLog = [];
@@ -1114,41 +1175,75 @@
 
     function formatTimeNow() { return new Date().toTimeString().slice(0, 8); }
 
+    function toggleStreamPause() {
+      streamPaused = !streamPaused;
+      const btn = document.getElementById('chart-pause-btn');
+      const lbl = document.getElementById('chart-pause-label');
+      if (btn) {
+        btn.classList.toggle('is-paused', streamPaused);
+        btn.setAttribute('aria-pressed', String(streamPaused));
+      }
+      if (lbl) lbl.textContent = streamPaused ? 'Paused' : 'Live';
+      showToast(streamPaused ? 'Grafik dijeda untuk inspeksi' : 'Grafik Live dilanjutkan');
+    }
+
     function renderChart() {
       const container = document.getElementById('chart-container');
       const tooltip = document.getElementById('chart-tooltip');
       if (!container || !tooltip) return;
       container.querySelectorAll('.chart-bar').forEach(b => b.remove());
       const arr = historyData[currentSensorKey];
-      const maxVal = sensorMeta[currentSensorKey].max;
+      const meta = sensorMeta[currentSensorKey];
+      const maxVal = meta.max;
+
+      const yMaxEl = document.getElementById('y-axis-max');
+      const yMidEl = document.getElementById('y-axis-mid');
+      const yMinEl = document.getElementById('y-axis-min');
+      if (yMaxEl) yMaxEl.textContent = maxVal.toFixed(0);
+      if (yMidEl) yMidEl.textContent = (maxVal / 2).toFixed(maxVal % 2 === 0 ? 0 : 1);
+      if (yMinEl) yMinEl.textContent = '0';
+
+      const peakVal = Math.max(...arr, 0);
+      const peakEl = document.getElementById('chart-peak-tag');
+      if (peakEl) peakEl.textContent = `Peak: ${peakVal.toFixed(1)}${meta.suffix}`;
 
       arr.forEach((val, idx) => {
         const pct = Math.max(8, Math.min(92, Math.round((val / maxVal) * 85) + 8));
-        const bar = document.createElement('div');
+        const bar = document.createElement('button');
+        bar.type = 'button';
         bar.className = 'chart-bar' + (idx === activeBarIndex ? ' active' : '');
         bar.style.height = pct + '%';
+        bar.setAttribute('aria-label', `${historyData.times[idx] || '--:--:--'} — ${meta.prefix}${Number(val).toFixed(1)}${meta.suffix}`);
         bar.addEventListener('mouseenter', () => { activeBarIndex = idx; renderChart(); });
+        bar.addEventListener('focus', () => { activeBarIndex = idx; renderChart(); });
         bar.addEventListener('click', () => { activeBarIndex = idx; renderChart(); });
         container.insertBefore(bar, tooltip);
       });
 
       const val = arr[activeBarIndex] ?? 0;
       document.getElementById('tooltip-time').textContent = historyData.times[activeBarIndex] || '--:--:--';
-      document.getElementById('tooltip-val').textContent = `${sensorMeta[currentSensorKey].prefix}${Number(val).toFixed(1)}${sensorMeta[currentSensorKey].suffix}`;
+      document.getElementById('tooltip-val').textContent = `${meta.prefix}${Number(val).toFixed(1)}${meta.suffix}`;
       const pctH = Math.max(8, Math.min(92, Math.round((val / maxVal) * 85) + 8));
       const pctX = (activeBarIndex / (MAX_BARS - 1)) * 100;
       let leftPct = pctX - 2;
-      if (activeBarIndex > 16) leftPct = Math.max(4, pctX - 34);
-      else if (activeBarIndex < 3) leftPct = 4;
+      if (activeBarIndex > 16) leftPct = Math.max(8, pctX - 34);
+      else if (activeBarIndex < 4) leftPct = 10;
       tooltip.style.left = `${leftPct}%`;
       tooltip.style.bottom = `${Math.min(74, Math.max(18, pctH + 4))}%`;
     }
 
-    function toggleSensorMenu() { document.getElementById('sensor-dropdown-menu').classList.toggle('hidden'); }
+    function toggleSensorMenu() {
+      const menu = document.getElementById('sensor-dropdown-menu');
+      const btn = document.getElementById('sensor-dropdown-btn');
+      const isHidden = menu.classList.toggle('hidden');
+      if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
+    }
     function selectSensor(key) {
       currentSensorKey = key;
       document.getElementById('selected-sensor-label').textContent = sensorMeta[key].label;
       document.getElementById('sensor-dropdown-menu').classList.add('hidden');
+      const btn = document.getElementById('sensor-dropdown-btn');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
       activeBarIndex = MAX_BARS - 1;
       renderChart();
     }
@@ -1215,18 +1310,31 @@
 
       document.getElementById('relay-text').textContent = `Getar: ${d.relayOn ? 'ON' : 'OFF'}`;
       document.getElementById('relay-dot').style.backgroundColor = d.relayOn ? '#10B981' : '#94A3B8';
-      document.getElementById('btn-relay-on').className = 'seg-btn' + (d.relayOn ? ' is-on' : '');
-      document.getElementById('btn-relay-off').className = 'seg-btn' + (!d.relayOn ? ' is-off' : '');
+      const btnRelayOn = document.getElementById('btn-relay-on');
+      const btnRelayOff = document.getElementById('btn-relay-off');
+      btnRelayOn.className = 'seg-btn' + (d.relayOn ? ' is-on' : '');
+      btnRelayOff.className = 'seg-btn' + (!d.relayOn ? ' is-off' : '');
+      btnRelayOn.setAttribute('aria-pressed', String(!!d.relayOn));
+      btnRelayOff.setAttribute('aria-pressed', String(!d.relayOn));
       const calRelayOn = document.getElementById('cal-relay-on');
       const calRelayOff = document.getElementById('cal-relay-off');
-      if (calRelayOn) calRelayOn.className = 'seg-btn' + (d.relayOn ? ' is-on' : '');
-      if (calRelayOff) calRelayOff.className = 'seg-btn' + (!d.relayOn ? ' is-off' : '');
+      if (calRelayOn) {
+        calRelayOn.className = 'seg-btn' + (d.relayOn ? ' is-on' : '');
+        calRelayOn.setAttribute('aria-pressed', String(!!d.relayOn));
+      }
+      if (calRelayOff) {
+        calRelayOff.className = 'seg-btn' + (!d.relayOn ? ' is-off' : '');
+        calRelayOff.setAttribute('aria-pressed', String(!d.relayOn));
+      }
       const calBuz = document.getElementById('cal-buzzer-btn');
       if (calBuz) {
         calBuz.textContent = d.buzzerOn ? 'Matikan Buzzer' : 'Test Buzzer';
         calBuz.classList.toggle('is-active', !!d.buzzerOn);
+        calBuz.setAttribute('aria-pressed', String(!!d.buzzerOn));
       }
-      document.getElementById('pill-buzzer').textContent = `Buzzer: ${d.buzzerOn ? 'ON' : 'OFF'}`;
+      const pillBuz = document.getElementById('pill-buzzer');
+      pillBuz.textContent = `Buzzer: ${d.buzzerOn ? 'ON' : 'OFF'}`;
+      pillBuz.setAttribute('aria-pressed', String(!!d.buzzerOn));
       document.getElementById('pill-wifi').textContent = isSimPreview
         ? 'WiFi: Preview Mode'
         : `WiFi: ${d.wifiConnected ? d.staIp : '--'}`;
@@ -1234,6 +1342,7 @@
       if (calAuto) {
         calAuto.textContent = d.autoHome ? 'ON (Aktif)' : 'OFF';
         calAuto.classList.toggle('is-active', !!d.autoHome);
+        calAuto.setAttribute('aria-pressed', String(!!d.autoHome));
       }
       if (typeof d.motorPwm === 'number' && !isDraggingPwm) {
         previewPwmLabel(d.motorPwm, true);
@@ -1260,11 +1369,13 @@
       }
 
       const nowStr = formatTimeNow();
-      historyData.water.shift(); historyData.water.push(Number(d.waterLevelCm) || 0);
-      historyData.vib.shift();   historyData.vib.push(Number(d.vibrationHz) || 0);
-      historyData.dist.shift();  historyData.dist.push(d.distanceCm >= 0 ? Number(d.distanceCm) : 0);
-      historyData.times.shift(); historyData.times.push(nowStr);
-      renderChart();
+      if (!streamPaused) {
+        historyData.water.shift(); historyData.water.push(Number(d.waterLevelCm) || 0);
+        historyData.vib.shift();   historyData.vib.push(Number(d.vibrationHz) || 0);
+        historyData.dist.shift();  historyData.dist.push(d.distanceCm >= 0 ? Number(d.distanceCm) : 0);
+        historyData.times.shift(); historyData.times.push(nowStr);
+        renderChart();
+      }
 
       recordLog.unshift({
         time: nowStr, state: `${d.state} (${d.mode})`,
@@ -1283,7 +1394,7 @@
         notifLog.unshift({ time: nowStr, title: `${d.state} — ${d.mode}`, desc: d.warning || '' });
         if (notifLog.length > 15) notifLog.pop();
         document.getElementById('notif-list').innerHTML = notifLog.map(n =>
-          `<div style="padding:8px;border-radius:8px;background:#F5FAFA;border:1px solid #E0F0F2;"><p style="font-weight:700;margin:0;">${n.title}</p><p style="color:#555555;margin:2px 0;">${n.desc}</p><span class="mono" style="font-size:9.5px;color:#888888;">${n.time}</span></div>`
+          `<div class="notif-item"><p class="notif-item-title">${n.title}</p><p class="notif-item-desc">${n.desc}</p><span class="mono notif-item-time">${n.time}</span></div>`
         ).join('');
         document.getElementById('notif-dot').classList.remove('hidden');
       }
@@ -1496,7 +1607,9 @@
       if (!syncInputs) isDraggingPwm = true;
       if (calSlider) calSlider.value = pwm;
       document.querySelectorAll('.pwm-chip').forEach(ch => {
-        ch.classList.toggle('is-active', Number(ch.dataset.pwm) === pwm);
+        const active = Number(ch.dataset.pwm) === pwm;
+        ch.classList.toggle('is-active', active);
+        ch.setAttribute('aria-pressed', String(active));
       });
     }
 
@@ -1591,14 +1704,28 @@
     }
 
     function switchTab(tabName) {
-      document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabName));
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
       document.querySelectorAll('.tab-view').forEach(v => v.classList.add('hidden'));
       const target = document.getElementById('view-' + tabName);
       if (target) target.classList.remove('hidden');
     }
 
-    function toggleNotifications() { document.getElementById('notif-popover').classList.toggle('hidden'); }
-    function clearNotifDot() { document.getElementById('notif-dot').classList.add('hidden'); document.getElementById('notif-popover').classList.add('hidden'); }
+    function toggleNotifications() {
+      const pop = document.getElementById('notif-popover');
+      const btn = document.getElementById('notif-btn');
+      const isHidden = pop.classList.toggle('hidden');
+      if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
+    }
+    function clearNotifDot() {
+      document.getElementById('notif-dot').classList.add('hidden');
+      document.getElementById('notif-popover').classList.add('hidden');
+      const btn = document.getElementById('notif-btn');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
 
     let toastTimer = null;
     function showToast(msg) {
@@ -1612,10 +1739,16 @@
     document.addEventListener('click', (e) => {
       const sb = document.getElementById('sensor-dropdown-btn');
       const sm = document.getElementById('sensor-dropdown-menu');
-      if (sb && sm && !sb.contains(e.target) && !sm.contains(e.target)) sm.classList.add('hidden');
+      if (sb && sm && !sb.contains(e.target) && !sm.contains(e.target)) {
+        sm.classList.add('hidden');
+        sb.setAttribute('aria-expanded', 'false');
+      }
       const nb = document.getElementById('notif-btn');
       const np = document.getElementById('notif-popover');
-      if (nb && np && !nb.contains(e.target) && !np.contains(e.target)) np.classList.add('hidden');
+      if (nb && np && !nb.contains(e.target) && !np.contains(e.target)) {
+        np.classList.add('hidden');
+        nb.setAttribute('aria-expanded', 'false');
+      }
     });
 
     window.addEventListener('DOMContentLoaded', () => {
