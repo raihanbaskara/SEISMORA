@@ -1409,6 +1409,14 @@
       renderChart();
     }
 
+    function formatModeLabel(mode) {
+      if (!mode) return '';
+      return String(mode)
+        .replace(/\bJOG NAIK\b/gi, 'PATAHAN NAIK')
+        .replace(/\bJOG TURUN\b/gi, 'PATAHAN TURUN')
+        .replace(/\bSTOP MOTOR\b/gi, 'STOP PATAHAN');
+    }
+
     function applyTelemetry(d) {
       const badge = document.getElementById('conn-badge');
       if (isSimPreview) {
@@ -1434,7 +1442,8 @@
       const calVib = document.getElementById('cal-live-vib');
       if (calVib) calVib.textContent = `${Number(d.vibrationHz).toFixed(1)} Hz`;
 
-      document.getElementById('glass-mode').textContent = d.mode || d.state;
+      const modeLabel = formatModeLabel(d.mode || d.state);
+      document.getElementById('glass-mode').textContent = modeLabel;
       document.getElementById('glass-home-badge').textContent = `HOME: ${d.homeActive ? 'ON' : 'OFF'}`;
       document.getElementById('glass-time').textContent = formatTimeNow();
 
@@ -1445,7 +1454,7 @@
       else if (d.state === 'NEED_HOME') { orb.classList.add('state-need-home'); orbLbl.textContent = 'RESET?'; }
       else if (d.state === 'MOVING_UP' || d.state === 'HOMING_DOWN' || d.state === 'MANUAL') {
         orb.classList.add('state-moving');
-        orbLbl.textContent = d.state === 'HOMING_DOWN' ? 'HOMING' : 'NAIK';
+        orbLbl.textContent = d.state === 'HOMING_DOWN' ? 'HOMING' : (modeLabel.includes('TURUN') ? 'TURUN' : 'NAIK');
       } else {
         orb.classList.add('state-danger');
         orbLbl.textContent = d.state === 'FAULT' ? 'FAULT' : 'AKTIF';
@@ -1539,8 +1548,9 @@
         renderChart();
       }
 
+      const cleanMode = formatModeLabel(d.mode);
       recordLog.unshift({
-        time: nowStr, state: `${d.state} (${d.mode})`,
+        time: nowStr, state: `${d.state} (${cleanMode})`,
         dist: d.distanceCm >= 0 ? Number(d.distanceCm).toFixed(1) : '--',
         water: `${Number(d.waterLevelCm).toFixed(1)} cm (${pct}%)`,
         vib: Number(d.vibrationHz).toFixed(1), home: d.homeActive ? 'AKTIF' : 'OFF'
@@ -1552,10 +1562,10 @@
         `<tr><td>${r.time}</td><td>${r.state}</td><td>${r.dist}</td><td>${r.water}</td><td>${r.vib}</td><td>${r.home}</td></tr>`
       ).join('');
 
-      const sig = `${d.state}|${d.mode}`;
+      const sig = `${d.state}|${cleanMode}`;
       if (sig !== lastLoggedState) {
         lastLoggedState = sig;
-        notifLog.unshift({ time: nowStr, title: `${d.state} — ${d.mode}`, desc: d.warning || '' });
+        notifLog.unshift({ time: nowStr, title: `${d.state} — ${cleanMode}`, desc: d.warning || '' });
         if (notifLog.length > 15) notifLog.pop();
         document.getElementById('notif-list').innerHTML = notifLog.map(n =>
           `<div class="notif-item"><p class="notif-item-title">${n.title}</p><p class="notif-item-desc">${n.desc}</p><span class="mono notif-item-time">${n.time}</span></div>`
@@ -1835,6 +1845,16 @@
         mock.buzzerOn = !mock.buzzerOn; showToast(`Buzzer: ${mock.buzzerOn ? 'ON' : 'OFF'}`);
       } else if (action === 'auto_home_toggle') {
         mock.autoHome = !mock.autoHome; showToast(`Auto-Homing: ${mock.autoHome ? 'ON' : 'OFF'}`);
+      } else if (action === 'jog_up') {
+        mock.state = 'MANUAL'; mock.mode = 'PATAHAN NAIK'; mock.homeActive = false; showToast('Patahan naik');
+      } else if (action === 'jog_down') {
+        mock.state = 'MANUAL'; mock.mode = 'PATAHAN TURUN'; showToast('Patahan turun');
+      } else if (action === 'jog_stop') {
+        if (mock.state === 'MANUAL') {
+          mock.state = mock.homeActive ? 'READY' : 'NEED_HOME';
+          mock.mode = mock.homeActive ? 'Siap' : 'Belum siap';
+        }
+        showToast('Patahan berhenti');
       } else { showToast(`Preview perintah: ${action}`); }
     }
 

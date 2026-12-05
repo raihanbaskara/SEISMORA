@@ -526,8 +526,8 @@ String executeCommand(const String& act, int val, bool hasVal) {
     prefs.begin("tsunami", false);
     prefs.putInt("motorPwm", motorPwm);
     prefs.end();
-    if (runState == MOVING_UP || (runState == MANUAL && activeMode == "JOG NAIK")) motorUp(motorPwm);
-    else if (runState == HOMING_DOWN || (runState == MANUAL && activeMode == "JOG TURUN")) motorDown(motorPwm);
+    if (runState == MOVING_UP || (runState == MANUAL && activeMode == "PATAHAN NAIK")) motorUp(motorPwm);
+    else if (runState == HOMING_DOWN || (runState == MANUAL && activeMode == "PATAHAN TURUN")) motorDown(motorPwm);
     msg = "Kecepatan katrol diset ke PWM " + String(motorPwm);
   } else if (act == "buzzer_toggle") {
     if (buzzerRunning) {
@@ -546,20 +546,20 @@ String executeCommand(const String& act, int val, bool hasVal) {
     msg = String("Auto-Homing: ") + (autoHome ? "ON" : "OFF");
   } else if (act == "jog_up") {
     runState = MANUAL;
-    activeMode = "JOG NAIK";
+    activeMode = "PATAHAN NAIK";
     jogStartedAt = millis();
     motorUp(motorPwm);
-    msg = "Jog motor naik";
+    msg = "Patahan naik";
   } else if (act == "jog_down") {
     if (sensorActive(HOME_SENSOR_PIN)) {
       motorStop();
       msg = "Sudah di batas HOME (D4)";
     } else {
       runState = MANUAL;
-      activeMode = "JOG TURUN";
+      activeMode = "PATAHAN TURUN";
       jogStartedAt = millis();
       motorDown(motorPwm);
-      msg = "Jog motor turun";
+      msg = "Patahan turun";
     }
   } else if (act == "jog_stop") {
     motorStop();
@@ -567,7 +567,7 @@ String executeCommand(const String& act, int val, bool hasVal) {
       runState = sensorActive(HOME_SENSOR_PIN) ? READY : NEED_HOME;
       activeMode = (runState == READY) ? "Siap" : "Belum siap";
     }
-    msg = "Motor berhenti";
+    msg = "Patahan berhenti";
   } else {
     msg = "Perintah tidak dikenal";
   }
@@ -1057,7 +1057,7 @@ void loop() {
   }
 
   if (runState == MANUAL) {
-    if (now - jogStartedAt >= JOG_SAFETY_MS || (activeMode == "JOG TURUN" && sensorActive(HOME_SENSOR_PIN))) {
+    if (now - jogStartedAt >= JOG_SAFETY_MS || (activeMode == "PATAHAN TURUN" && sensorActive(HOME_SENSOR_PIN))) {
       motorStop();
       runState = sensorActive(HOME_SENSOR_PIN) ? READY : NEED_HOME;
       activeMode = (runState == READY) ? "Siap" : "Belum siap";
