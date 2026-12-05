@@ -1,0 +1,602 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE eagle SYSTEM "eagle.dtd">
+<eagle version="7.7.0">
+<drawing>
+<settings><setting alwaysvectorfont="no"/><setting verticaltext="up"/></settings>
+<grid distance="0.1" unitdist="mm" unit="mm" style="lines" multiple="1" display="yes" altdistance="0.01" altunitdist="mm" altunit="mm"/>
+<layers>
+<layer number="1" name="Top" color="4" fill="1" visible="yes" active="yes"/>
+<layer number="16" name="Bottom" color="1" fill="1" visible="yes" active="yes"/>
+<layer number="17" name="Pads" color="2" fill="1" visible="yes" active="yes"/>
+<layer number="18" name="Vias" color="2" fill="1" visible="yes" active="yes"/>
+<layer number="20" name="Dimension" color="15" fill="1" visible="yes" active="yes"/>
+<layer number="21" name="tPlace" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="25" name="tNames" color="7" fill="1" visible="yes" active="yes"/>
+</layers>
+<board><plain>
+<wire x1="0" y1="0" x2="100.0" y2="0" width="0.2" layer="20"/>
+<wire x1="100.0" y1="0" x2="100.0" y2="85.0" width="0.2" layer="20"/>
+<wire x1="100.0" y1="85.0" x2="0" y2="85.0" width="0.2" layer="20"/>
+<wire x1="0" y1="85.0" x2="0" y2="0" width="0.2" layer="20"/>
+<hole x="4.0" y="4.0" drill="3.2"/>
+<hole x="96.0" y="4.0" drill="3.2"/>
+<hole x="96.0" y="81.0" drill="3.2"/>
+<hole x="4.0" y="81.0" drill="3.2"/>
+<text x="50" y="81.5" size="2.0" layer="21" align="center">SIMULASI TSUNAMI ESP32</text>
+</plain><libraries><library name="tsunami_lib"><packages>
+<package name="PKG_U1_L">
+<pad name="1" x="0.0" y="17.78" drill="1.0" diameter="1.7" shape="square"/>
+<text x="2.5" y="17.78" size="0.75" layer="21" align="center">EN</text>
+<pad name="2" x="0.0" y="15.24" drill="1.0" diameter="1.7" shape="round"/>
+<text x="2.5" y="15.24" size="0.75" layer="21" align="center">VP</text>
+<pad name="3" x="0.0" y="12.7" drill="1.0" diameter="1.7" shape="round"/>
+<text x="2.5" y="12.7" size="0.75" layer="21" align="center">VN</text>
+<pad name="4" x="0.0" y="10.16" drill="1.0" diameter="1.7" shape="round"/>
+<text x="2.5" y="10.16" size="0.75" layer="21" align="center">D34</text>
+<pad name="5" x="0.0" y="7.62" drill="1.0" diameter="1.7" shape="round"/>
+<text x="2.5" y="7.62" size="0.75" layer="21" align="center">D35</text>
+<pad name="6" x="0.0" y="5.08" drill="1.0" diameter="1.7" shape="round"/>
+<text x="2.5" y="5.08" size="0.75" layer="21" align="center">D32</text>
+<pad name="7" x="0.0" y="2.54" drill="1.0" diameter="1.7" shape="round"/>
+<text x="2.5" y="2.54" size="0.75" layer="21" align="center">D33</text>
+<pad name="8" x="0.0" y="0.0" drill="1.0" diameter="1.7" shape="round"/>
+<text x="2.5" y="0.0" size="0.75" layer="21" align="center">D25</text>
+<pad name="9" x="0.0" y="-2.54" drill="1.0" diameter="1.7" shape="round"/>
+<text x="2.5" y="-2.54" size="0.75" layer="21" align="center">D26</text>
+<pad name="10" x="0.0" y="-5.08" drill="1.0" diameter="1.7" shape="round"/>
+<text x="2.5" y="-5.08" size="0.75" layer="21" align="center">D27</text>
+<pad name="11" x="0.0" y="-7.62" drill="1.0" diameter="1.7" shape="round"/>
+<text x="2.5" y="-7.62" size="0.75" layer="21" align="center">D14</text>
+<pad name="12" x="0.0" y="-10.16" drill="1.0" diameter="1.7" shape="round"/>
+<text x="2.5" y="-10.16" size="0.75" layer="21" align="center">D12</text>
+<pad name="13" x="0.0" y="-12.7" drill="1.0" diameter="1.7" shape="round"/>
+<text x="2.5" y="-12.7" size="0.75" layer="21" align="center">D13</text>
+<pad name="14" x="0.0" y="-15.24" drill="1.0" diameter="1.7" shape="round"/>
+<text x="2.5" y="-15.24" size="0.75" layer="21" align="center">GND</text>
+<pad name="15" x="0.0" y="-17.78" drill="1.0" diameter="1.7" shape="round"/>
+<text x="2.5" y="-17.78" size="0.75" layer="21" align="center">VIN</text>
+</package>
+<package name="PKG_U1_R">
+<pad name="1" x="0.0" y="17.78" drill="1.0" diameter="1.7" shape="square"/>
+<text x="-2.5" y="17.78" size="0.75" layer="21" align="center">D23</text>
+<pad name="2" x="0.0" y="15.24" drill="1.0" diameter="1.7" shape="round"/>
+<text x="-2.5" y="15.24" size="0.75" layer="21" align="center">D22</text>
+<pad name="3" x="0.0" y="12.7" drill="1.0" diameter="1.7" shape="round"/>
+<text x="-2.5" y="12.7" size="0.75" layer="21" align="center">TX0</text>
+<pad name="4" x="0.0" y="10.16" drill="1.0" diameter="1.7" shape="round"/>
+<text x="-2.5" y="10.16" size="0.75" layer="21" align="center">RX0</text>
+<pad name="5" x="0.0" y="7.62" drill="1.0" diameter="1.7" shape="round"/>
+<text x="-2.5" y="7.62" size="0.75" layer="21" align="center">D21</text>
+<pad name="6" x="0.0" y="5.08" drill="1.0" diameter="1.7" shape="round"/>
+<text x="-2.5" y="5.08" size="0.75" layer="21" align="center">D19</text>
+<pad name="7" x="0.0" y="2.54" drill="1.0" diameter="1.7" shape="round"/>
+<text x="-2.5" y="2.54" size="0.75" layer="21" align="center">D18</text>
+<pad name="8" x="0.0" y="0.0" drill="1.0" diameter="1.7" shape="round"/>
+<text x="-2.5" y="0.0" size="0.75" layer="21" align="center">D5</text>
+<pad name="9" x="0.0" y="-2.54" drill="1.0" diameter="1.7" shape="round"/>
+<text x="-2.5" y="-2.54" size="0.75" layer="21" align="center">TX2</text>
+<pad name="10" x="0.0" y="-5.08" drill="1.0" diameter="1.7" shape="round"/>
+<text x="-2.5" y="-5.08" size="0.75" layer="21" align="center">RX2</text>
+<pad name="11" x="0.0" y="-7.62" drill="1.0" diameter="1.7" shape="round"/>
+<text x="-2.5" y="-7.62" size="0.75" layer="21" align="center">D4</text>
+<pad name="12" x="0.0" y="-10.16" drill="1.0" diameter="1.7" shape="round"/>
+<text x="-2.5" y="-10.16" size="0.75" layer="21" align="center">D2</text>
+<pad name="13" x="0.0" y="-12.7" drill="1.0" diameter="1.7" shape="round"/>
+<text x="-2.5" y="-12.7" size="0.75" layer="21" align="center">D15</text>
+<pad name="14" x="0.0" y="-15.24" drill="1.0" diameter="1.7" shape="round"/>
+<text x="-2.5" y="-15.24" size="0.75" layer="21" align="center">GND</text>
+<pad name="15" x="0.0" y="-17.78" drill="1.0" diameter="1.7" shape="round"/>
+<text x="-2.5" y="-17.78" size="0.75" layer="21" align="center">3V3</text>
+</package>
+<package name="PKG_J_HOME">
+<pad name="1" x="0.0" y="2.54" drill="1.0" diameter="1.8" shape="square"/>
+<text x="2.4" y="2.54" size="0.75" layer="21" align="center">3V3</text>
+<pad name="2" x="0.0" y="0.0" drill="1.0" diameter="1.8" shape="round"/>
+<text x="2.4" y="0.0" size="0.75" layer="21" align="center">GND</text>
+<pad name="3" x="0.0" y="-2.54" drill="1.0" diameter="1.8" shape="round"/>
+<text x="2.4" y="-2.54" size="0.75" layer="21" align="center">SIG</text>
+</package>
+<package name="PKG_R1">
+<pad name="1" x="0.0" y="-3.81" drill="0.9" diameter="1.7" shape="square"/>
+<text x="2.4" y="-3.81" size="0.75" layer="21" align="center">1</text>
+<pad name="2" x="0.0" y="3.81" drill="0.9" diameter="1.7" shape="round"/>
+<text x="2.4" y="3.81" size="0.75" layer="21" align="center">2</text>
+</package>
+<package name="PKG_R2">
+<pad name="1" x="0.0" y="-3.81" drill="0.9" diameter="1.7" shape="square"/>
+<text x="2.4" y="-3.81" size="0.75" layer="21" align="center">1</text>
+<pad name="2" x="0.0" y="3.81" drill="0.9" diameter="1.7" shape="round"/>
+<text x="2.4" y="3.81" size="0.75" layer="21" align="center">2</text>
+</package>
+<package name="PKG_Q1">
+<pad name="1" x="0.0" y="2.54" drill="1.0" diameter="1.8" shape="square"/>
+<text x="2.4" y="2.54" size="0.75" layer="21" align="center">G</text>
+<pad name="2" x="0.0" y="0.0" drill="1.0" diameter="1.8" shape="round"/>
+<text x="2.4" y="0.0" size="0.75" layer="21" align="center">D</text>
+<pad name="3" x="0.0" y="-2.54" drill="1.0" diameter="1.8" shape="round"/>
+<text x="2.4" y="-2.54" size="0.75" layer="21" align="center">S</text>
+</package>
+<package name="PKG_D1">
+<pad name="1" x="0.0" y="3.81" drill="1.0" diameter="1.8" shape="square"/>
+<text x="2.4" y="3.81" size="0.75" layer="21" align="center">A</text>
+<pad name="2" x="0.0" y="-3.81" drill="1.0" diameter="1.8" shape="round"/>
+<text x="2.4" y="-3.81" size="0.75" layer="21" align="center">K</text>
+</package>
+<package name="PKG_J_VIBE">
+<pad name="1" x="0.0" y="2.54" drill="1.3" diameter="2.4" shape="square"/>
+<text x="2.4" y="2.54" size="0.75" layer="21" align="center">V-</text>
+<pad name="2" x="0.0" y="-2.54" drill="1.3" diameter="2.4" shape="round"/>
+<text x="2.4" y="-2.54" size="0.75" layer="21" align="center">V+</text>
+</package>
+<package name="PKG_JP_VIBE">
+<pad name="1" x="-2.54" y="0.0" drill="1.0" diameter="1.7" shape="square"/>
+<text x="-0.14000000000000012" y="0.0" size="0.75" layer="21" align="center">5V</text>
+<pad name="2" x="0.0" y="0.0" drill="1.0" diameter="1.7" shape="round"/>
+<text x="2.4" y="0.0" size="0.75" layer="21" align="center">COM</text>
+<pad name="3" x="2.54" y="0.0" drill="1.0" diameter="1.7" shape="round"/>
+<text x="4.9399999999999995" y="0.0" size="0.75" layer="21" align="center">12V</text>
+</package>
+<package name="PKG_J_BTS7960">
+<pad name="1" x="0.0" y="6.35" drill="1.0" diameter="1.8" shape="square"/>
+<text x="2.4" y="6.35" size="0.75" layer="21" align="center">RPWM</text>
+<pad name="2" x="0.0" y="3.81" drill="1.0" diameter="1.8" shape="round"/>
+<text x="2.4" y="3.81" size="0.75" layer="21" align="center">LPWM</text>
+<pad name="3" x="0.0" y="1.27" drill="1.0" diameter="1.8" shape="round"/>
+<text x="2.4" y="1.27" size="0.75" layer="21" align="center">R_EN</text>
+<pad name="4" x="0.0" y="-1.27" drill="1.0" diameter="1.8" shape="round"/>
+<text x="2.4" y="-1.27" size="0.75" layer="21" align="center">L_EN</text>
+<pad name="5" x="0.0" y="-3.81" drill="1.0" diameter="1.8" shape="round"/>
+<text x="2.4" y="-3.81" size="0.75" layer="21" align="center">VCC</text>
+<pad name="6" x="0.0" y="-6.35" drill="1.0" diameter="1.8" shape="round"/>
+<text x="2.4" y="-6.35" size="0.75" layer="21" align="center">GND</text>
+</package>
+<package name="PKG_J_PWR_IN">
+<pad name="1" x="-2.54" y="0.0" drill="1.3" diameter="2.4" shape="square"/>
+<text x="-0.14000000000000012" y="0.0" size="0.75" layer="21" align="center">GND</text>
+<pad name="2" x="2.54" y="0.0" drill="1.3" diameter="2.4" shape="round"/>
+<text x="4.9399999999999995" y="0.0" size="0.75" layer="21" align="center">+12V</text>
+</package>
+<package name="PKG_J_BUCK_IN">
+<pad name="1" x="-1.27" y="0.0" drill="1.0" diameter="1.8" shape="square"/>
+<text x="1.13" y="0.0" size="0.75" layer="21" align="center">IN+</text>
+<pad name="2" x="1.27" y="0.0" drill="1.0" diameter="1.8" shape="round"/>
+<text x="3.67" y="0.0" size="0.75" layer="21" align="center">IN-</text>
+</package>
+<package name="PKG_J_BUCK_OUT">
+<pad name="1" x="-1.27" y="0.0" drill="1.0" diameter="1.8" shape="square"/>
+<text x="1.13" y="0.0" size="0.75" layer="21" align="center">OUT+</text>
+<pad name="2" x="1.27" y="0.0" drill="1.0" diameter="1.8" shape="round"/>
+<text x="3.67" y="0.0" size="0.75" layer="21" align="center">OUT-</text>
+</package>
+<package name="PKG_C1">
+<pad name="1" x="-1.25" y="0.0" drill="0.9" diameter="1.8" shape="square"/>
+<text x="1.15" y="0.0" size="0.75" layer="21" align="center">+</text>
+<pad name="2" x="1.25" y="0.0" drill="0.9" diameter="1.8" shape="round"/>
+<text x="3.65" y="0.0" size="0.75" layer="21" align="center">-</text>
+</package>
+<package name="PKG_C2">
+<pad name="1" x="-2.54" y="0.0" drill="0.9" diameter="1.7" shape="square"/>
+<text x="-0.14000000000000012" y="0.0" size="0.75" layer="21" align="center">1</text>
+<pad name="2" x="2.54" y="0.0" drill="0.9" diameter="1.7" shape="round"/>
+<text x="4.9399999999999995" y="0.0" size="0.75" layer="21" align="center">2</text>
+</package>
+<package name="PKG_J_PB1_KECIL">
+<pad name="1" x="-1.27" y="0.0" drill="1.0" diameter="1.8" shape="square"/>
+<text x="-1.27" y="2.2" size="0.75" layer="21" align="center">SIG</text>
+<pad name="2" x="1.27" y="0.0" drill="1.0" diameter="1.8" shape="round"/>
+<text x="1.27" y="2.2" size="0.75" layer="21" align="center">GND</text>
+</package>
+<package name="PKG_J_PB2_SEDANG">
+<pad name="1" x="-1.27" y="0.0" drill="1.0" diameter="1.8" shape="square"/>
+<text x="-1.27" y="2.2" size="0.75" layer="21" align="center">SIG</text>
+<pad name="2" x="1.27" y="0.0" drill="1.0" diameter="1.8" shape="round"/>
+<text x="1.27" y="2.2" size="0.75" layer="21" align="center">GND</text>
+</package>
+<package name="PKG_J_PB3_BESAR">
+<pad name="1" x="-1.27" y="0.0" drill="1.0" diameter="1.8" shape="square"/>
+<text x="-1.27" y="2.2" size="0.75" layer="21" align="center">SIG</text>
+<pad name="2" x="1.27" y="0.0" drill="1.0" diameter="1.8" shape="round"/>
+<text x="1.27" y="2.2" size="0.75" layer="21" align="center">GND</text>
+</package>
+<package name="PKG_J_PB4_RESET">
+<pad name="1" x="-1.27" y="0.0" drill="1.0" diameter="1.8" shape="square"/>
+<text x="-1.27" y="2.2" size="0.75" layer="21" align="center">SIG</text>
+<pad name="2" x="1.27" y="0.0" drill="1.0" diameter="1.8" shape="round"/>
+<text x="1.27" y="2.2" size="0.75" layer="21" align="center">GND</text>
+</package>
+<package name="PKG_J_TOP">
+<pad name="1" x="0.0" y="2.54" drill="1.0" diameter="1.8" shape="square"/>
+<text x="-2.4" y="2.54" size="0.75" layer="21" align="center">3V3</text>
+<pad name="2" x="0.0" y="0.0" drill="1.0" diameter="1.8" shape="round"/>
+<text x="-2.4" y="0.0" size="0.75" layer="21" align="center">GND</text>
+<pad name="3" x="0.0" y="-2.54" drill="1.0" diameter="1.8" shape="round"/>
+<text x="-2.4" y="-2.54" size="0.75" layer="21" align="center">SIG</text>
+</package>
+<package name="PKG_J_LCD">
+<pad name="1" x="0.0" y="3.81" drill="1.0" diameter="1.8" shape="square"/>
+<text x="-2.4" y="3.81" size="0.75" layer="21" align="center">GND</text>
+<pad name="2" x="0.0" y="1.27" drill="1.0" diameter="1.8" shape="round"/>
+<text x="-2.4" y="1.27" size="0.75" layer="21" align="center">VCC</text>
+<pad name="3" x="0.0" y="-1.27" drill="1.0" diameter="1.8" shape="round"/>
+<text x="-2.4" y="-1.27" size="0.75" layer="21" align="center">SDA</text>
+<pad name="4" x="0.0" y="-3.81" drill="1.0" diameter="1.8" shape="round"/>
+<text x="-2.4" y="-3.81" size="0.75" layer="21" align="center">SCL</text>
+</package>
+<package name="PKG_J_MPU6050">
+<pad name="1" x="0.0" y="3.81" drill="1.0" diameter="1.8" shape="square"/>
+<text x="-2.4" y="3.81" size="0.75" layer="21" align="center">VCC</text>
+<pad name="2" x="0.0" y="1.27" drill="1.0" diameter="1.8" shape="round"/>
+<text x="-2.4" y="1.27" size="0.75" layer="21" align="center">GND</text>
+<pad name="3" x="0.0" y="-1.27" drill="1.0" diameter="1.8" shape="round"/>
+<text x="-2.4" y="-1.27" size="0.75" layer="21" align="center">SCL</text>
+<pad name="4" x="0.0" y="-3.81" drill="1.0" diameter="1.8" shape="round"/>
+<text x="-2.4" y="-3.81" size="0.75" layer="21" align="center">SDA</text>
+</package>
+<package name="PKG_J_HCSR04">
+<pad name="1" x="0.0" y="3.81" drill="1.0" diameter="1.8" shape="square"/>
+<text x="-2.4" y="3.81" size="0.75" layer="21" align="center">VCC</text>
+<pad name="2" x="0.0" y="1.27" drill="1.0" diameter="1.8" shape="round"/>
+<text x="-2.4" y="1.27" size="0.75" layer="21" align="center">TRIG</text>
+<pad name="3" x="0.0" y="-1.27" drill="1.0" diameter="1.8" shape="round"/>
+<text x="-2.4" y="-1.27" size="0.75" layer="21" align="center">ECHO</text>
+<pad name="4" x="0.0" y="-3.81" drill="1.0" diameter="1.8" shape="round"/>
+<text x="-2.4" y="-3.81" size="0.75" layer="21" align="center">GND</text>
+</package>
+<package name="PKG_R3">
+<pad name="1" x="0.0" y="-3.81" drill="0.9" diameter="1.7" shape="square"/>
+<text x="-2.4" y="-3.81" size="0.75" layer="21" align="center">1</text>
+<pad name="2" x="0.0" y="3.81" drill="0.9" diameter="1.7" shape="round"/>
+<text x="-2.4" y="3.81" size="0.75" layer="21" align="center">2</text>
+</package>
+<package name="PKG_R4">
+<pad name="1" x="0.0" y="3.81" drill="0.9" diameter="1.7" shape="square"/>
+<text x="-2.4" y="3.81" size="0.75" layer="21" align="center">1</text>
+<pad name="2" x="0.0" y="-3.81" drill="0.9" diameter="1.7" shape="round"/>
+<text x="-2.4" y="-3.81" size="0.75" layer="21" align="center">2</text>
+</package>
+<package name="PKG_R5">
+<pad name="1" x="-3.81" y="0.0" drill="0.9" diameter="1.7" shape="square"/>
+<text x="-6.21" y="0.0" size="0.75" layer="21" align="center">1</text>
+<pad name="2" x="3.81" y="0.0" drill="0.9" diameter="1.7" shape="round"/>
+<text x="1.4100000000000001" y="0.0" size="0.75" layer="21" align="center">2</text>
+</package>
+<package name="PKG_Q2">
+<pad name="1" x="0.0" y="-2.54" drill="0.9" diameter="1.7" shape="square"/>
+<text x="-2.4" y="-2.54" size="0.75" layer="21" align="center">E</text>
+<pad name="2" x="0.0" y="0.0" drill="0.9" diameter="1.7" shape="round"/>
+<text x="-2.4" y="0.0" size="0.75" layer="21" align="center">B</text>
+<pad name="3" x="0.0" y="2.54" drill="0.9" diameter="1.7" shape="round"/>
+<text x="-2.4" y="2.54" size="0.75" layer="21" align="center">C</text>
+</package>
+<package name="PKG_J_BUZZ">
+<pad name="1" x="0.0" y="1.27" drill="1.0" diameter="1.8" shape="square"/>
+<text x="-2.4" y="1.27" size="0.75" layer="21" align="center">BZ+</text>
+<pad name="2" x="0.0" y="-1.27" drill="1.0" diameter="1.8" shape="round"/>
+<text x="-2.4" y="-1.27" size="0.75" layer="21" align="center">BZ-</text>
+</package>
+</packages></library></libraries><attributes/><variantdefs/><classes><class number="0" name="default" width="0.35" drill="0.45"/></classes><designrules name="default"/><autorouter/><elements>
+<element name="U1_L" library="tsunami_lib" package="PKG_U1_L" value="ESP32_30P_L" x="37.3" y="56.22"/>
+<element name="U1_R" library="tsunami_lib" package="PKG_U1_R" value="ESP32_30P_R" x="62.7" y="56.22"/>
+<element name="J_HOME" library="tsunami_lib" package="PKG_J_HOME" value="JST-XH 3P" x="8.0" y="71.46"/>
+<element name="R1" library="tsunami_lib" package="PKG_R1" value="220R" x="28.0" y="62.57"/>
+<element name="R2" library="tsunami_lib" package="PKG_R2" value="10k" x="24.0" y="70.19"/>
+<element name="Q1" library="tsunami_lib" package="PKG_Q1" value="IRLZ44N" x="18.0" y="63.84"/>
+<element name="D1" library="tsunami_lib" package="PKG_D1" value="1N4007" x="14.0" y="60.03"/>
+<element name="J_VIBE" library="tsunami_lib" package="PKG_J_VIBE" value="TERM 2P" x="8.0" y="59.46"/>
+<element name="JP_VIBE" library="tsunami_lib" package="PKG_JP_VIBE" value="HDR 3P" x="16.54" y="51.5"/>
+<element name="J_BTS7960" library="tsunami_lib" package="PKG_J_BTS7960" value="JST-XH 6P" x="8.0" y="40.65"/>
+<element name="J_PWR_IN" library="tsunami_lib" package="PKG_J_PWR_IN" value="TERM 2P" x="11.54" y="10.0"/>
+<element name="J_BUCK_IN" library="tsunami_lib" package="PKG_J_BUCK_IN" value="HDR 2P" x="11.27" y="23.0"/>
+<element name="J_BUCK_OUT" library="tsunami_lib" package="PKG_J_BUCK_OUT" value="HDR 2P" x="26.27" y="23.0"/>
+<element name="C1" library="tsunami_lib" package="PKG_C1" value="470uF 16V" x="26.25" y="14.0"/>
+<element name="C2" library="tsunami_lib" package="PKG_C2" value="100nF" x="34.54" y="14.0"/>
+<element name="J_PB1_KECIL" library="tsunami_lib" package="PKG_J_PB1_KECIL" value="JST-XH 2P" x="44.27" y="10.0"/>
+<element name="J_PB2_SEDANG" library="tsunami_lib" package="PKG_J_PB2_SEDANG" value="JST-XH 2P" x="53.27" y="10.0"/>
+<element name="J_PB3_BESAR" library="tsunami_lib" package="PKG_J_PB3_BESAR" value="JST-XH 2P" x="62.27" y="10.0"/>
+<element name="J_PB4_RESET" library="tsunami_lib" package="PKG_J_PB4_RESET" value="JST-XH 2P" x="71.27" y="10.0"/>
+<element name="J_TOP" library="tsunami_lib" package="PKG_J_TOP" value="JST-XH 3P" x="92.0" y="71.46"/>
+<element name="J_LCD" library="tsunami_lib" package="PKG_J_LCD" value="JST-XH 4P" x="92.0" y="59.19"/>
+<element name="J_MPU6050" library="tsunami_lib" package="PKG_J_MPU6050" value="JST-XH 4P" x="92.0" y="45.19"/>
+<element name="J_HCSR04" library="tsunami_lib" package="PKG_J_HCSR04" value="JST-XH 4P" x="92.0" y="31.19"/>
+<element name="R3" library="tsunami_lib" package="PKG_R3" value="1k" x="83.0" y="33.73"/>
+<element name="R4" library="tsunami_lib" package="PKG_R4" value="2k" x="77.0" y="33.73"/>
+<element name="R5" library="tsunami_lib" package="PKG_R5" value="1k" x="77.81" y="22.0"/>
+<element name="Q2" library="tsunami_lib" package="PKG_Q2" value="2N2222 / BC547" x="84.5" y="16.54"/>
+<element name="J_BUZZ" library="tsunami_lib" package="PKG_J_BUZZ" value="JST-XH 2P" x="92.0" y="17.81"/>
+</elements><signals>
+<signal name="PLUS_12V">
+<contactref element="JP_VIBE" pad="3"/>
+<contactref element="J_PWR_IN" pad="2"/>
+<contactref element="J_BUCK_IN" pad="1"/>
+<wire x1="14.08" y1="10.0" x2="14.08" y2="18.0" width="0.7" layer="1"/>
+<wire x1="14.08" y1="18.0" x2="10.0" y2="18.0" width="0.7" layer="1"/>
+<wire x1="10.0" y1="18.0" x2="10.0" y2="23.0" width="0.7" layer="1"/>
+<wire x1="10.0" y1="23.0" x2="10.0" y2="28.0" width="0.7" layer="1"/>
+<wire x1="10.0" y1="28.0" x2="19.08" y2="28.0" width="0.7" layer="1"/>
+<wire x1="19.08" y1="28.0" x2="19.08" y2="51.5" width="0.7" layer="1"/>
+</signal>
+<signal name="3V3">
+<contactref element="U1_R" pad="15"/>
+<contactref element="J_HOME" pad="1"/>
+<contactref element="J_BTS7960" pad="3"/>
+<contactref element="J_BTS7960" pad="4"/>
+<contactref element="J_TOP" pad="1"/>
+<wire x1="62.7" y1="38.44" x2="58.0" y2="38.44" width="0.7" layer="1"/>
+<wire x1="58.0" y1="38.44" x2="58.0" y2="78.5" width="0.7" layer="16"/>
+<wire x1="58.0" y1="78.5" x2="92.0" y2="78.5" width="0.7" layer="16"/>
+<wire x1="92.0" y1="78.5" x2="92.0" y2="74.0" width="0.7" layer="16"/>
+<wire x1="58.0" y1="78.5" x2="8.0" y2="78.5" width="0.7" layer="16"/>
+<wire x1="8.0" y1="78.5" x2="8.0" y2="74.0" width="0.7" layer="16"/>
+<wire x1="8.0" y1="74.0" x2="3.5" y2="74.0" width="0.7" layer="1"/>
+<wire x1="3.5" y1="74.0" x2="3.5" y2="41.92" width="0.7" layer="1"/>
+<wire x1="3.5" y1="41.92" x2="8.0" y2="41.92" width="0.7" layer="1"/>
+<wire x1="8.0" y1="41.92" x2="8.0" y2="39.38" width="0.7" layer="1"/>
+<via x="58.0" y="38.44" extent="1-16" drill="0.5" diameter="1.0"/>
+</signal>
+<signal name="5V">
+<contactref element="U1_L" pad="15"/>
+<contactref element="JP_VIBE" pad="1"/>
+<contactref element="J_BTS7960" pad="5"/>
+<contactref element="J_BUCK_OUT" pad="1"/>
+<contactref element="C1" pad="1"/>
+<contactref element="C2" pad="1"/>
+<contactref element="J_LCD" pad="2"/>
+<contactref element="J_MPU6050" pad="1"/>
+<contactref element="J_HCSR04" pad="1"/>
+<contactref element="J_BUZZ" pad="1"/>
+<wire x1="25.0" y1="23.0" x2="25.0" y2="14.0" width="0.7" layer="1"/>
+<wire x1="25.0" y1="23.0" x2="25.0" y2="17.0" width="0.7" layer="1"/>
+<wire x1="25.0" y1="17.0" x2="32.0" y2="17.0" width="0.7" layer="1"/>
+<wire x1="32.0" y1="17.0" x2="32.0" y2="14.0" width="0.7" layer="1"/>
+<wire x1="25.0" y1="23.0" x2="25.0" y2="31.5" width="0.7" layer="16"/>
+<wire x1="25.0" y1="31.5" x2="14.0" y2="31.5" width="0.7" layer="16"/>
+<wire x1="14.0" y1="31.5" x2="14.0" y2="36.84" width="0.7" layer="16"/>
+<wire x1="14.0" y1="36.84" x2="8.0" y2="36.84" width="0.7" layer="16"/>
+<wire x1="8.0" y1="36.84" x2="14.0" y2="36.84" width="0.7" layer="1"/>
+<wire x1="14.0" y1="36.84" x2="14.0" y2="51.5" width="0.7" layer="1"/>
+<wire x1="32.0" y1="17.0" x2="32.0" y2="38.44" width="0.7" layer="1"/>
+<wire x1="32.0" y1="38.44" x2="37.3" y2="38.44" width="0.7" layer="1"/>
+<wire x1="37.3" y1="38.44" x2="37.3" y2="34.5" width="0.7" layer="1"/>
+<wire x1="37.3" y1="34.5" x2="87.5" y2="34.5" width="0.7" layer="1"/>
+<wire x1="87.5" y1="34.5" x2="87.5" y2="35.0" width="0.7" layer="16"/>
+<wire x1="87.5" y1="35.0" x2="92.0" y2="35.0" width="0.7" layer="16"/>
+<wire x1="87.5" y1="35.0" x2="87.5" y2="49.0" width="0.7" layer="16"/>
+<wire x1="87.5" y1="49.0" x2="92.0" y2="49.0" width="0.7" layer="16"/>
+<wire x1="87.5" y1="49.0" x2="87.5" y2="60.46" width="0.7" layer="16"/>
+<wire x1="87.5" y1="60.46" x2="92.0" y2="60.46" width="0.7" layer="16"/>
+<wire x1="87.5" y1="34.5" x2="87.5" y2="19.08" width="0.7" layer="16"/>
+<wire x1="87.5" y1="19.08" x2="92.0" y2="19.08" width="0.7" layer="16"/>
+<via x="87.5" y="34.5" extent="1-16" drill="0.5" diameter="1.0"/>
+</signal>
+<signal name="BUZZ_BASE">
+<contactref element="R5" pad="2"/>
+<contactref element="Q2" pad="2"/>
+<wire x1="81.62" y1="22.0" x2="81.62" y2="16.54" width="0.35" layer="1"/>
+<wire x1="81.62" y1="16.54" x2="84.5" y2="16.54" width="0.35" layer="1"/>
+</signal>
+<signal name="BUZZ_COL">
+<contactref element="Q2" pad="3"/>
+<contactref element="J_BUZZ" pad="2"/>
+<wire x1="84.5" y1="19.08" x2="88.0" y2="19.08" width="0.35" layer="1"/>
+<wire x1="88.0" y1="19.08" x2="88.0" y2="16.54" width="0.35" layer="1"/>
+<wire x1="88.0" y1="16.54" x2="92.0" y2="16.54" width="0.35" layer="1"/>
+</signal>
+<signal name="BUZZ_SIG">
+<contactref element="U1_R" pad="8"/>
+<contactref element="R5" pad="1"/>
+<wire x1="62.7" y1="56.22" x2="64.3" y2="56.22" width="0.35" layer="16"/>
+<wire x1="64.3" y1="56.22" x2="64.3" y2="22.0" width="0.35" layer="16"/>
+<wire x1="64.3" y1="22.0" x2="74.0" y2="22.0" width="0.35" layer="16"/>
+</signal>
+<signal name="ECHO_3V3">
+<contactref element="U1_R" pad="7"/>
+<contactref element="R3" pad="2"/>
+<contactref element="R4" pad="1"/>
+<wire x1="62.7" y1="58.76" x2="66.2" y2="58.76" width="0.35" layer="16"/>
+<wire x1="66.2" y1="58.76" x2="66.2" y2="37.54" width="0.35" layer="16"/>
+<wire x1="66.2" y1="37.54" x2="77.0" y2="37.54" width="0.35" layer="16"/>
+<wire x1="77.0" y1="37.54" x2="83.0" y2="37.54" width="0.35" layer="16"/>
+</signal>
+<signal name="ECHO_5V">
+<contactref element="J_HCSR04" pad="3"/>
+<contactref element="R3" pad="1"/>
+<wire x1="92.0" y1="29.92" x2="83.0" y2="29.92" width="0.35" layer="1"/>
+</signal>
+<signal name="GND">
+<contactref element="U1_L" pad="14"/>
+<contactref element="U1_R" pad="14"/>
+<contactref element="J_HOME" pad="2"/>
+<contactref element="R2" pad="2"/>
+<contactref element="Q1" pad="3"/>
+<contactref element="J_BTS7960" pad="6"/>
+<contactref element="J_PWR_IN" pad="1"/>
+<contactref element="J_BUCK_IN" pad="2"/>
+<contactref element="J_BUCK_OUT" pad="2"/>
+<contactref element="C1" pad="2"/>
+<contactref element="C2" pad="2"/>
+<contactref element="J_PB1_KECIL" pad="2"/>
+<contactref element="J_PB2_SEDANG" pad="2"/>
+<contactref element="J_PB3_BESAR" pad="2"/>
+<contactref element="J_PB4_RESET" pad="2"/>
+<contactref element="J_TOP" pad="2"/>
+<contactref element="J_LCD" pad="1"/>
+<contactref element="J_MPU6050" pad="2"/>
+<contactref element="J_HCSR04" pad="4"/>
+<contactref element="R4" pad="2"/>
+<contactref element="Q2" pad="1"/>
+<wire x1="9.0" y1="10.0" x2="9.0" y2="15.0" width="0.7" layer="16"/>
+<wire x1="9.0" y1="15.0" x2="12.54" y2="15.0" width="0.7" layer="16"/>
+<wire x1="12.54" y1="15.0" x2="12.54" y2="23.0" width="0.7" layer="16"/>
+<wire x1="9.0" y1="10.0" x2="9.0" y2="6.0" width="0.7" layer="16"/>
+<wire x1="9.0" y1="6.0" x2="27.5" y2="6.0" width="0.7" layer="16"/>
+<wire x1="27.5" y1="6.0" x2="27.5" y2="14.0" width="0.7" layer="16"/>
+<wire x1="27.5" y1="14.0" x2="27.54" y2="23.0" width="0.7" layer="16"/>
+<wire x1="27.5" y1="6.0" x2="37.08" y2="6.0" width="0.7" layer="16"/>
+<wire x1="37.08" y1="6.0" x2="37.08" y2="14.0" width="0.7" layer="16"/>
+<wire x1="37.08" y1="14.0" x2="39.5" y2="14.0" width="0.7" layer="16"/>
+<wire x1="39.5" y1="14.0" x2="39.5" y2="40.98" width="0.7" layer="16"/>
+<wire x1="39.5" y1="40.98" x2="37.3" y2="40.98" width="0.7" layer="16"/>
+<wire x1="37.08" y1="6.0" x2="45.54" y2="6.0" width="0.7" layer="16"/>
+<wire x1="45.54" y1="6.0" x2="45.54" y2="10.0" width="0.7" layer="16"/>
+<wire x1="45.54" y1="6.0" x2="54.54" y2="6.0" width="0.7" layer="16"/>
+<wire x1="54.54" y1="6.0" x2="54.54" y2="10.0" width="0.7" layer="16"/>
+<wire x1="54.54" y1="6.0" x2="59.5" y2="6.0" width="0.7" layer="16"/>
+<wire x1="59.5" y1="6.0" x2="59.5" y2="40.98" width="0.7" layer="16"/>
+<wire x1="59.5" y1="40.98" x2="62.7" y2="40.98" width="0.7" layer="16"/>
+<wire x1="59.5" y1="6.0" x2="63.54" y2="6.0" width="0.7" layer="16"/>
+<wire x1="63.54" y1="6.0" x2="63.54" y2="10.0" width="0.7" layer="16"/>
+<wire x1="63.54" y1="6.0" x2="72.54" y2="6.0" width="0.7" layer="16"/>
+<wire x1="72.54" y1="6.0" x2="72.54" y2="10.0" width="0.7" layer="16"/>
+<wire x1="72.54" y1="6.0" x2="84.5" y2="6.0" width="0.7" layer="16"/>
+<wire x1="84.5" y1="6.0" x2="84.5" y2="14.0" width="0.7" layer="16"/>
+<wire x1="77.0" y1="29.92" x2="77.0" y2="14.0" width="0.7" layer="1"/>
+<wire x1="77.0" y1="14.0" x2="77.0" y2="6.0" width="0.7" layer="16"/>
+<wire x1="9.0" y1="10.0" x2="5.5" y2="10.0" width="0.7" layer="16"/>
+<wire x1="5.5" y1="10.0" x2="5.5" y2="34.3" width="0.7" layer="16"/>
+<wire x1="5.5" y1="34.3" x2="8.0" y2="34.3" width="0.7" layer="16"/>
+<wire x1="5.5" y1="34.3" x2="5.5" y2="71.46" width="0.7" layer="16"/>
+<wire x1="5.5" y1="71.46" x2="8.0" y2="71.46" width="0.7" layer="16"/>
+<wire x1="8.0" y1="71.46" x2="20.5" y2="71.46" width="0.7" layer="16"/>
+<wire x1="20.5" y1="71.46" x2="20.5" y2="74.0" width="0.7" layer="16"/>
+<wire x1="20.5" y1="74.0" x2="24.0" y2="74.0" width="0.7" layer="16"/>
+<wire x1="20.5" y1="71.46" x2="20.5" y2="61.3" width="0.7" layer="16"/>
+<wire x1="20.5" y1="61.3" x2="18.0" y2="61.3" width="0.7" layer="16"/>
+<wire x1="84.5" y1="14.0" x2="96.0" y2="14.0" width="0.7" layer="16"/>
+<wire x1="96.0" y1="14.0" x2="96.0" y2="27.38" width="0.7" layer="16"/>
+<wire x1="96.0" y1="27.38" x2="92.0" y2="27.38" width="0.7" layer="16"/>
+<wire x1="92.0" y1="27.38" x2="96.0" y2="27.38" width="0.7" layer="1"/>
+<wire x1="96.0" y1="27.38" x2="96.0" y2="46.46" width="0.7" layer="1"/>
+<wire x1="96.0" y1="46.46" x2="92.0" y2="46.46" width="0.7" layer="1"/>
+<wire x1="96.0" y1="46.46" x2="96.0" y2="63.0" width="0.7" layer="1"/>
+<wire x1="96.0" y1="63.0" x2="92.0" y2="63.0" width="0.7" layer="1"/>
+<wire x1="96.0" y1="63.0" x2="96.0" y2="71.46" width="0.7" layer="1"/>
+<wire x1="96.0" y1="71.46" x2="92.0" y2="71.46" width="0.7" layer="1"/>
+<via x="77.0" y="14.0" extent="1-16" drill="0.5" diameter="1.0"/>
+<via x="92.0" y="27.38" extent="1-16" drill="0.5" diameter="1.0"/>
+</signal>
+<signal name="HOME_SIG">
+<contactref element="U1_L" pad="6"/>
+<contactref element="J_HOME" pad="3"/>
+<wire x1="37.3" y1="61.3" x2="33.5" y2="61.3" width="0.35" layer="1"/>
+<wire x1="33.5" y1="61.3" x2="33.5" y2="70.8" width="0.35" layer="1"/>
+<wire x1="33.5" y1="70.8" x2="11.0" y2="70.8" width="0.35" layer="1"/>
+<wire x1="11.0" y1="70.8" x2="11.0" y2="68.92" width="0.35" layer="1"/>
+<wire x1="11.0" y1="68.92" x2="8.0" y2="68.92" width="0.35" layer="1"/>
+</signal>
+<signal name="I2C_SCL">
+<contactref element="U1_R" pad="2"/>
+<contactref element="J_LCD" pad="4"/>
+<contactref element="J_MPU6050" pad="3"/>
+<wire x1="62.7" y1="71.46" x2="74.0" y2="71.46" width="0.35" layer="1"/>
+<wire x1="74.0" y1="71.46" x2="74.0" y2="55.38" width="0.35" layer="16"/>
+<wire x1="74.0" y1="55.38" x2="74.0" y2="43.92" width="0.35" layer="16"/>
+<wire x1="74.0" y1="55.38" x2="92.0" y2="55.38" width="0.35" layer="1"/>
+<wire x1="74.0" y1="43.92" x2="92.0" y2="43.92" width="0.35" layer="1"/>
+<via x="74.0" y="71.46" extent="1-16" drill="0.5" diameter="1.0"/>
+<via x="74.0" y="55.38" extent="1-16" drill="0.5" diameter="1.0"/>
+<via x="74.0" y="43.92" extent="1-16" drill="0.5" diameter="1.0"/>
+</signal>
+<signal name="I2C_SDA">
+<contactref element="U1_R" pad="5"/>
+<contactref element="J_LCD" pad="3"/>
+<contactref element="J_MPU6050" pad="4"/>
+<wire x1="62.7" y1="63.84" x2="71.0" y2="63.84" width="0.35" layer="1"/>
+<wire x1="71.0" y1="63.84" x2="71.0" y2="57.92" width="0.35" layer="1"/>
+<wire x1="71.0" y1="57.92" x2="92.0" y2="57.92" width="0.35" layer="1"/>
+<wire x1="71.0" y1="57.92" x2="71.0" y2="41.38" width="0.35" layer="1"/>
+<wire x1="71.0" y1="41.38" x2="92.0" y2="41.38" width="0.35" layer="1"/>
+</signal>
+<signal name="MOTOR_LPWM">
+<contactref element="U1_L" pad="8"/>
+<contactref element="J_BTS7960" pad="2"/>
+<wire x1="37.3" y1="56.22" x2="25.0" y2="56.22" width="0.35" layer="16"/>
+<wire x1="25.0" y1="56.22" x2="25.0" y2="44.46" width="0.35" layer="16"/>
+<wire x1="25.0" y1="44.46" x2="8.0" y2="44.46" width="0.35" layer="16"/>
+</signal>
+<signal name="MOTOR_RPWM">
+<contactref element="U1_L" pad="9"/>
+<contactref element="J_BTS7960" pad="1"/>
+<wire x1="37.3" y1="53.68" x2="28.0" y2="53.68" width="0.35" layer="1"/>
+<wire x1="28.0" y1="53.68" x2="28.0" y2="47.0" width="0.35" layer="1"/>
+<wire x1="28.0" y1="47.0" x2="22.0" y2="47.0" width="0.35" layer="1"/>
+<wire x1="22.0" y1="47.0" x2="8.0" y2="47.0" width="0.35" layer="16"/>
+<via x="22.0" y="47.0" extent="1-16" drill="0.5" diameter="1.0"/>
+</signal>
+<signal name="PB_BESAR">
+<contactref element="U1_L" pad="11"/>
+<contactref element="J_PB3_BESAR" pad="1"/>
+<wire x1="37.3" y1="48.6" x2="52.0" y2="48.6" width="0.35" layer="16"/>
+<wire x1="52.0" y1="48.6" x2="52.0" y2="22.5" width="0.35" layer="16"/>
+<wire x1="52.0" y1="22.5" x2="61.0" y2="22.5" width="0.35" layer="1"/>
+<wire x1="61.0" y1="22.5" x2="61.0" y2="10.0" width="0.35" layer="1"/>
+<via x="52.0" y="22.5" extent="1-16" drill="0.5" diameter="1.0"/>
+</signal>
+<signal name="PB_KECIL">
+<contactref element="U1_L" pad="13"/>
+<contactref element="J_PB1_KECIL" pad="1"/>
+<wire x1="37.3" y1="43.52" x2="43.0" y2="43.52" width="0.35" layer="16"/>
+<wire x1="43.0" y1="43.52" x2="43.0" y2="10.0" width="0.35" layer="16"/>
+</signal>
+<signal name="PB_RESET">
+<contactref element="U1_L" pad="10"/>
+<contactref element="J_PB4_RESET" pad="1"/>
+<wire x1="37.3" y1="51.14" x2="55.5" y2="51.14" width="0.35" layer="16"/>
+<wire x1="55.5" y1="51.14" x2="55.5" y2="27.0" width="0.35" layer="16"/>
+<wire x1="55.5" y1="27.0" x2="70.0" y2="27.0" width="0.35" layer="1"/>
+<wire x1="70.0" y1="27.0" x2="70.0" y2="10.0" width="0.35" layer="1"/>
+<via x="55.5" y="27.0" extent="1-16" drill="0.5" diameter="1.0"/>
+</signal>
+<signal name="PB_SEDANG">
+<contactref element="U1_L" pad="12"/>
+<contactref element="J_PB2_SEDANG" pad="1"/>
+<wire x1="37.3" y1="46.06" x2="48.0" y2="46.06" width="0.35" layer="16"/>
+<wire x1="48.0" y1="46.06" x2="48.0" y2="10.0" width="0.35" layer="16"/>
+<wire x1="48.0" y1="10.0" x2="52.0" y2="10.0" width="0.35" layer="16"/>
+</signal>
+<signal name="TOP_SIG">
+<contactref element="U1_R" pad="1"/>
+<contactref element="J_TOP" pad="3"/>
+<wire x1="62.7" y1="74.0" x2="88.0" y2="74.0" width="0.35" layer="1"/>
+<wire x1="88.0" y1="74.0" x2="88.0" y2="68.92" width="0.35" layer="1"/>
+<wire x1="88.0" y1="68.92" x2="92.0" y2="68.92" width="0.35" layer="1"/>
+</signal>
+<signal name="TRIG">
+<contactref element="U1_R" pad="6"/>
+<contactref element="J_HCSR04" pad="2"/>
+<wire x1="62.7" y1="61.3" x2="68.5" y2="61.3" width="0.35" layer="1"/>
+<wire x1="68.5" y1="61.3" x2="68.5" y2="36.1" width="0.35" layer="1"/>
+<wire x1="68.5" y1="36.1" x2="68.5" y2="32.46" width="0.35" layer="16"/>
+<wire x1="68.5" y1="32.46" x2="92.0" y2="32.46" width="0.35" layer="1"/>
+<via x="68.5" y="36.1" extent="1-16" drill="0.5" diameter="1.0"/>
+<via x="68.5" y="32.46" extent="1-16" drill="0.5" diameter="1.0"/>
+</signal>
+<signal name="VIBE_DRAIN">
+<contactref element="Q1" pad="2"/>
+<contactref element="D1" pad="1"/>
+<contactref element="J_VIBE" pad="1"/>
+<wire x1="18.0" y1="63.84" x2="14.0" y2="63.84" width="0.7" layer="1"/>
+<wire x1="14.0" y1="63.84" x2="11.0" y2="63.84" width="0.7" layer="1"/>
+<wire x1="11.0" y1="63.84" x2="11.0" y2="62.0" width="0.7" layer="1"/>
+<wire x1="11.0" y1="62.0" x2="8.0" y2="62.0" width="0.7" layer="1"/>
+</signal>
+<signal name="VIBE_GATE">
+<contactref element="R1" pad="2"/>
+<contactref element="R2" pad="1"/>
+<contactref element="Q1" pad="1"/>
+<wire x1="28.0" y1="66.38" x2="24.0" y2="66.38" width="0.35" layer="1"/>
+<wire x1="24.0" y1="66.38" x2="18.0" y2="66.38" width="0.35" layer="1"/>
+</signal>
+<signal name="VIBE_PWM">
+<contactref element="U1_L" pad="7"/>
+<contactref element="R1" pad="1"/>
+<wire x1="37.3" y1="58.76" x2="28.0" y2="58.76" width="0.35" layer="1"/>
+</signal>
+<signal name="V_VIBE">
+<contactref element="D1" pad="2"/>
+<contactref element="J_VIBE" pad="2"/>
+<contactref element="JP_VIBE" pad="2"/>
+<wire x1="16.54" y1="51.5" x2="16.54" y2="56.22" width="0.7" layer="1"/>
+<wire x1="16.54" y1="56.22" x2="14.0" y2="56.22" width="0.7" layer="1"/>
+<wire x1="14.0" y1="56.22" x2="8.0" y2="56.92" width="0.7" layer="1"/>
+</signal>
+</signals></board></drawing></eagle>

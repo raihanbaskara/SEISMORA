@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#EBF0F4" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3C18 9 26 16 26 22a10 10 0 1 1-20 0C6 16 14 9 16 3z' fill='%230E7C86'/%3E%3C/svg%3E" />
+  <title>TSUNAMI — EduKit Wave &amp; Telemetry System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal: #0E7C86;
+      --teal-dark: #0A626A;
+      --teal-deep: #0D3B46;
+      --teal-soft: #E6F4F5;
+      --emerald: #10B981;
+      --amber: #D97706;
+      --crimson: #BE123C;
+      --canvas: #EBF0F4;
+      --surface-well: #F1F5F9;
+      --ink: #0F172A;
+      --ink-2: #475569;
+      --ink-muted: #64748B;
+      --display: 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body {
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--canvas);
+      color: var(--ink);
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    h1, h2, .brand-title, .float-val, .ctrl-title { font-family: var(--display); letter-spacing: -0.025em; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    .dashboard-frame {
+      max-width: 1180px;
+      width: 100%;
+      min-height: 691px;
+      display: flex;
+      flex-direction: column;
+      background: #FAFBFD;
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      padding: 24px 32px 30px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .tab-view { flex: 1; display: flex; flex-direction: column; }
+
+    /* Header & Floating Pill Nav (Image 1) */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 54px;
+      margin-bottom: 22px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-title { font-size: 21px; font-weight: 800; letter-spacing: 0.01em; line-height: 1; display: block; color: var(--ink); }
+    .brand-sub { font-size: 9.5px; font-weight: 600; color: var(--teal); line-height: 1; margin-top: 4px; display: block; }
+    .nav-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: #FFFFFF;
+      padding: 5px 6px;
+      border-radius: 9999px;
+      border: 1px solid rgba(15, 23, 42, 0.05);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .nav-tab {
+      background: transparent;
+      color: var(--ink-muted);
+      border: none;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .nav-tab:hover { color: var(--ink); background: rgba(15, 23, 42, 0.04); }
+    .nav-tab.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+    }
+    .topbar-right { display: flex; align-items: center; gap: 10px; position: relative; }
+    .btn-stop {
+      background: var(--crimson);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 9999px;
+      height: 36px;
+      padding: 0 16px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 4px 12px rgba(190, 18, 60, 0.20);
+      transition: transform 0.2s cubic-bezier(0.32, 0.72, 0, 1), background 0.2s ease;
+    }
+    .btn-stop:hover { background: #9F1239; }
+    .btn-stop:active { transform: scale(0.95); }
+    .btn-icon {
+      width: 36px; height: 36px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      color: var(--ink);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; position: relative;
+      transition: transform 0.2s cubic-bezier(0.32, 0.72, 0, 1), background 0.2s ease;
+    }
+    .btn-icon:hover { background: var(--surface-well); transform: translateY(-1px); }
+    .notif-dot {
+      width: 8px; height: 8px; border-radius: 9999px;
+      background: var(--crimson); position: absolute; top: 1px; right: 1px;
+      border: 2px solid #FFFFFF;
+    }
+    .notif-popover {
+      position: absolute; right: 0; top: 44px; width: 284px;
+      background: #FFFFFF; border-radius: 18px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.14);
+      border: 1px solid rgba(15, 23, 42, 0.06); padding: 14px; z-index: 40;
+    }
+
+    /* Main Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.32fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Hero */
+    .hero-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .hero-h1 { font-size: 34px; font-weight: 700; color: #18181B; line-height: 1.1; letter-spacing: -0.03em; margin: 0; }
+
+    .droplet-stage {
+      position: relative;
+      width: 100%;
+      height: 472px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      background: linear-gradient(180deg, #F1F5F9 0%, #E4F1F3 100%);
+      border-radius: 22px;
+      border: 1px solid rgba(15, 23, 42, 0.045);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      padding: 12px;
+    }
+    @keyframes gentleFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    .droplet-svg {
+      width: 305px; max-width: 100%; height: auto; max-height: 396px;
+      animation: gentleFloat 6s ease-in-out infinite;
+      filter: drop-shadow(0 18px 28px rgba(14, 90, 115, 0.16));
+    }
+
+    .float-metric-card {
+      position: absolute;
+      background: #FFFFFF;
+      border-radius: 16px;
+      border: 1px solid rgba(15, 23, 42, 0.05);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.09);
+      padding: 10px 15px;
+      z-index: 10;
+      transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1), box-shadow 0.3s ease;
+    }
+    .float-metric-card:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12); }
+    .float-lbl { font-size: 11px; color: var(--ink-muted); margin: 0; line-height: 1.2; }
+    .float-val { font-size: 20px; font-weight: 700; color: var(--ink); margin: 2px 0 0; line-height: 1.25; }
+
+    .glass-date-card {
+      position: absolute;
+      bottom: 14%; right: 4%;
+      width: 168px;
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-radius: 16px;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 11px 14px;
+      z-index: 10;
+    }
+
+    /* Bento Grid Right (Image 2 Rounded Cards) */
+    .right-col { display: flex; flex-direction: column; gap: 14px; }
+    .top-bento-row { display: grid; grid-template-columns: 146px 1fr; gap: 14px; }
+    .status-stack { display: flex; flex-direction: column; gap: 14px; }
+    .bottom-bento-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .bento-card {
+      background: #FFFFFF;
+      border-radius: 22px;
+      border: 1px solid rgba(15, 23, 42, 0.05);
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.055);
+    }
+    .stat-card {
+      height: 142px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-title-sm { font-size: 12px; font-weight: 600; color: var(--ink-2); line-height: 1; }
+
+    .status-orb {
+      width: 78px; height: 78px; border-radius: 9999px;
+      background-color: var(--emerald);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 800; color: #022C22; letter-spacing: 0.04em;
+      transition: background-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .status-orb.state-need-home { background-color: #FEF3C7; border: 1.5px solid #F59E0B; box-shadow: 0 4px 14px rgba(217, 119, 6, 0.14); color: #92400E; }
+    .status-orb.state-moving { background-color: #E2F3F5; border: 1.5px solid rgba(14, 124, 134, 0.35); box-shadow: 0 4px 14px rgba(14, 124, 134, 0.14); color: #0B5F68; }
+    .status-orb.state-danger { background-color: #FFF1F2; border: 1.5px solid #FECDD3; box-shadow: 0 4px 14px rgba(190, 18, 60, 0.14); color: var(--crimson); }
+
+    .power-btn-outer {
+      width: 82px; height: 82px; border-radius: 9999px;
+      background: linear-gradient(180deg, #F1F7F8 0%, #E2F0F2 100%);
+      border: 1px solid rgba(14, 124, 134, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 12px rgba(14, 124, 134, 0.08);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; outline: none; padding: 0;
+      transition: transform 0.2s cubic-bezier(0.32, 0.72, 0, 1), background 0.2s ease;
+    }
+    .power-btn-outer:hover { background: linear-gradient(180deg, #E8F4F5 0%, #D7ECEF 100%); }
+    .power-btn-outer:active { transform: scale(0.94); }
+    .power-btn-inner {
+      width: 58px; height: 58px; border-radius: 9999px;
+      background: #FFFFFF;
+      border: 2px solid rgba(14, 124, 134, 0.28);
+      box-shadow: 0 3px 10px rgba(14, 124, 134, 0.10);
+      display: flex; align-items: center; justify-content: center;
+      color: #0B5F68; font-size: 10px; font-weight: 800; letter-spacing: 0.05em;
+    }
+    .power-btn-outer.is-busy .power-btn-inner {
+      background: #FEF3C7;
+      border-color: #F59E0B;
+      color: #92400E;
+    }
+
+    /* Chart Card */
+    .chart-card {
+      height: 298px;
+      padding: 14px 16px 16px;
+      display: flex; flex-direction: column;
+      position: relative;
+    }
+    .chart-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .sensor-pill-btn {
+      background: var(--surface-well); border: 1px solid rgba(15, 23, 42, 0.07); border-radius: 9999px;
+      padding: 5px 12px; font-size: 10.5px; font-weight: 600; color: var(--ink);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      display: inline-flex; align-items: center; gap: 5px;
+      cursor: pointer; font-family: inherit;
+    }
+    .dropdown-menu {
+      position: absolute; left: 0; top: 32px; width: 164px;
+      background: #FFFFFF; border-radius: 16px;
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.12);
+      border: 1px solid rgba(15, 23, 42, 0.06); padding: 6px; z-index: 30;
+    }
+    .dropdown-item {
+      display: block; width: 100%; text-align: left; border: none; background: transparent;
+      padding: 7px 11px; border-radius: 10px; font-size: 11px; color: var(--ink); cursor: pointer; font-family: inherit;
+    }
+    .dropdown-item:hover { background: var(--teal-soft); color: var(--teal); }
+    .chart-panel {
+      flex: 1; background: var(--surface-well); border-radius: 16px;
+      padding: 16px 14px 0; position: relative;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 4px;
+      overflow: hidden;
+    }
+    .chart-bar {
+      flex: 1; border-radius: 6px 6px 0 0; background-color: #CBD5E1;
+      cursor: pointer; min-width: 5px;
+      transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+    }
+    .chart-bar:hover { background-color: #A7CFD4; }
+    .chart-bar.active { background-color: #4AA6B0; }
+    .chart-tooltip {
+      position: absolute; background: #FFFFFF; border-radius: 12px;
+      padding: 7px 11px; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.10);
+      pointer-events: none; z-index: 15; min-width: 110px;
+      transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Mode Buttons & Bottom Cards */
+    .control-card { padding: 16px 18px; min-height: 224px; display: flex; flex-direction: column; justify-content: space-between; }
+    .volume-card { padding: 16px 18px 0; min-height: 224px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+    .meta-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--surface-well); border-radius: 9999px; padding: 4px 10px;
+      font-size: 10px; color: var(--ink-2);
+    }
+    .mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+    .mode-btn {
+      border-radius: 14px; padding: 9px 10px; font-size: 11px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+      cursor: pointer; border: 1px solid #E2E8F0; background: #F8FAFC; color: var(--ink);
+      min-height: 54px; font-family: inherit;
+      transition: transform 0.2s cubic-bezier(0.32, 0.72, 0, 1), background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .mode-btn:hover:not(:disabled) { background: var(--teal-soft); border-color: rgba(14, 124, 134, 0.35); transform: translateY(-1px); }
+    .mode-btn:active:not(:disabled) { transform: scale(0.97); }
+    .mode-btn.is-active { background: linear-gradient(180deg, #EFF7F8 0%, #E0F0F2 100%); border-color: rgba(14, 124, 134, 0.38); color: #0B5F68; box-shadow: 0 2px 8px rgba(14, 124, 134, 0.08); }
+    .mode-btn.is-active span { color: #0B5F68 !important; }
+    .mode-btn:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    /* Double-Bezel Controls & Pulley Speed Slider */
+    .bezel-tray {
+      background: var(--surface-well);
+      border: 1px solid rgba(15, 23, 42, 0.05);
+      border-radius: 16px;
+      padding: 5px;
+      margin-top: 8px;
+    }
+    .bezel-core {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 9px 11px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    .seg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .seg-btn {
+      border: 1px solid #E2E8F0;
+      border-radius: 9999px;
+      padding: 7px 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      background: #F8FAFC;
+      color: var(--ink-2);
+      min-height: 36px;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      transition: all 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .seg-btn:active { transform: scale(0.97); }
+    .seg-btn.is-on {
+      background: linear-gradient(180deg, #EFF7F8 0%, #DFEFF1 100%);
+      border-color: rgba(14, 124, 134, 0.28);
+      color: #0B5F68;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 8px rgba(14, 124, 134, 0.08);
+    }
+    .seg-btn.is-off {
+      background: #E2E8F0;
+      border-color: #CBD5E1;
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+    .katrol-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: #E2E8F0;
+      outline: none;
+      cursor: pointer;
+      margin: 6px 0 2px;
+    }
+    .katrol-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #E4F2F4;
+      border: 2.5px solid var(--teal);
+      box-shadow: 0 2px 6px rgba(14, 124, 134, 0.20);
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .katrol-range::-webkit-slider-thumb:hover { transform: scale(1.12); }
+
+    /* Secondary Tabs & Control Deck */
+    .two-col { display: grid; grid-template-columns: 1.16fr 0.94fr; gap: 18px; flex: 1; align-items: stretch; }
+    .ctrl-col { display: flex; flex-direction: column; gap: 16px; }
+    .ctrl-title { font-size: 19px; font-weight: 700; color: var(--ink); margin: 0; line-height: 1.2; }
+    .ctrl-sub { font-size: 12.5px; color: var(--ink-muted); margin: 4px 0 0; line-height: 1.4; }
+    .ctrl-bezel {
+      background: var(--surface-well);
+      border-radius: 18px;
+      padding: 6px;
+      border: 1px solid rgba(15, 23, 42, 0.05);
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+    }
+    .jog-btn {
+      border: none;
+      border-radius: 13px;
+      padding: 12px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.2s cubic-bezier(0.32, 0.72, 0, 1), background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .jog-btn:active { transform: scale(0.97); }
+    .jog-btn.is-up {
+      background: linear-gradient(180deg, #F1F7F8 0%, #E2F0F2 100%);
+      color: #0B5F68;
+      border: 1px solid rgba(14, 124, 134, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 8px rgba(14, 124, 134, 0.08);
+    }
+    .jog-btn.is-up:hover { background: linear-gradient(180deg, #E8F4F5 0%, #D7ECEF 100%); }
+    .jog-btn.is-stop { background: #FFF1F2; color: var(--crimson); border: 1px solid #FECDD3; box-shadow: 0 2px 6px rgba(190, 18, 60, 0.08); }
+    .jog-btn.is-stop:hover { background: #FFE4E6; }
+    .jog-btn.is-down { background: #FFFFFF; color: var(--ink); border: 1px solid #CBD5E1; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); }
+    .jog-btn.is-down:hover { background: #F8FAFC; border-color: var(--teal); color: var(--teal); }
+
+    .speed-tray {
+      background: #F8FAFC;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      border-radius: 16px;
+      padding: 13px 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .pwm-preset-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 8px; }
+    .pwm-chip {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      color: var(--ink-2);
+      border-radius: 9999px;
+      padding: 4px 10px;
+      font-size: 10.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .pwm-chip:hover { border-color: var(--teal); color: var(--teal); }
+    .pwm-chip.is-active { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+
+    .act-list { display: flex; flex-direction: column; }
+    .act-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 12px 0; border-top: 1px solid var(--surface-well);
+    }
+    .act-row:first-child { border-top: none; padding-top: 0; }
+    .act-row:last-child { padding-bottom: 0; }
+    .act-pill-btn {
+      padding: 8px 16px; border-radius: 9999px; border: 1px solid #E2E8F0;
+      background: #F8FAFC; color: var(--ink); font-size: 11.5px; font-weight: 700;
+      font-family: inherit; cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
+    }
+    .act-pill-btn:hover { background: var(--surface-well); }
+    .act-pill-btn.is-active {
+      background: linear-gradient(180deg, #EFF7F8 0%, #DFEFF1 100%);
+      border-color: rgba(14, 124, 134, 0.28);
+      color: #0B5F68;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 8px rgba(14, 124, 134, 0.08);
+    }
+
+    .cal-live-card {
+      background: linear-gradient(180deg, #F1F5F9 0%, #E4F1F3 100%);
+      color: var(--ink);
+      border-radius: 22px;
+      padding: 18px 20px;
+      border: 1px solid rgba(14, 124, 134, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+    .cal-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+    .cal-kpi-box {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.05);
+      border-radius: 15px;
+      padding: 11px 13px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+    .cal-kpi-lbl { font-size: 10.5px; color: var(--ink-muted); margin: 0; font-weight: 500; }
+    .cal-kpi-val { font-size: 17px; font-weight: 700; color: var(--ink); margin: 4px 0 0; line-height: 1.15; }
+
+    .field-shell {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--surface-well); border: 1px solid #E2E8F0; border-radius: 14px;
+      padding: 4px 14px 4px 4px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .field-shell:focus-within { border-color: var(--teal); background: #FFFFFF; box-shadow: 0 0 0 3px rgba(14, 124, 134, 0.10); }
+    .cal-input {
+      width: 100%; background: transparent; border: none; border-radius: 10px;
+      padding: 9px 10px; font-size: 14px; font-weight: 600; color: var(--ink); outline: none;
+    }
+    .field-unit { font-size: 11px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; }
+    .field-hint { font-size: 11px; color: var(--ink-muted); margin: 5px 0 0; }
+
+    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .btn-primary {
+      background: linear-gradient(180deg, #F1F7F8 0%, #E2F0F2 100%);
+      color: #0B5F68;
+      border: 1px solid rgba(14, 124, 134, 0.26);
+      border-radius: 9999px;
+      padding: 10px 18px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+      transition: transform 0.2s cubic-bezier(0.32, 0.72, 0, 1), background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 12px rgba(14, 124, 134, 0.08);
+    }
+    .btn-primary:hover { background: linear-gradient(180deg, #E8F4F5 0%, #D7ECEF 100%); }
+    .btn-primary:active { transform: scale(0.985); }
+    .btn-dark {
+      background: var(--ink); color: #FFFFFF; border: none; border-radius: 9999px;
+      padding: 10px 16px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; }
+    th { background: var(--surface-well); color: var(--ink-2); padding: 10px 12px; position: sticky; top: 0; }
+    td { padding: 8px 12px; border-top: 1px solid #F1F5F9; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 50;
+      background: var(--ink); color: #FFFFFF; font-size: 12px; font-weight: 500;
+      padding: 10px 18px; border-radius: 9999px; box-shadow: 0 10px 25px rgba(15,23,42,0.22);
+      display: flex; align-items: center; gap: 8px;
+      opacity: 0; transform: translateY(8px); pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1024px) {
+      .dashboard-frame { min-height: auto; padding: 22px 24px 28px; }
+      .main-grid, .two-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      body { padding: 10px; }
+      .dashboard-frame { padding: 18px 16px 24px; }
+      .top-bento-row, .bottom-bento-row, .three-col, .ctrl-bezel, .cal-kpi-grid { grid-template-columns: 1fr; }
+      .status-stack { flex-direction: row; }
+      .status-stack > div { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast-banner" class="toast">
+    <span style="width:8px;height:8px;border-radius:9999px;background:#0E7C86;display:inline-block;"></span>
+    <span id="toast-text">Notification</span>
+  </div>
+
+  <main class="dashboard-frame">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <a href="#dashboard" onclick="event.preventDefault(); switchTab('Dashboard');" class="brand">
+        <svg id="wqms-logo" width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div>
+          <span class="brand-title">TSUNAMI</span>
+          <span id="conn-badge" class="brand-sub mono">CONNECTING...</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <button data-tab="Dashboard" onclick="switchTab('Dashboard')" class="nav-tab active">Dashboard</button>
+        <button data-tab="Control" onclick="switchTab('Control')" class="nav-tab">Control &amp; Cal</button>
+        <button data-tab="Data Record" onclick="switchTab('Data Record')" class="nav-tab">Data Record</button>
+      </nav>
+
+      <div class="topbar-right">
+        <button onclick="sendCmd('stop')" class="btn-stop">STOP</button>
+        <button id="notif-btn" onclick="toggleNotifications()" aria-label="Log Sistem" class="btn-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span id="notif-dot" class="notif-dot hidden"></span>
+        </button>
+
+        <div id="notif-popover" class="notif-popover hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <span style="font-size:12px;font-weight:700;">Log Kejadian Sistem</span>
+            <button onclick="clearNotifDot()" style="font-size:10px;color:#0E7C86;background:none;border:none;cursor:pointer;font-weight:600;">Tandai dibaca</button>
+          </div>
+          <div id="notif-list" style="display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto;font-size:11px;"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- TAB 1: DASHBOARD -->
+    <div id="view-Dashboard" class="tab-view">
+      <div class="main-grid">
+
+        <!-- LEFT: HERO + 3D DROPLET -->
+        <section>
+          <div class="hero-head">
+            <h1 class="hero-h1">Tsunami Monitor</h1>
+          </div>
+
+          <div class="droplet-stage">
+            <svg viewBox="0 0 360 430" class="droplet-svg" xmlns="http://www.w3.org/2000/svg" aria-label="Water Telemetry">
+              <defs>
+                <radialGradient id="dropBaseGrad" cx="48%" cy="62%" r="55%" fx="42%" fy="58%">
+                  <stop offset="0%" stop-color="#D6F4FB" /><stop offset="35%" stop-color="#87D4E6" />
+                  <stop offset="68%" stop-color="#3A98B0" /><stop offset="88%" stop-color="#176178" />
+                  <stop offset="100%" stop-color="#0B3345" />
+                </radialGradient>
+                <linearGradient id="leftRimGrad" x1="0" y1="0.2" x2="0.6" y2="0.8">
+                  <stop offset="0%" stop-color="#0A2842" stop-opacity="0.88" /><stop offset="30%" stop-color="#1E6085" stop-opacity="0.45" />
+                  <stop offset="65%" stop-color="#9BE3F2" stop-opacity="0.1" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="specularLeft" x1="0.2" y1="0" x2="0.8" y2="1">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" /><stop offset="45%" stop-color="#E6FAFF" stop-opacity="0.72" />
+                  <stop offset="100%" stop-color="#9BE6F5" stop-opacity="0" />
+                </linearGradient>
+                <radialGradient id="bottomCaustic" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#E8FDFF" stop-opacity="0.95" /><stop offset="55%" stop-color="#7EE2F5" stop-opacity="0.65" />
+                  <stop offset="100%" stop-color="#1A849E" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="bubbleGrad" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" /><stop offset="28%" stop-color="#C8F4FC" stop-opacity="0.75" />
+                  <stop offset="68%" stop-color="#2E8CA6" stop-opacity="0.78" /><stop offset="92%" stop-color="#0B3B4D" stop-opacity="0.92" />
+                  <stop offset="100%" stop-color="#072736" stop-opacity="0.95" />
+                </radialGradient>
+                <radialGradient id="floorGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#3BB2CC" stop-opacity="0.35" /><stop offset="60%" stop-color="#7AD9EB" stop-opacity="0.14" />
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+                </radialGradient>
+                <clipPath id="dropletClip"><path d="M180 28 C194 74, 294 166, 294 256 C294 334, 244 378, 180 378 C116 378, 66 334, 66 256 C66 166, 166 74, 180 28 Z" /></clipPath>
+                <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5" /></filter>
+                <filter id="tinyBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" /></filter>
+              </defs>
+              <ellipse cx="180" cy="382" rx="115" ry="18" fill="url(#floorGlow)" />
+              <path d="M180 25 C195 72, 297 166, 297 256 C297 336, 246 381, 180 381 C114 381, 63 336, 63 256 C63 166, 165 72, 180 25 Z" fill="#0E445A" opacity="0.22" />
+              <path d="M180 28 C194 74, 294 166, 294 256 C294 334, 244 378, 180 378 C116 378, 66 334, 66 256 C66 166, 166 74, 180 28 Z" fill="url(#dropBaseGrad)" stroke="#124D63" stroke-width="2" />
+              <g clip-path="url(#dropletClip)">
+                <path d="M180 28 C166 74, 66 166, 66 256 C66 334, 116 378, 180 378 C132 370, 86 328, 86 256 C86 174, 165 86, 180 28 Z" fill="url(#leftRimGrad)" />
+                <path d="M180 28 C194 74, 294 166, 294 256 C294 334, 244 378, 180 378 C236 368, 278 326, 278 256 C278 175, 195 86, 180 28 Z" fill="#0D485C" opacity="0.45" />
+                <path d="M168 62 C136 118, 82 184, 84 260 C86 308, 110 342, 144 358 C116 336, 102 298, 106 254 C112 188, 152 124, 174 68 Z" fill="url(#specularLeft)" filter="url(#tinyBlur)" />
+                <path d="M164 78 C132 132, 92 192, 94 258 C95 282, 102 304, 114 322 C104 298, 103 274, 106 250 C112 194, 145 134, 170 84 Z" fill="#FFFFFF" opacity="0.82" />
+                <ellipse cx="184" cy="342" rx="92" ry="38" fill="url(#bottomCaustic)" filter="url(#softBlur)" />
+                <path d="M114 348 C142 368, 216 368, 248 346 C222 374, 140 374, 114 348 Z" fill="#FFFFFF" opacity="0.82" />
+                <g transform="translate(216, 202)"><circle r="15" fill="url(#bubbleGrad)" stroke="#0D4357" stroke-width="1" /><ellipse cx="-4.5" cy="-5" rx="4.5" ry="2.8" transform="rotate(-32 -4.5 -5)" fill="#FFFFFF" opacity="0.92" /></g>
+                <g transform="translate(256, 218)"><circle r="10.5" fill="url(#bubbleGrad)" stroke="#0C3F52" stroke-width="0.9" /><ellipse cx="-3" cy="-3.5" rx="3.2" ry="2" transform="rotate(-30 -3 -3.5)" fill="#FFFFFF" opacity="0.92" /></g>
+                <g transform="translate(238, 258)"><circle r="11" fill="url(#bubbleGrad)" stroke="#0C3F52" stroke-width="0.9" /><ellipse cx="-3.5" cy="-3.8" rx="3.4" ry="2.1" transform="rotate(-28 -3.5 -3.8)" fill="#FFFFFF" opacity="0.9" /></g>
+                <g transform="translate(116, 286)"><circle r="10.5" fill="url(#bubbleGrad)" stroke="#0D4357" stroke-width="0.9" /><ellipse cx="-3.2" cy="-3.4" rx="3.2" ry="2" transform="rotate(-30 -3.2 -3.4)" fill="#FFFFFF" opacity="0.92" /></g>
+                <g transform="translate(152, 326)"><circle r="7.5" fill="url(#bubbleGrad)" /><circle cx="-2.2" cy="-2.2" r="2" fill="#FFFFFF" opacity="0.92" /></g>
+                <g transform="translate(206, 308)"><circle r="6.5" fill="url(#bubbleGrad)" /><circle cx="-2" cy="-2" r="1.8" fill="#FFFFFF" opacity="0.9" /></g>
+              </g>
+              <path d="M180 29 C165 76, 68 167, 68 256 C68 332, 117 376, 180 376" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.45" />
+              <g transform="translate(232, 386)"><path d="M0 -8 C3 -2, 8 2, 8 6 C8 10.5, 4.5 13, 0 13 C-4.5 13, -8 10.5, -8 6 C-8 2, -3 -2, 0 -8 Z" fill="url(#bubbleGrad)" stroke="#0E445A" stroke-width="0.9" /></g>
+              <g transform="translate(232, 408)"><circle r="8.5" fill="url(#bubbleGrad)" stroke="#0E445A" stroke-width="0.9" /></g>
+            </svg>
+
+            <div class="float-metric-card" style="top:25%;left:1%;min-width:116px;">
+              <p class="float-lbl">Getaran</p>
+              <p id="hero-vib" class="float-val mono">0.0 Hz</p>
+            </div>
+
+            <div class="float-metric-card" style="top:11%;right:8%;min-width:108px;">
+              <p class="float-lbl">Tinggi Air</p>
+              <p id="hero-water" class="float-val mono">0.0 cm</p>
+            </div>
+
+            <div class="float-metric-card" style="bottom:7%;left:4%;min-width:124px;">
+              <p class="float-lbl">Jarak HC-SR04</p>
+              <p id="hero-dist" class="float-val mono">21.5 cm</p>
+            </div>
+
+            <div class="glass-date-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span style="font-size:9px;font-weight:600;text-transform:uppercase;color:#CCCCCC;letter-spacing:0.05em;">Mode Aktif</span>
+                <span id="glass-home-badge" class="mono" style="font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px;background:rgba(255,255,255,0.16);color:#FFFFFF;">HOME: --</span>
+              </div>
+              <p id="glass-mode" style="font-size:15px;font-weight:600;color:#FFFFFF;margin:5px 0 0;line-height:1.2;">Belum siap</p>
+              <p id="glass-time" class="mono" style="font-size:11.5px;color:#E5E5E5;margin:3px 0 0;">--:--:--</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT: BENTO GRID -->
+        <section class="right-col">
+          <div class="top-bento-row">
+            <div class="status-stack">
+              <div class="bento-card stat-card">
+                <span class="card-title-sm">Status Alat</span>
+                <div id="status-indicator" class="status-orb state-need-home">
+                  <span id="status-orb-label">HOME?</span>
+                </div>
+              </div>
+              <div class="bento-card stat-card">
+                <span class="card-title-sm">RESET / Home</span>
+                <button id="reset-btn" onclick="sendCmd('reset')" class="power-btn-outer" title="Kembalikan papan ke sensor HOME bawah (D4)">
+                  <span id="reset-btn-text" class="power-btn-inner">RESET</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="bento-card chart-card">
+              <div class="chart-header">
+                <div style="display:flex;align-items:center;gap:8px;position:relative;">
+                  <span style="font-size:11px;color:var(--ink-2);">Pilih grafik :</span>
+                  <div style="position:relative;">
+                    <button id="sensor-dropdown-btn" onclick="toggleSensorMenu()" class="sensor-pill-btn">
+                      <span id="selected-sensor-label">Tinggi Air (cm)</span>
+                      <svg width="8" height="8" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    </button>
+                    <div id="sensor-dropdown-menu" class="dropdown-menu hidden">
+                      <button onclick="selectSensor('water')" class="dropdown-item">Tinggi Air (cm)</button>
+                      <button onclick="selectSensor('vib')" class="dropdown-item">Getaran (Hz)</button>
+                      <button onclick="selectSensor('dist')" class="dropdown-item">Jarak HC-SR04 (cm)</button>
+                    </div>
+                  </div>
+                </div>
+                <button onclick="switchTab('Data Record')" aria-label="Buka Data Record" class="btn-icon" style="width:32px;height:32px;background:#E8F4F5;color:#0B5F68;border:1px solid rgba(14,124,134,0.22);">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line><polyline points="8 7 17 7 17 16"></polyline>
+                  </svg>
+                </button>
+              </div>
+
+              <div id="chart-container" class="chart-panel">
+                <div id="chart-tooltip" class="chart-tooltip" style="left:52%;bottom:48%;">
+                  <p id="tooltip-time" class="mono" style="font-size:8.5px;color:var(--ink-muted);margin:0;white-space:nowrap;">--:--:--</p>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px;">
+                    <p id="tooltip-val" class="mono" style="font-size:8.5px;font-weight:700;color:var(--ink);margin:0;white-space:nowrap;">Air : 0.0 cm</p>
+                    <span style="width:5px;height:5px;border-radius:9999px;background:var(--teal);display:inline-block;"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottom-bento-row">
+            <div class="bento-card control-card">
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                  <h2 style="font-size:11px;font-weight:700;color:var(--ink-2);margin:0;">Kontrol Simulasi</h2>
+                  <span class="meta-pill" style="font-weight:600;">
+                    <span id="relay-dot" style="width:6px;height:6px;border-radius:9999px;background:var(--emerald);display:inline-block;"></span>
+                    <span id="relay-text">Getar: ON</span>
+                  </span>
+                </div>
+
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+                  <span id="pill-wifi" class="meta-pill mono">IP: --</span>
+                  <span id="pill-buzzer" onclick="sendCmd('buzzer_toggle')" class="meta-pill mono" style="cursor:pointer;">Buzzer: OFF</span>
+                </div>
+
+                <div class="mode-grid">
+                  <button id="btn-small" onclick="sendCmd('small')" class="mode-btn">
+                    <span style="font-size:9px;color:var(--teal);">WASPADA</span>
+                    <span>Kecil</span>
+                    <span class="mono" style="font-size:9px;color:var(--ink-muted);">8 cm</span>
+                  </button>
+                  <button id="btn-medium" onclick="sendCmd('medium')" class="mode-btn">
+                    <span style="font-size:9px;color:var(--amber);">BAHAYA</span>
+                    <span>Sedang</span>
+                    <span class="mono" style="font-size:9px;color:var(--ink-muted);">12 cm</span>
+                  </button>
+                  <button id="btn-large" onclick="sendCmd('large')" class="mode-btn">
+                    <span style="font-size:9px;color:var(--crimson);">DARURAT</span>
+                    <span>Besar</span>
+                    <span class="mono" style="font-size:9px;color:var(--ink-muted);">15 cm</span>
+                  </button>
+                </div>
+
+                <!-- Double-Bezel: Kontrol Getar (Relay) -->
+                <div class="bezel-tray">
+                  <div class="bezel-core">
+                    <div class="seg-grid">
+                      <button id="btn-relay-on" onclick="sendCmd('relay_on')" class="seg-btn is-on">Nyalakan Getar</button>
+                      <button id="btn-relay-off" onclick="sendCmd('relay_off')" class="seg-btn">Matikan Getar</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p id="sim-lock-hint" style="font-size:10px;color:var(--ink-muted);margin:8px 0 0;line-height:1.35;">
+                Tekan RESET agar papan ke posisi HOME (D4) sebelum memulai mode.
+              </p>
+            </div>
+
+            <div class="bento-card volume-card">
+              <div>
+                <h2 style="font-size:11px;font-weight:700;color:var(--ink-2);margin:0 0 8px;">Kapasitas Air Tangki</h2>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+                  <span id="pill-empty" class="meta-pill mono">Kosong: 21.5 cm</span>
+                  <span id="pill-max" class="meta-pill mono">100%: 18.0 cm</span>
+                </div>
+                <div>
+                  <span id="pill-mpu-acc" class="meta-pill mono">Acc X: 0.00 | Z: 1.00 g</span>
+                </div>
+              </div>
+
+              <div style="margin-top:10px;display:flex;justify-content:center;align-items:flex-end;position:relative;width:100%;">
+                <svg viewBox="0 0 220 112" style="width:216px;max-width:100%;height:auto;display:block;">
+                  <path d="M 26 112 A 84 84 0 0 1 194 112" fill="none" stroke="#E2E8F0" stroke-width="26" stroke-linecap="butt" />
+                  <path id="volume-arc-path" d="M 26 112 A 84 84 0 0 1 194 112" fill="none" stroke="#0E7C86" stroke-width="26" stroke-linecap="butt" stroke-dasharray="0 264" style="transition: stroke-dasharray 0.55s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;" />
+                </svg>
+                <span id="volume-percent-text" class="mono" style="position:absolute;bottom:10px;font-size:34px;font-weight:700;color:var(--teal);line-height:1;">0%</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- TAB 2: CONTROL & CALIBRATION -->
+    <div id="view-Control" class="tab-view hidden">
+      <div class="two-col">
+        <!-- LEFT COLUMN: MOTOR JOG DECK + AKTUATOR -->
+        <div class="ctrl-col">
+          <div class="bento-card" style="padding:22px 24px;display:flex;flex-direction:column;gap:16px;">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+              <div>
+                <h2 class="ctrl-title">Kontrol Motor Katrol</h2>
+                <p class="ctrl-sub">Tahan tombol Jog untuk menggerakkan katrol JGY-370 (BTS7960) saat kalibrasi tali.</p>
+              </div>
+              <span id="cal-home-chip" class="meta-pill mono" style="flex-shrink:0;">HOME: OFF</span>
+            </div>
+
+            <div class="ctrl-bezel">
+              <button onmousedown="sendCmd('jog_up')" onmouseup="sendCmd('jog_stop')" ontouchstart="sendCmd('jog_up')" ontouchend="sendCmd('jog_stop')" class="jog-btn is-up">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                JOG NAIK
+              </button>
+              <button onclick="sendCmd('jog_stop')" class="jog-btn is-stop">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"></rect></svg>
+                STOP MOTOR
+              </button>
+              <button onmousedown="sendCmd('jog_down')" onmouseup="sendCmd('jog_stop')" ontouchstart="sendCmd('jog_down')" ontouchend="sendCmd('jog_stop')" class="jog-btn is-down">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                JOG TURUN
+              </button>
+            </div>
+
+            <div class="speed-tray">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+                <span style="font-size:12.5px;font-weight:700;color:#18181B;">Kecepatan Motor Katrol</span>
+                <span id="cal-pwm-label" class="mono" style="font-size:13px;font-weight:700;color:#0E7C86;">PWM 200 (78%)</span>
+              </div>
+              <input id="cal-slider-katrol" type="range" min="80" max="255" step="5" value="200" class="katrol-range" oninput="previewPwmLabel(this.value)" onchange="commitMotorPwm(this.value)" />
+              <div class="pwm-preset-row">
+                <span style="font-size:10.5px;color:#64748B;">Preset cepat:</span>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" data-pwm="110" onclick="commitMotorPwm(110)" class="pwm-chip">Halus 110</button>
+                  <button type="button" data-pwm="200" onclick="commitMotorPwm(200)" class="pwm-chip is-active">Standar 200</button>
+                  <button type="button" data-pwm="255" onclick="commitMotorPwm(255)" class="pwm-chip">Cepat 255</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-card" style="padding:20px 24px;flex:1;display:flex;flex-direction:column;justify-content:center;">
+            <div class="act-list">
+              <div class="act-row">
+                <div>
+                  <p style="font-size:13px;font-weight:700;color:var(--ink);margin:0;">Aerator 5V (D33) &amp; Motor Getar (D23)</p>
+                  <p style="font-size:11.5px;color:#64748B;margin:2px 0 0;">Menyala otomatis saat aktif / simulasi</p>
+                </div>
+                <div style="background:#F1F5F9;padding:4px;border-radius:9999px;display:inline-flex;gap:4px;">
+                  <button id="cal-relay-on" onclick="sendCmd('relay_on')" class="seg-btn is-on" style="min-height:30px;padding:4px 14px;font-size:11px;">Nyalakan</button>
+                  <button id="cal-relay-off" onclick="sendCmd('relay_off')" class="seg-btn" style="min-height:30px;padding:4px 14px;font-size:11px;">Matikan</button>
+                </div>
+              </div>
+
+              <div class="act-row">
+                <div>
+                  <p style="font-size:13px;font-weight:700;color:#18181B;margin:0;">Buzzer Alarm (GPIO 5)</p>
+                  <p style="font-size:11.5px;color:#64748B;margin:2px 0 0;">Uji bunyi pola peringatan 5 detik</p>
+                </div>
+                <button onclick="sendCmd('buzzer_toggle')" id="cal-buzzer-btn" class="act-pill-btn">Test Buzzer</button>
+              </div>
+
+              <div class="act-row">
+                <div>
+                  <p style="font-size:13px;font-weight:700;color:#18181B;margin:0;">Auto-Homing Pasca Simulasi</p>
+                  <p style="font-size:11.5px;color:#64748B;margin:2px 0 0;">Kembali ke sensor D4 setelah simulasi selesai</p>
+                </div>
+                <button onclick="sendCmd('auto_home_toggle')" id="cal-autohome-btn" class="act-pill-btn">OFF</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: LIVE TELEMETRY + NVS CALIBRATION -->
+        <div class="ctrl-col">
+          <div class="cal-live-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="width:7px;height:7px;border-radius:9999px;background:var(--emerald);display:inline-block;"></span>
+                <span style="font-size:12px;font-weight:700;color:var(--ink);">Pembacaan Sensor Langsung</span>
+              </div>
+              <span id="cal-live-state" class="mono" style="font-size:10px;font-weight:700;color:var(--teal);background:#FFFFFF;border:1px solid rgba(14,124,134,0.18);padding:3px 10px;border-radius:9999px;box-shadow:0 2px 6px rgba(14,124,134,0.06);">NEED_HOME</span>
+            </div>
+            <div class="cal-kpi-grid">
+              <div class="cal-kpi-box">
+                <p class="cal-kpi-lbl">Jarak HC-SR04</p>
+                <p id="cal-live-dist" class="cal-kpi-val mono">21.5 cm</p>
+              </div>
+              <div class="cal-kpi-box">
+                <p class="cal-kpi-lbl">Tinggi Air</p>
+                <p id="cal-live-water" class="cal-kpi-val mono">0.0 cm</p>
+              </div>
+              <div class="cal-kpi-box">
+                <p class="cal-kpi-lbl">Getaran</p>
+                <p id="cal-live-vib" class="cal-kpi-val mono">0.0 Hz</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-card" style="padding:24px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:18px;">
+            <div>
+              <h2 class="ctrl-title">Kalibrasi Mekanik &amp; Tangki</h2>
+              <p class="ctrl-sub">Parameter tersimpan permanen di memori flash NVS ESP32.</p>
+
+              <div style="display:flex;flex-direction:column;gap:16px;margin-top:20px;">
+                <div>
+                  <label for="inp-mspercm" style="display:block;font-size:12px;font-weight:700;color:#18181B;margin-bottom:6px;">Kalibrasi Motor Katrol (MS_PER_CM)</label>
+                  <div class="field-shell">
+                    <input id="inp-mspercm" type="number" step="5" value="320" class="cal-input mono" />
+                    <span class="field-unit mono">ms / cm</span>
+                  </div>
+                  <p class="field-hint">Durasi putaran motor untuk mengangkat papan sejauh 1 cm.</p>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                  <div>
+                    <label for="inp-empty" style="display:block;font-size:12px;font-weight:700;color:#18181B;margin-bottom:6px;">Jarak Kosong (0%)</label>
+                    <div class="field-shell">
+                      <input id="inp-empty" type="number" step="0.1" value="21.5" class="cal-input mono" />
+                      <span class="field-unit mono">cm</span>
+                    </div>
+                  </div>
+                  <div>
+                    <label for="inp-max" style="display:block;font-size:12px;font-weight:700;color:#18181B;margin-bottom:6px;">Tinggi Air (100%)</label>
+                    <div class="field-shell">
+                      <input id="inp-max" type="number" step="0.1" value="18.0" class="cal-input mono" />
+                      <span class="field-unit mono">cm</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="saveCalibration()" class="btn-primary" style="width:100%;height:46px;font-size:13px;display:flex;align-items:center;justify-content:center;gap:8px;">
+              <span>Simpan Kalibrasi ke ESP32</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: DATA RECORD -->
+    <div id="view-Data Record" class="tab-view hidden">
+      <div class="bento-card" style="padding:28px;flex:1;display:flex;flex-direction:column;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;">
+          <div>
+            <h2 style="font-size:18px;font-weight:700;margin:0;">Rekaman Data Sensor (Live Log)</h2>
+            <p style="font-size:12.5px;color:#666666;margin:3px 0 0;">Menyimpan 50 pembacaan terbaru untuk dokumentasi &amp; ekspor CSV.</p>
+          </div>
+          <button onclick="exportCSV()" class="btn-primary">Download CSV</button>
+        </div>
+        <div style="overflow:auto;flex:1;min-height:380px;max-height:430px;border:1px solid #E2E8F0;border-radius:18px;">
+          <table>
+            <thead>
+              <tr><th>Waktu</th><th>Status / Mode</th><th>Jarak (cm)</th><th>Tinggi Air</th><th>Getaran (Hz)</th><th>HOME (D4)</th></tr>
+            </thead>
+            <tbody id="record-tbody" class="mono"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const isSimPreview = urlParams.get('preview') === '1';
+    const isEsp32Http = !isSimPreview
+      && window.location.protocol === 'http:'
+      && window.location.hostname !== '127.0.0.1'
+      && window.location.hostname !== 'localhost'
+      && window.location.hostname !== '';
+    const useMqttBroker = !isSimPreview && !isEsp32Http;
+
+    const MQTT_BROKERS = [
+      { name: 'broker.emqx.io', url: 'wss://broker.emqx.io:8084/mqtt' },
+      { name: 'broker.hivemq.com', url: 'wss://broker.hivemq.com:8884/mqtt' }
+    ];
+    const mqttBaseTopic = (urlParams.get('topic') || 'tsunami-edukit-amanda-2026')
+      .replace(/[^a-zA-Z0-9/_-]/g, '')
+      .replace(/\/+$/, '') || 'tsunami-edukit-amanda-2026';
+    const MQTT_TOPIC_STATUS = `${mqttBaseTopic}/status`;
+    const MQTT_TOPIC_CMD    = `${mqttBaseTopic}/cmd`;
+
+    let mqttBrokerIdx = 0;
+    let mqttWs = null;
+    let mqttReady = false;
+    let mqttActiveName = MQTT_BROKERS[0].name;
+    let mqttRxBuf = new Uint8Array(0);
+    let mqttPingTimer = null;
+    let mqttReconnectTimer = null;
+    let lastMqttDataAt = 0;
+    const utf8Enc = new TextEncoder();
+    const utf8Dec = new TextDecoder();
+
+    function renderLogo() {
+      const svg = document.getElementById('wqms-logo');
+      if (!svg) return;
+      let circles = '';
+      for (let a = 0; a < 9; a++) {
+        const base = (a / 9) * Math.PI * 2;
+        const dark = a % 3 === 0;
+        for (let d = 0; d < 5; d++) {
+          const r = 5.2 + d * 3.1;
+          const ang = base + d * 0.24;
+          const x = (20 + Math.cos(ang) * r).toFixed(2);
+          const y = (20 + Math.sin(ang) * r).toFixed(2);
+          circles += `<circle cx="${x}" cy="${y}" r="${(0.75 + d * 0.22).toFixed(2)}" fill="${dark && d >= 2 ? '#0F172A' : '#0E7C86'}" opacity="${(0.65 + d * 0.08).toFixed(2)}" />`;
+        }
+      }
+      svg.innerHTML = circles;
+    }
+
+    const MAX_BARS = 26;
+    const historyData = {
+      water: Array(MAX_BARS).fill(0),
+      vib: Array(MAX_BARS).fill(0),
+      dist: Array(MAX_BARS).fill(21.5),
+      times: Array(MAX_BARS).fill('--:--:--')
+    };
+    const sensorMeta = {
+      water: { label: 'Tinggi Air (cm)', prefix: 'Air : ', suffix: ' cm', max: 18.0 },
+      vib:   { label: 'Getaran (Hz)',    prefix: 'Getar : ', suffix: ' Hz', max: 15.0 },
+      dist:  { label: 'Jarak HC-SR04 (cm)', prefix: 'Jarak : ', suffix: ' cm', max: 30.0 }
+    };
+
+    let currentSensorKey = 'water';
+    let activeBarIndex = MAX_BARS - 1;
+    let calInitialized = false;
+    const recordLog = [];
+    const notifLog = [];
+    let lastLoggedState = '';
+
+    const mock = {
+      state: 'NEED_HOME', mode: 'Belum siap', warning: 'Tekan RESET untuk homing ke D4',
+      distanceCm: 21.5, waterLevelCm: 0.0, waterPercent: 0,
+      vibrationHz: 0.0, accX: 0.01, accZ: 1.00,
+      homeActive: false, relayOn: true, buzzerOn: false,
+      wifiConnected: false, staIp: 'Preview Mode', mqttBroker: 'broker.emqx.io',
+      msPerCm: 320, emptyDistCm: 21.5, maxWaterCm: 18.0, motorPwm: 200, autoHome: false, timer: null
+    };
+
+    function formatTimeNow() { return new Date().toTimeString().slice(0, 8); }
+
+    function renderChart() {
+      const container = document.getElementById('chart-container');
+      const tooltip = document.getElementById('chart-tooltip');
+      if (!container || !tooltip) return;
+      container.querySelectorAll('.chart-bar').forEach(b => b.remove());
+      const arr = historyData[currentSensorKey];
+      const maxVal = sensorMeta[currentSensorKey].max;
+
+      arr.forEach((val, idx) => {
+        const pct = Math.max(8, Math.min(92, Math.round((val / maxVal) * 85) + 8));
+        const bar = document.createElement('div');
+        bar.className = 'chart-bar' + (idx === activeBarIndex ? ' active' : '');
+        bar.style.height = pct + '%';
+        bar.addEventListener('mouseenter', () => { activeBarIndex = idx; renderChart(); });
+        bar.addEventListener('click', () => { activeBarIndex = idx; renderChart(); });
+        container.insertBefore(bar, tooltip);
+      });
+
+      const val = arr[activeBarIndex] ?? 0;
+      document.getElementById('tooltip-time').textContent = historyData.times[activeBarIndex] || '--:--:--';
+      document.getElementById('tooltip-val').textContent = `${sensorMeta[currentSensorKey].prefix}${Number(val).toFixed(1)}${sensorMeta[currentSensorKey].suffix}`;
+      const pctH = Math.max(8, Math.min(92, Math.round((val / maxVal) * 85) + 8));
+      const pctX = (activeBarIndex / (MAX_BARS - 1)) * 100;
+      let leftPct = pctX - 2;
+      if (activeBarIndex > 16) leftPct = Math.max(4, pctX - 34);
+      else if (activeBarIndex < 3) leftPct = 4;
+      tooltip.style.left = `${leftPct}%`;
+      tooltip.style.bottom = `${Math.min(74, Math.max(18, pctH + 4))}%`;
+    }
+
+    function toggleSensorMenu() { document.getElementById('sensor-dropdown-menu').classList.toggle('hidden'); }
+    function selectSensor(key) {
+      currentSensorKey = key;
+      document.getElementById('selected-sensor-label').textContent = sensorMeta[key].label;
+      document.getElementById('sensor-dropdown-menu').classList.add('hidden');
+      activeBarIndex = MAX_BARS - 1;
+      renderChart();
+    }
+
+    function applyTelemetry(d) {
+      const badge = document.getElementById('conn-badge');
+      if (isSimPreview) {
+        badge.textContent = 'SIMULATOR PREVIEW';
+      } else if (useMqttBroker) {
+        badge.textContent = `MQTT • ONLINE (${mqttActiveName})`;
+      } else {
+        badge.textContent = d.wifiConnected ? `ONLINE • ${d.staIp}` : 'WIFI OFFLINE';
+      }
+
+      document.getElementById('hero-vib').textContent = `${Number(d.vibrationHz).toFixed(1)} Hz`;
+      document.getElementById('hero-water').textContent = `${Number(d.waterLevelCm).toFixed(1)} cm`;
+      document.getElementById('hero-dist').textContent = d.distanceCm >= 0 ? `${Number(d.distanceCm).toFixed(1)} cm` : '--.- cm';
+
+      const calHome = document.getElementById('cal-home-chip');
+      if (calHome) calHome.textContent = `HOME: ${d.homeActive ? 'ON' : 'OFF'}`;
+      const calState = document.getElementById('cal-live-state');
+      if (calState) calState.textContent = d.state || 'STANDBY';
+      const calDist = document.getElementById('cal-live-dist');
+      if (calDist) calDist.textContent = d.distanceCm >= 0 ? `${Number(d.distanceCm).toFixed(1)} cm` : '--.- cm';
+      const calWater = document.getElementById('cal-live-water');
+      if (calWater) calWater.textContent = `${Number(d.waterLevelCm).toFixed(1)} cm`;
+      const calVib = document.getElementById('cal-live-vib');
+      if (calVib) calVib.textContent = `${Number(d.vibrationHz).toFixed(1)} Hz`;
+
+      document.getElementById('glass-mode').textContent = d.mode || d.state;
+      document.getElementById('glass-home-badge').textContent = `HOME: ${d.homeActive ? 'ON' : 'OFF'}`;
+      document.getElementById('glass-time').textContent = formatTimeNow();
+
+      const orb = document.getElementById('status-indicator');
+      const orbLbl = document.getElementById('status-orb-label');
+      orb.className = 'status-orb';
+      if (d.state === 'READY') { orbLbl.textContent = 'READY'; }
+      else if (d.state === 'NEED_HOME') { orb.classList.add('state-need-home'); orbLbl.textContent = 'RESET?'; }
+      else if (d.state === 'MOVING_UP' || d.state === 'HOMING_DOWN' || d.state === 'MANUAL') {
+        orb.classList.add('state-moving');
+        orbLbl.textContent = d.state === 'HOMING_DOWN' ? 'HOMING' : 'NAIK';
+      } else {
+        orb.classList.add('state-danger');
+        orbLbl.textContent = d.state === 'FAULT' ? 'FAULT' : 'AKTIF';
+      }
+
+      const resetBtn = document.getElementById('reset-btn');
+      const resetTxt = document.getElementById('reset-btn-text');
+      if (d.state === 'HOMING_DOWN') { resetBtn.classList.add('is-busy'); resetTxt.textContent = 'HOMING'; }
+      else { resetBtn.classList.remove('is-busy'); resetTxt.textContent = 'RESET'; }
+
+      const ready = d.state === 'READY';
+      document.getElementById('btn-small').disabled = !ready;
+      document.getElementById('btn-medium').disabled = !ready;
+      document.getElementById('btn-large').disabled = !ready;
+      ['btn-small', 'btn-medium', 'btn-large'].forEach(id => document.getElementById(id).classList.remove('is-active'));
+      if (d.mode === 'KECIL') document.getElementById('btn-small').classList.add('is-active');
+      if (d.mode === 'SEDANG') document.getElementById('btn-medium').classList.add('is-active');
+      if (d.mode === 'BESAR') document.getElementById('btn-large').classList.add('is-active');
+
+      document.getElementById('sim-lock-hint').textContent = ready
+        ? 'Alat READY di posisi HOME. Pilih mode tsunami Kecil / Sedang / Besar.'
+        : (d.warning || 'Tekan RESET untuk kembali ke posisi HOME (D4).');
+
+      document.getElementById('relay-text').textContent = `Getar: ${d.relayOn ? 'ON' : 'OFF'}`;
+      document.getElementById('relay-dot').style.backgroundColor = d.relayOn ? '#10B981' : '#94A3B8';
+      document.getElementById('btn-relay-on').className = 'seg-btn' + (d.relayOn ? ' is-on' : '');
+      document.getElementById('btn-relay-off').className = 'seg-btn' + (!d.relayOn ? ' is-off' : '');
+      const calRelayOn = document.getElementById('cal-relay-on');
+      const calRelayOff = document.getElementById('cal-relay-off');
+      if (calRelayOn) calRelayOn.className = 'seg-btn' + (d.relayOn ? ' is-on' : '');
+      if (calRelayOff) calRelayOff.className = 'seg-btn' + (!d.relayOn ? ' is-off' : '');
+      const calBuz = document.getElementById('cal-buzzer-btn');
+      if (calBuz) {
+        calBuz.textContent = d.buzzerOn ? 'Matikan Buzzer' : 'Test Buzzer';
+        calBuz.classList.toggle('is-active', !!d.buzzerOn);
+      }
+      document.getElementById('pill-buzzer').textContent = `Buzzer: ${d.buzzerOn ? 'ON' : 'OFF'}`;
+      document.getElementById('pill-wifi').textContent = isSimPreview
+        ? 'WiFi: Preview Mode'
+        : `WiFi: ${d.wifiConnected ? d.staIp : '--'}`;
+      const calAuto = document.getElementById('cal-autohome-btn');
+      if (calAuto) {
+        calAuto.textContent = d.autoHome ? 'ON (Aktif)' : 'OFF';
+        calAuto.classList.toggle('is-active', !!d.autoHome);
+      }
+      if (typeof d.motorPwm === 'number' && !isDraggingPwm) {
+        previewPwmLabel(d.motorPwm, true);
+      }
+
+      const pct = Math.max(0, Math.min(100, Number(d.waterPercent) || 0));
+      const dash = (263.89 * (pct / 100)).toFixed(2);
+      const arc = document.getElementById('volume-arc-path');
+      const arcColor = pct >= 80 ? '#BE123C' : (pct >= 50 ? '#D97706' : '#4AA6B0');
+      arc.setAttribute('stroke-dasharray', `${dash} 264`);
+      arc.setAttribute('stroke', arcColor);
+      document.getElementById('volume-percent-text').textContent = `${pct}%`;
+      document.getElementById('volume-percent-text').style.color = arcColor;
+
+      document.getElementById('pill-empty').textContent = `Kosong: ${Number(d.emptyDistCm).toFixed(1)} cm`;
+      document.getElementById('pill-max').textContent = `100%: ${Number(d.maxWaterCm).toFixed(1)} cm`;
+      document.getElementById('pill-mpu-acc').textContent = `Acc X: ${Number(d.accX).toFixed(2)} | Z: ${Number(d.accZ).toFixed(2)} g`;
+
+      if (!calInitialized) {
+        document.getElementById('inp-mspercm').value = d.msPerCm;
+        document.getElementById('inp-empty').value = d.emptyDistCm;
+        document.getElementById('inp-max').value = d.maxWaterCm;
+        calInitialized = true;
+      }
+
+      const nowStr = formatTimeNow();
+      historyData.water.shift(); historyData.water.push(Number(d.waterLevelCm) || 0);
+      historyData.vib.shift();   historyData.vib.push(Number(d.vibrationHz) || 0);
+      historyData.dist.shift();  historyData.dist.push(d.distanceCm >= 0 ? Number(d.distanceCm) : 0);
+      historyData.times.shift(); historyData.times.push(nowStr);
+      renderChart();
+
+      recordLog.unshift({
+        time: nowStr, state: `${d.state} (${d.mode})`,
+        dist: d.distanceCm >= 0 ? Number(d.distanceCm).toFixed(1) : '--',
+        water: `${Number(d.waterLevelCm).toFixed(1)} cm (${pct}%)`,
+        vib: Number(d.vibrationHz).toFixed(1), home: d.homeActive ? 'AKTIF' : 'OFF'
+      });
+      if (recordLog.length > 50) recordLog.pop();
+      document.getElementById('record-tbody').innerHTML = recordLog.map(r =>
+        `<tr><td>${r.time}</td><td>${r.state}</td><td>${r.dist}</td><td>${r.water}</td><td>${r.vib}</td><td>${r.home}</td></tr>`
+      ).join('');
+
+      const sig = `${d.state}|${d.mode}`;
+      if (sig !== lastLoggedState) {
+        lastLoggedState = sig;
+        notifLog.unshift({ time: nowStr, title: `${d.state} — ${d.mode}`, desc: d.warning || '' });
+        if (notifLog.length > 15) notifLog.pop();
+        document.getElementById('notif-list').innerHTML = notifLog.map(n =>
+          `<div style="padding:8px;border-radius:8px;background:#F5FAFA;border:1px solid #E0F0F2;"><p style="font-weight:700;margin:0;">${n.title}</p><p style="color:#555555;margin:2px 0;">${n.desc}</p><span class="mono" style="font-size:9.5px;color:#888888;">${n.time}</span></div>`
+        ).join('');
+        document.getElementById('notif-dot').classList.remove('hidden');
+      }
+    }
+
+    // Built-in MQTT 3.1.1 over WebSocket (tanpa library eksternal)
+    function mqttEncRemLen(len) {
+      const out = [];
+      do {
+        let b = len % 128;
+        len = Math.floor(len / 128);
+        if (len > 0) b |= 0x80;
+        out.push(b);
+      } while (len > 0);
+      return out;
+    }
+
+    function mqttConcatBytes(parts) {
+      let total = 0;
+      for (const p of parts) total += p.length;
+      const out = new Uint8Array(total);
+      let off = 0;
+      for (const p of parts) { out.set(p, off); off += p.length; }
+      return out;
+    }
+
+    function mqttBuildConnect(clientId) {
+      const idBytes = utf8Enc.encode(clientId);
+      const vh = new Uint8Array([0x00, 0x04, 77, 81, 84, 84, 0x04, 0x02, 0x00, 0x1E]);
+      const idHdr = new Uint8Array([(idBytes.length >> 8) & 0xFF, idBytes.length & 0xFF]);
+      const rem = mqttEncRemLen(vh.length + idHdr.length + idBytes.length);
+      return mqttConcatBytes([new Uint8Array([0x10, ...rem]), vh, idHdr, idBytes]);
+    }
+
+    function mqttBuildSubscribe(topic) {
+      const tBytes = utf8Enc.encode(topic);
+      const rem = mqttEncRemLen(2 + 2 + tBytes.length + 1);
+      return mqttConcatBytes([
+        new Uint8Array([0x82, ...rem, 0x00, 0x01, (tBytes.length >> 8) & 0xFF, tBytes.length & 0xFF]),
+        tBytes,
+        new Uint8Array([0x00])
+      ]);
+    }
+
+    function mqttBuildPublish(topic, payloadStr) {
+      const tBytes = utf8Enc.encode(topic);
+      const pBytes = utf8Enc.encode(payloadStr);
+      const rem = mqttEncRemLen(2 + tBytes.length + pBytes.length);
+      return mqttConcatBytes([
+        new Uint8Array([0x30, ...rem, (tBytes.length >> 8) & 0xFF, tBytes.length & 0xFF]),
+        tBytes,
+        pBytes
+      ]);
+    }
+
+    function mqttPublishCmd(obj) {
+      if (!mqttReady || !mqttWs || mqttWs.readyState !== 1) {
+        showToast('Menunggu koneksi broker publik MQTT...');
+        return false;
+      }
+      mqttWs.send(mqttBuildPublish(MQTT_TOPIC_CMD, JSON.stringify(obj)));
+      return true;
+    }
+
+    function connectMqttBroker() {
+      if (!useMqttBroker) return;
+      clearTimeout(mqttReconnectTimer);
+      clearInterval(mqttPingTimer);
+      if (mqttWs) { try { mqttWs.close(); } catch (_) {} mqttWs = null; }
+
+      const broker = MQTT_BROKERS[mqttBrokerIdx % MQTT_BROKERS.length];
+      mqttActiveName = broker.name;
+      mqttReady = false;
+      mqttRxBuf = new Uint8Array(0);
+      document.getElementById('conn-badge').textContent = `MQTT • CONNECTING (${broker.name})...`;
+
+      let settled = false;
+      const ws = new WebSocket(broker.url, 'mqtt');
+      ws.binaryType = 'arraybuffer';
+      mqttWs = ws;
+
+      const connectGuard = setTimeout(() => {
+        if (!settled && ws.readyState !== 1) {
+          try { ws.close(); } catch (_) {}
+        }
+      }, 4500);
+
+      ws.onopen = () => {
+        const cid = 'tsunami-web-' + Math.random().toString(16).slice(2, 8);
+        ws.send(mqttBuildConnect(cid));
+      };
+
+      ws.onmessage = (ev) => {
+        if (!(ev.data instanceof ArrayBuffer)) return;
+        const chunk = new Uint8Array(ev.data);
+        mqttRxBuf = mqttConcatBytes([mqttRxBuf, chunk]);
+
+        let consumed = 0;
+        while (consumed + 2 <= mqttRxBuf.length) {
+          const hdr = mqttRxBuf[consumed];
+          let remLen = 0, mul = 1, i = consumed + 1, lenOk = false;
+          while (i < mqttRxBuf.length) {
+            const d = mqttRxBuf[i++];
+            remLen += (d & 0x7F) * mul;
+            mul *= 128;
+            if ((d & 0x80) === 0) { lenOk = true; break; }
+            if (i - (consumed + 1) >= 4) { consumed = mqttRxBuf.length; break; }
+          }
+          if (!lenOk || i + remLen > mqttRxBuf.length) break;
+
+          const pktType = hdr & 0xF0;
+          if (pktType === 0x20 && remLen >= 2 && mqttRxBuf[i + 1] === 0x00) {
+            settled = true;
+            clearTimeout(connectGuard);
+            mqttReady = true;
+            ws.send(mqttBuildSubscribe(MQTT_TOPIC_STATUS));
+            document.getElementById('conn-badge').textContent = `MQTT • MENUNGGU ESP32 (${broker.name})`;
+            mqttPingTimer = setInterval(() => {
+              if (ws.readyState === 1) ws.send(new Uint8Array([0xC0, 0x00]));
+            }, 15000);
+          } else if (pktType === 0x30 && remLen >= 2) {
+            const tLen = (mqttRxBuf[i] << 8) | mqttRxBuf[i + 1];
+            let pStart = i + 2 + tLen;
+            const qos = (hdr >> 1) & 0x03;
+            if (qos > 0) {
+              if (qos === 1 && pStart + 2 <= i + remLen) {
+                ws.send(new Uint8Array([0x40, 0x02, mqttRxBuf[pStart], mqttRxBuf[pStart + 1]]));
+              }
+              pStart += 2;
+            }
+            if (pStart <= i + remLen) {
+              const topic = utf8Dec.decode(mqttRxBuf.slice(i + 2, i + 2 + tLen));
+              const payload = utf8Dec.decode(mqttRxBuf.slice(pStart, i + remLen));
+              if (topic === MQTT_TOPIC_STATUS) {
+                try {
+                  const data = JSON.parse(payload);
+                  lastMqttDataAt = Date.now();
+                  applyTelemetry(data);
+                } catch (_) {}
+              }
+            }
+          }
+          consumed = i + remLen;
+        }
+        if (consumed > 0) mqttRxBuf = mqttRxBuf.slice(consumed);
+      };
+
+      const scheduleRetry = () => {
+        clearTimeout(connectGuard);
+        clearInterval(mqttPingTimer);
+        if (mqttWs !== ws) return;
+        mqttReady = false;
+        mqttBrokerIdx = (mqttBrokerIdx + 1) % MQTT_BROKERS.length;
+        document.getElementById('conn-badge').textContent = 'MQTT • RECONNECTING...';
+        mqttReconnectTimer = setTimeout(connectMqttBroker, 2500);
+      };
+
+      ws.onerror = () => scheduleRetry();
+      ws.onclose = () => scheduleRetry();
+    }
+
+    async function pollStatus() {
+      if (isSimPreview) {
+        if (mock.state === 'SIMULATION_ACTIVE') {
+          mock.waterLevelCm = Math.min(mock.maxWaterCm, Math.max(0, mock.waterLevelCm + (Math.random() - 0.45) * 0.4));
+          mock.distanceCm = Math.max(2, mock.emptyDistCm - mock.waterLevelCm);
+          mock.waterPercent = Math.round((mock.waterLevelCm / mock.maxWaterCm) * 100);
+          mock.vibrationHz = Number((4.5 + Math.random() * 2.5).toFixed(1));
+          mock.accX = Number(((Math.random() - 0.5) * 0.6).toFixed(2));
+        } else { mock.vibrationHz = 0.0; mock.accX = 0.01; }
+        applyTelemetry(mock);
+        return;
+      }
+      if (useMqttBroker) {
+        if (mqttReady && lastMqttDataAt > 0 && Date.now() - lastMqttDataAt > 4500) {
+          document.getElementById('conn-badge').textContent = `MQTT • ESP32 OFFLINE (${mqttActiveName})`;
+        }
+        return;
+      }
+      try {
+        const res = await fetch('/api/status', { cache: 'no-store' });
+        if (res.ok) applyTelemetry(await res.json());
+      } catch (e) {
+        document.getElementById('conn-badge').textContent = 'OFFLINE / RECONNECTING';
+      }
+    }
+
+    async function sendCmd(action) {
+      if (isSimPreview) { handleMockCmd(action); applyTelemetry(mock); return; }
+      if (useMqttBroker) {
+        if (mqttPublishCmd({ action })) showToast(`Perintah '${action}' dikirim via ${mqttActiveName}`);
+        return;
+      }
+      try {
+        const res = await fetch(`/api/cmd?action=${encodeURIComponent(action)}`, { method: 'POST' });
+        const data = await res.json();
+        showToast(data.message || `Perintah '${action}' terkirim`);
+        pollStatus();
+      } catch (e) { showToast('Gagal mengirim perintah ke ESP32'); }
+    }
+
+    let isDraggingPwm = false;
+    function previewPwmLabel(val, syncInputs) {
+      const pwm = Math.max(80, Math.min(255, Number(val) || 200));
+      const pct = Math.round((pwm / 255) * 100);
+      const txt = `PWM ${pwm} (${pct}%)`;
+      const calLabel = document.getElementById('cal-pwm-label');
+      const calSlider = document.getElementById('cal-slider-katrol');
+      if (calLabel) calLabel.textContent = txt;
+      if (!syncInputs) isDraggingPwm = true;
+      if (calSlider) calSlider.value = pwm;
+      document.querySelectorAll('.pwm-chip').forEach(ch => {
+        ch.classList.toggle('is-active', Number(ch.dataset.pwm) === pwm);
+      });
+    }
+
+    async function commitMotorPwm(val) {
+      isDraggingPwm = false;
+      const pwm = Math.max(80, Math.min(255, Number(val) || 200));
+      previewPwmLabel(pwm, true);
+      if (isSimPreview) {
+        mock.motorPwm = pwm;
+        showToast(`Kecepatan motor katrol: PWM ${pwm}`);
+        applyTelemetry(mock);
+        return;
+      }
+      if (useMqttBroker) {
+        if (mqttPublishCmd({ action: 'set_pwm', val: pwm })) showToast(`PWM katrol ${pwm} dikirim via ${mqttActiveName}`);
+        return;
+      }
+      try {
+        const res = await fetch(`/api/cmd?action=set_pwm&val=${pwm}`, { method: 'POST' });
+        const data = await res.json();
+        showToast(data.message || `PWM katrol diset: ${pwm}`);
+        pollStatus();
+      } catch (e) { showToast('Gagal mengatur kecepatan katrol'); }
+    }
+
+    function handleMockCmd(action) {
+      clearTimeout(mock.timer);
+      if (action === 'reset') {
+        mock.state = 'HOMING_DOWN'; mock.mode = 'RESET / HOMING'; mock.warning = 'Menuju sensor HOME (D4)...';
+        mock.buzzerOn = false; mock.homeActive = false;
+        showToast('Preview: Homing ke sensor D4...');
+        mock.timer = setTimeout(() => {
+          mock.state = 'READY'; mock.mode = 'Siap'; mock.homeActive = true; mock.relayOn = true;
+          mock.warning = 'STANDBY menunggu perintah'; mock.waterLevelCm = 0; mock.distanceCm = mock.emptyDistCm; mock.waterPercent = 0;
+          applyTelemetry(mock); showToast('Papan tiba di HOME (D4) — READY!');
+        }, 1200);
+      } else if (action === 'small' || action === 'medium' || action === 'large') {
+        if (mock.state !== 'READY') { showToast('Tekan RESET dulu sampai HOME!'); return; }
+        const map = { small: ['KECIL', 8, 'WASPADA'], medium: ['SEDANG', 12, 'BAHAYA'], large: ['BESAR', 15, 'SANGAT BAHAYA'] };
+        const [mName, target, sev] = map[action];
+        mock.state = 'MOVING_UP'; mock.mode = mName; mock.warning = sev; mock.relayOn = true; mock.homeActive = false;
+        showToast(`Mode ${mName} (${target} cm) dimulai!`);
+        mock.timer = setTimeout(() => {
+          mock.state = 'SIMULATION_ACTIVE'; mock.buzzerOn = true;
+          mock.waterLevelCm = target; mock.distanceCm = mock.emptyDistCm - target;
+          mock.waterPercent = Math.round((target / mock.maxWaterCm) * 100);
+          applyTelemetry(mock);
+        }, 1400);
+      } else if (action === 'stop') {
+        mock.state = 'NEED_HOME'; mock.mode = 'STOP DARURAT'; mock.warning = 'Dihentikan — tekan RESET';
+        mock.relayOn = false; mock.buzzerOn = false; showToast('STOP DARURAT diaktifkan');
+      } else if (action === 'relay_toggle') {
+        mock.relayOn = !mock.relayOn; showToast(`Getar / Relay 5V: ${mock.relayOn ? 'ON' : 'OFF'}`);
+      } else if (action === 'relay_on') {
+        mock.relayOn = true; showToast('Getar / Relay 5V: NYALA');
+      } else if (action === 'relay_off') {
+        mock.relayOn = false; showToast('Getar / Relay 5V: MATI');
+      } else if (action === 'buzzer_toggle') {
+        mock.buzzerOn = !mock.buzzerOn; showToast(`Buzzer: ${mock.buzzerOn ? 'ON' : 'OFF'}`);
+      } else if (action === 'auto_home_toggle') {
+        mock.autoHome = !mock.autoHome; showToast(`Auto-Homing: ${mock.autoHome ? 'ON' : 'OFF'}`);
+      } else { showToast(`Preview perintah: ${action}`); }
+    }
+
+    async function saveCalibration() {
+      const ms = parseFloat(document.getElementById('inp-mspercm').value) || 320;
+      const emp = parseFloat(document.getElementById('inp-empty').value) || 21.5;
+      const mx = parseFloat(document.getElementById('inp-max').value) || 18.0;
+      if (isSimPreview) { mock.msPerCm = ms; mock.emptyDistCm = emp; mock.maxWaterCm = mx; showToast('Kalibrasi disimpan (Preview)'); applyTelemetry(mock); return; }
+      if (useMqttBroker) {
+        if (mqttPublishCmd({ cal: 1, msPerCm: ms, emptyDistCm: emp, maxWaterCm: mx })) {
+          showToast(`Kalibrasi dikirim via ${mqttActiveName}`);
+        }
+        return;
+      }
+      try {
+        const res = await fetch(`/api/cal?msPerCm=${ms}&emptyDistCm=${emp}&maxWaterCm=${mx}`, { method: 'POST' });
+        const data = await res.json();
+        showToast(data.message || 'Kalibrasi tersimpan di ESP32');
+        pollStatus();
+      } catch (e) { showToast('Gagal menyimpan kalibrasi'); }
+    }
+
+    function exportCSV() {
+      const rows = ['Waktu,Status,Jarak_cm,Tinggi_Air,Getaran_Hz,HOME'];
+      recordLog.forEach(r => rows.push(`"${r.time}","${r.state}",${r.dist},"${r.water}",${r.vib},${r.home}`));
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'data_simulasi_tsunami.csv';
+      a.click();
+      showToast('File CSV berhasil diunduh');
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabName));
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.add('hidden'));
+      const target = document.getElementById('view-' + tabName);
+      if (target) target.classList.remove('hidden');
+    }
+
+    function toggleNotifications() { document.getElementById('notif-popover').classList.toggle('hidden'); }
+    function clearNotifDot() { document.getElementById('notif-dot').classList.add('hidden'); document.getElementById('notif-popover').classList.add('hidden'); }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const b = document.getElementById('toast-banner');
+      document.getElementById('toast-text').textContent = msg;
+      b.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => b.classList.remove('show'), 2600);
+    }
+
+    document.addEventListener('click', (e) => {
+      const sb = document.getElementById('sensor-dropdown-btn');
+      const sm = document.getElementById('sensor-dropdown-menu');
+      if (sb && sm && !sb.contains(e.target) && !sm.contains(e.target)) sm.classList.add('hidden');
+      const nb = document.getElementById('notif-btn');
+      const np = document.getElementById('notif-popover');
+      if (nb && np && !nb.contains(e.target) && !np.contains(e.target)) np.classList.add('hidden');
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderLogo();
+      renderChart();
+      if (useMqttBroker) connectMqttBroker();
+      pollStatus();
+      setInterval(pollStatus, 600);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Exclude legacy backup archives containing old tokens/unused files
+ASSET-SIMULASI-TSUNAMI/
+ASSET-SIMULASI-TSUNAMI.rar
+*.tmp
+*.bak
+Thumbs.db
+.DS_Store
