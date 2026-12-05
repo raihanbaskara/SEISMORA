@@ -102,12 +102,13 @@ void loop() {
   unsigned long now = millis();
   if (changed || now - lastPrintMs >= 800) {
     lastPrintMs = now;
+    bool adaMagnet = (d4 == LOW);
     if (changed) {
       lastD4 = d4;
       for (int i = 0; i < 4; i++) lastPb[i] = pb[i];
 
       // Update LCD baris 1 & 2 hanya saat ada perubahan
-      String row0 = (d4 == LOW) ? "D4:LOW(0) AKTIF " : "D4:HIGH(1) LEPAS";
+      String row0 = adaMagnet ? "ADA MAGNET! (D4)" : "TDK ADA MAGNET  ";
       char row1[17];
       snprintf(row1, sizeof(row1), "1:%d 2:%d 3:%d 4:%d",
                pb[0] == LOW ? 1 : 0,
@@ -118,9 +119,10 @@ void loop() {
       lcdLine(1, String(row1));
     }
 
-    // Cetak detail ke Serial Monitor
-    Serial.printf("D4=%s | PB1(13)=%d PB2(12)=%d PB3(14)=%d PB4(27)=%d\n",
-                  d4 == LOW ? "LOW(0)" : "HIGH(1)",
+    // Cetak status jelas ke Serial Monitor
+    Serial.printf("%s (D4=%s) | PB1(13)=%d PB2(12)=%d PB3(14)=%d PB4(27)=%d\n",
+                  adaMagnet ? ">>> ADA MAGNET" : "TIDAK ADA MAGNET",
+                  adaMagnet ? "LOW" : "HIGH",
                   pb[0] == LOW ? 1 : 0,
                   pb[1] == LOW ? 1 : 0,
                   pb[2] == LOW ? 1 : 0,
