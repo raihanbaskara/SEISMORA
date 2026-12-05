@@ -261,11 +261,13 @@ void updateLCD() {
     if (distanceCm >= 0) snprintf(line, sizeof(line), "Air:%4.1fcm %3d%%", waterLevelCm, waterPercent);
     else snprintf(line, sizeof(line), "Air: --.- cm");
   } else {
-    snprintf(line, sizeof(line), "Getar: %4.1f Hz", vibrationHz);
+    snprintf(line, sizeof(line), "Frek:  %4.1f Hz", vibrationHz);
   }
   printLine(0, String(line));
 
-  String msg = (temporaryWarning.length() > 0 && now < temporaryWarningUntil) ? temporaryWarning : activeWarning;
+  String msg = (temporaryWarning.length() > 0 && now < temporaryWarningUntil)
+    ? temporaryWarning
+    : (runState == MANUAL ? activeMode : activeWarning);
   if (now >= temporaryWarningUntil) temporaryWarning = "";
   if (msg.length() <= 16) {
     printLine(1, msg);
@@ -395,7 +397,7 @@ void enterReady() {
   digitalWrite(BUZZER_PIN, LOW);
   runState = READY;
   activeMode = "Siap";
-  activeWarning = "SIMULASI TSUNAMI STANDBY";
+  activeWarning = "SEISMORA STANDBY";
   temporaryWarning = "SISTEM RESET";
   temporaryWarningUntil = millis() + 1500;
   scrollOffset = 0;
@@ -560,6 +562,7 @@ String executeCommand(const String& act, int val, bool hasVal) {
     if (runState == MANUAL) {
       runState = sensorActive(HOME_SENSOR_PIN) ? READY : NEED_HOME;
       activeMode = (runState == READY) ? "Siap" : "Belum siap";
+      activeWarning = (runState == READY) ? "SEISMORA STANDBY" : "Tekan RESET untuk homing";
     }
     msg = "Patahan berhenti";
   } else {
@@ -935,7 +938,7 @@ void setup() {
 
   lcd.init();
   lcd.backlight();
-  printLine(0, "SIMULASI TSUNAMI");
+  printLine(0, "SEISMORA EDUKIT");
   printLine(1, "Konek WiFi...");
 
   if (mpuReady) {
@@ -1055,6 +1058,7 @@ void loop() {
       motorStop();
       runState = sensorActive(HOME_SENSOR_PIN) ? READY : NEED_HOME;
       activeMode = (runState == READY) ? "Siap" : "Belum siap";
+      activeWarning = (runState == READY) ? "SEISMORA STANDBY" : "Tekan RESET untuk homing";
     }
   }
 }
