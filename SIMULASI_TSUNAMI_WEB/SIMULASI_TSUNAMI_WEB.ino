@@ -47,7 +47,8 @@ const int RELAY_VIBE_PIN   = 33;    // Relay 1-CH Aerator 5V
 const bool RELAY_ACTIVE_HIGH = false; // Modul relay Aktif LOW (LOW = ON, HIGH = OFF)
 const int VIBE_MOTOR_PIN   = 23;    // D23 — Modul Motor Getar 3-pin (IN->D23, VCC->5V, GND->GND, Aktif HIGH PWM)
 
-const int BUZZER_PIN      = 5;  // Buzzer aktif
+const int BUZZER_PIN          = 5;     // Modul buzzer 3-pin
+const bool BUZZER_ACTIVE_HIGH = false; // Modul buzzer Aktif LOW (LOW = bunyi, HIGH = mati)
 const int LED_ESP_PIN     = 2;  // LED biru onboard ESP32 DevKit V1
 const int TRIG_PIN        = 19; // HC-SR04 TRIG
 const int ECHO_PIN        = 18; // HC-SR04 ECHO (via pembagi 1k & 2k/2.2k)
@@ -376,6 +377,16 @@ void readMpu() {
   if (lastCrossingSeen && now - lastCrossingSeen > 3000) vibrationHz = 0.0f;
 }
 
+inline void setBuzzerPin(bool on) {
+  bool level = BUZZER_ACTIVE_HIGH ? on : !on;
+  digitalWrite(BUZZER_PIN, level ? HIGH : LOW);
+}
+
+inline void stopBuzzer() {
+  buzzerRunning = false;
+  setBuzzerPin(false);
+}
+
 void startBuzzer(unsigned long ms) {
   buzzerUntil = millis() + ms;
   buzzerRunning = true;
@@ -383,18 +394,16 @@ void startBuzzer(unsigned long ms) {
 
 void updateBuzzer() {
   if (!buzzerRunning || millis() >= buzzerUntil) {
-    buzzerRunning = false;
-    digitalWrite(BUZZER_PIN, LOW);
+    stopBuzzer();
     return;
   }
-  digitalWrite(BUZZER_PIN, ((millis() / 250) % 2) == 0 ? HIGH : LOW);
+  setBuzzerPin(((millis() / 250) % 2) == 0);
 }
 
 void enterReady() {
   motorStop();
   setRelay(true); // Default relay tetap nyala saat standby
-  buzzerRunning = false;
-  digitalWrite(BUZZER_PIN, LOW);
+  stopBuzzer();
   runState = READY;
   activeMode = "Siap";
   activeWarning = "SEISMORA STANDBY";
@@ -406,8 +415,7 @@ void enterReady() {
 }
 
 void startHoming() {
-  buzzerRunning = false;
-  digitalWrite(BUZZER_PIN, LOW);
+  stopBuzzer();
   activeMode = "RESET / HOMING";
   activeWarning = "Reset: kembali ke HOME";
   temporaryWarning = "";
@@ -430,8 +438,7 @@ void startMode(int m) {
   scrollOffset = 0;
   int vibe = (m == 1) ? 175 : (m == 2) ? 215 : 255;
   setRelay(true, vibe); // Nyalakan relay aerator 5V + motor getar tambahan sesuai level mode
-  buzzerRunning = false;
-  digitalWrite(BUZZER_PIN, LOW);
+  stopBuzzer();
   lastLcdUpdate = millis() - 250;
   updateLCD();
   motionDurationMs = (unsigned long)(target * msPerCm);
@@ -450,8 +457,7 @@ void finishUp() {
 void emergencyStop() {
   motorStop();
   setRelay(false);
-  buzzerRunning = false;
-  digitalWrite(BUZZER_PIN, LOW);
+  stopBuzzer();
   runState = NEED_HOME;
   activeMode = "STOP DARURAT";
   activeWarning = "Dihentikan - tekan RESET";
@@ -527,8 +533,7 @@ String executeCommand(const String& act, int val, bool hasVal) {
     msg = "Kecepatan katrol diset ke PWM " + String(motorPwm);
   } else if (act == "buzzer_toggle") {
     if (buzzerRunning) {
-      buzzerRunning = false;
-      digitalWrite(BUZZER_PIN, LOW);
+      stopBuzzer();
       msg = "Buzzer: OFF";
     } else {
       startBuzzer(5000UL);
@@ -907,6 +912,7 @@ void setup() {
   pinMode(VIBE_MOTOR_PIN, OUTPUT);
   setRelay(true); // Default aerator & motor getar menyala saat alat hidup
   pinMode(BUZZER_PIN, OUTPUT);
+  stopBuzzer();
   pinMode(LED_ESP_PIN, OUTPUT);
   digitalWrite(LED_ESP_PIN, HIGH); // Nyalakan LED biru ESP32
   pinMode(TRIG_PIN, OUTPUT);
@@ -916,7 +922,7 @@ void setup() {
   pinMode(HOME_SENSOR_PIN, INPUT_PULLUP);
 
   motorStop();
-  digitalWrite(BUZZER_PIN, LOW);
+  stopBuzzer();
 
   // Muat kalibrasi tersimpan
   prefs.begin("tsunami", true);
@@ -928,9 +934,9 @@ void setup() {
   prefs.end();
 
   // Beep singkat tanda alat menyala (1 detik)
-  digitalWrite(BUZZER_PIN, HIGH);
+  setBuzzerPin(true);
   delay(1000);
-  digitalWrite(BUZZER_PIN, LOW);
+  setBuzzerPin(false);
 
   Wire.begin(21, 22);
   Wire.setClock(25000); // lebih tahan noise saat motor/aerator aktif
