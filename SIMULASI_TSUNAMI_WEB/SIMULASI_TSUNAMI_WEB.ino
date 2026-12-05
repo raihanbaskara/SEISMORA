@@ -166,7 +166,6 @@ void motorDown(int pwm = -1) {
 }
 
 unsigned long lcdRecoverAt = 0;
-unsigned long lastPeriodicRecover = 0;
 String lastLcdLine[2] = {"", ""};
 
 void setRelay(bool on, int vibeStrength = 185) {
@@ -178,7 +177,6 @@ void setRelay(bool on, int vibeStrength = 185) {
   analogWrite(VIBE_MOTOR_PIN, vibePwm);
   if (changed) {
     lcdRecoverAt = millis() + 150;
-    lastPeriodicRecover = millis();
   }
 }
 
@@ -242,10 +240,6 @@ void scanI2C() {
 void updateLCD() {
   unsigned long now = millis();
   bool needRecover = (lcdRecoverAt > 0 && now >= lcdRecoverAt);
-  if (relayOn && now - lastPeriodicRecover >= 2000) {
-    lastPeriodicRecover = now;
-    needRecover = true;
-  }
   if (needRecover) {
     lcdRecoverAt = 0;
     lcd.init();
@@ -253,7 +247,7 @@ void updateLCD() {
     lastLcdLine[0] = "";
     lastLcdLine[1] = "";
   }
-  unsigned long lcdInterval = relayOn ? 800 : 250;
+  unsigned long lcdInterval = relayOn ? 400 : 250;
   if (!needRecover && now - lastLcdUpdate < lcdInterval) return;
   lastLcdUpdate = now;
 
