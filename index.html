@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#EBF0F4" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3C18 9 26 16 26 22a10 10 0 1 1-20 0C6 16 14 9 16 3z' fill='%230E7C86'/%3E%3C/svg%3E" />
-  <title>TSUNAMI — EduKit Wave &amp; Telemetry System</title>
+  <title>SEISMORA — EduKit Wave &amp; Telemetry System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --teal: #0E7C86;
@@ -21,13 +21,14 @@
       --canvas: #EBF0F4;
       --surface-well: #F1F5F9;
       --ink: #0F172A;
-      --ink-2: #475569;
-      --ink-muted: #64748B;
-      --display: 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
+      --ink-2: #334155;
+      --ink-muted: #475569;
+      --display: 'Space Grotesk', 'Manrope', system-ui, sans-serif;
     }
     * { box-sizing: border-box; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
     body {
-      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+      font-weight: 500;
       background-color: var(--canvas);
       color: var(--ink);
       margin: 0;
@@ -37,14 +38,18 @@
       justify-content: center;
       padding: 24px;
     }
-    h1, h2, .brand-title, .float-val, .ctrl-title { font-family: var(--display); letter-spacing: -0.025em; }
-    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; font-variant-numeric: tabular-nums; }
+    h1, h2, .brand-title, .float-val, .ctrl-title, .cal-kpi-val, .kpi-num, .cal-input {
+      font-family: var(--display);
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+    }
+    .mono { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace; font-weight: 600; font-variant-numeric: tabular-nums; }
     .hidden { display: none !important; }
 
     .dashboard-frame {
       max-width: 1180px;
       width: 100%;
-      min-height: 691px;
+      min-height: 710px;
       display: flex;
       flex-direction: column;
       background: #FAFBFD;
@@ -55,7 +60,8 @@
       position: relative;
       overflow-x: hidden;
     }
-    .tab-view { flex: 1; display: flex; flex-direction: column; }
+    @keyframes tabReveal { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .tab-view { flex: 1; display: flex; flex-direction: column; animation: tabReveal 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
 
     /* Header & Floating Pill Nav (Image 1) */
     .topbar {
@@ -74,8 +80,8 @@
       text-decoration: none;
       color: inherit;
     }
-    .brand-title { font-size: 21px; font-weight: 800; letter-spacing: 0.01em; line-height: 1; display: block; color: var(--ink); }
-    .brand-sub { font-size: 9.5px; font-weight: 600; color: var(--teal); line-height: 1; margin-top: 4px; display: block; }
+    .brand-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; display: block; color: var(--ink); }
+    .brand-sub { font-size: 10px; font-weight: 700; color: var(--teal); line-height: 1; margin-top: 4px; display: block; }
     .nav-links {
       display: inline-flex;
       align-items: center;
@@ -95,7 +101,7 @@
       padding: 8px 18px;
       border-radius: 9999px;
       font-size: 12.5px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       font-family: inherit;
       transition: all 0.3s cubic-bezier(0.32, 0.72, 0, 1);
@@ -104,7 +110,7 @@
     .nav-tab.active {
       background: var(--ink);
       color: #FFFFFF;
-      font-weight: 600;
+      font-weight: 700;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
     }
     .topbar-right { display: flex; align-items: center; gap: 10px; position: relative; }
@@ -158,7 +164,7 @@
 
     /* Hero */
     .hero-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-    .hero-h1 { font-size: 34px; font-weight: 700; color: #18181B; line-height: 1.1; letter-spacing: -0.03em; margin: 0; }
+    .hero-h1 { font-size: 34px; font-weight: 700; color: var(--ink); line-height: 1.08; letter-spacing: -0.035em; margin: 0; }
 
     .droplet-stage {
       position: relative;
@@ -192,8 +198,8 @@
       transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1), box-shadow 0.3s ease;
     }
     .float-metric-card:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12); }
-    .float-lbl { font-size: 11px; color: var(--ink-muted); margin: 0; line-height: 1.2; }
-    .float-val { font-size: 20px; font-weight: 700; color: var(--ink); margin: 2px 0 0; line-height: 1.25; }
+    .float-lbl { font-size: 11px; font-weight: 600; color: var(--ink-muted); margin: 0; line-height: 1.2; }
+    .float-val { font-size: 22px; font-weight: 700; color: var(--ink); margin: 3px 0 0; line-height: 1.15; }
 
     .glass-date-card {
       position: absolute;
@@ -228,24 +234,24 @@
       align-items: center;
       justify-content: space-between;
     }
-    .card-title-sm { font-size: 12px; font-weight: 600; color: var(--ink-2); line-height: 1; }
+    .card-title-sm { font-size: 12px; font-weight: 700; color: var(--ink-2); line-height: 1; }
 
     .status-orb {
       width: 78px; height: 78px; border-radius: 9999px;
       background-color: var(--emerald);
       box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
       display: flex; align-items: center; justify-content: center;
-      font-size: 10px; font-weight: 800; color: #022C22; letter-spacing: 0.04em;
+      font-family: var(--display); font-size: 11.5px; font-weight: 700; color: #022C22; letter-spacing: 0.02em;
       transition: background-color 0.35s ease, box-shadow 0.35s ease;
     }
-    .status-orb.state-need-home { background-color: #FEF3C7; border: 1.5px solid #F59E0B; box-shadow: 0 4px 14px rgba(217, 119, 6, 0.14); color: #92400E; }
-    .status-orb.state-moving { background-color: #E2F3F5; border: 1.5px solid rgba(14, 124, 134, 0.35); box-shadow: 0 4px 14px rgba(14, 124, 134, 0.14); color: #0B5F68; }
-    .status-orb.state-danger { background-color: #FFF1F2; border: 1.5px solid #FECDD3; box-shadow: 0 4px 14px rgba(190, 18, 60, 0.14); color: var(--crimson); }
+    .status-orb.state-need-home { background-color: #FEF3C7; border: 2px solid #F59E0B; box-shadow: 0 4px 14px rgba(217, 119, 6, 0.14); color: #92400E; }
+    .status-orb.state-moving { background-color: #E2F3F5; border: 2px solid rgba(14, 124, 134, 0.42); box-shadow: 0 4px 14px rgba(14, 124, 134, 0.14); color: #0B5F68; }
+    .status-orb.state-danger { background-color: #FFF1F2; border: 2px solid #FDA4AF; box-shadow: 0 4px 14px rgba(190, 18, 60, 0.14); color: var(--crimson); }
 
     .power-btn-outer {
       width: 82px; height: 82px; border-radius: 9999px;
       background: linear-gradient(180deg, #F1F7F8 0%, #E2F0F2 100%);
-      border: 1px solid rgba(14, 124, 134, 0.18);
+      border: 1px solid rgba(14, 124, 134, 0.20);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 12px rgba(14, 124, 134, 0.08);
       display: flex; align-items: center; justify-content: center;
       cursor: pointer; outline: none; padding: 0;
@@ -256,10 +262,10 @@
     .power-btn-inner {
       width: 58px; height: 58px; border-radius: 9999px;
       background: #FFFFFF;
-      border: 2px solid rgba(14, 124, 134, 0.28);
-      box-shadow: 0 3px 10px rgba(14, 124, 134, 0.10);
+      border: 2px solid rgba(14, 124, 134, 0.34);
+      box-shadow: 0 3px 10px rgba(14, 124, 134, 0.12);
       display: flex; align-items: center; justify-content: center;
-      color: #0B5F68; font-size: 10px; font-weight: 800; letter-spacing: 0.05em;
+      font-family: var(--display); color: #0B5F68; font-size: 11px; font-weight: 700; letter-spacing: 0.03em;
     }
     .power-btn-outer.is-busy .power-btn-inner {
       background: #FEF3C7;
@@ -294,7 +300,12 @@
     }
     .dropdown-item:hover { background: var(--teal-soft); color: var(--teal); }
     .chart-panel {
-      flex: 1; background: var(--surface-well); border-radius: 16px;
+      flex: 1;
+      background-color: var(--surface-well);
+      background-image: linear-gradient(to top, rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+      background-size: 100% 25%;
+      border: 1px solid rgba(15, 23, 42, 0.04);
+      border-radius: 16px;
       padding: 16px 14px 0; position: relative;
       display: flex; align-items: flex-end; justify-content: space-between; gap: 4px;
       overflow: hidden;
@@ -304,12 +315,13 @@
       cursor: pointer; min-width: 5px;
       transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
     }
-    .chart-bar:hover { background-color: #A7CFD4; }
-    .chart-bar.active { background-color: #4AA6B0; }
+    .chart-bar:hover { background-color: #93C5CC; }
+    .chart-bar.active { background-color: #389AA4; }
     .chart-tooltip {
       position: absolute; background: #FFFFFF; border-radius: 12px;
-      padding: 7px 11px; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.10);
-      pointer-events: none; z-index: 15; min-width: 110px;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      padding: 8px 12px; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.10);
+      pointer-events: none; z-index: 15; min-width: 122px;
       transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -319,21 +331,35 @@
     .meta-pill {
       display: inline-flex; align-items: center; gap: 5px;
       background: var(--surface-well); border-radius: 9999px; padding: 4px 10px;
-      font-size: 10px; color: var(--ink-2);
+      font-size: 10.5px; font-weight: 600; color: var(--ink-2);
     }
-    .mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+    .telemetry-strip {
+      display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center;
+      padding: 6px 10px; background: #F8FAFC; border: 1px solid #E2E8F0;
+      border-radius: 11px; font-size: 10.5px; font-weight: 600; color: var(--ink-2);
+    }
+    .tank-stat-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    .tank-stat-cell {
+      background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px;
+      padding: 7px 10px; display: flex; flex-direction: column; gap: 2px;
+    }
+    .tank-stat-lbl { font-size: 9.5px; font-weight: 600; color: var(--ink-muted); }
+    .tank-stat-val { font-family: var(--display); font-size: 14px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 9px 0; }
     .mode-btn {
-      border-radius: 14px; padding: 9px 10px; font-size: 11px; font-weight: 700;
+      border-radius: 14px; padding: 9px 10px; font-size: 11.5px; font-weight: 700;
       display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
-      cursor: pointer; border: 1px solid #E2E8F0; background: #F8FAFC; color: var(--ink);
+      cursor: pointer; border: 1px solid #CBD5E1; background: #FFFFFF; color: var(--ink);
       min-height: 54px; font-family: inherit;
       transition: transform 0.2s cubic-bezier(0.32, 0.72, 0, 1), background-color 0.2s ease, border-color 0.2s ease;
     }
-    .mode-btn:hover:not(:disabled) { background: var(--teal-soft); border-color: rgba(14, 124, 134, 0.35); transform: translateY(-1px); }
+    .mode-btn:hover:not(:disabled) { background: var(--teal-soft); border-color: rgba(14, 124, 134, 0.42); transform: translateY(-1px); }
     .mode-btn:active:not(:disabled) { transform: scale(0.97); }
-    .mode-btn.is-active { background: linear-gradient(180deg, #EFF7F8 0%, #E0F0F2 100%); border-color: rgba(14, 124, 134, 0.38); color: #0B5F68; box-shadow: 0 2px 8px rgba(14, 124, 134, 0.08); }
+    .mode-btn.is-active { background: linear-gradient(180deg, #EFF7F8 0%, #E0F0F2 100%); border-color: rgba(14, 124, 134, 0.45); color: #0B5F68; box-shadow: 0 2px 8px rgba(14, 124, 134, 0.08); }
     .mode-btn.is-active span { color: #0B5F68 !important; }
-    .mode-btn:disabled { opacity: 0.48; cursor: not-allowed; }
+    .mode-btn:disabled { background: #F8FAFC; border-style: dashed; border-color: #CBD5E1; color: var(--ink-2); cursor: not-allowed; }
 
     /* Double-Bezel Controls & Pulley Speed Slider */
     .bezel-tray {
@@ -464,7 +490,12 @@
       transition: all 0.2s ease;
     }
     .pwm-chip:hover { border-color: var(--teal); color: var(--teal); }
-    .pwm-chip.is-active { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+    .pwm-chip.is-active {
+      background: linear-gradient(180deg, #EFF7F8 0%, #DFEFF1 100%);
+      border-color: rgba(14, 124, 134, 0.35);
+      color: #0B5F68;
+      font-weight: 700;
+    }
 
     .act-list { display: flex; flex-direction: column; }
     .act-row {
@@ -474,11 +505,11 @@
     .act-row:first-child { border-top: none; padding-top: 0; }
     .act-row:last-child { padding-bottom: 0; }
     .act-pill-btn {
-      padding: 8px 16px; border-radius: 9999px; border: 1px solid #E2E8F0;
-      background: #F8FAFC; color: var(--ink); font-size: 11.5px; font-weight: 700;
+      padding: 8px 16px; border-radius: 9999px; border: 1px solid #CBD5E1;
+      background: #FFFFFF; color: var(--ink); font-size: 11.5px; font-weight: 700;
       font-family: inherit; cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
     }
-    .act-pill-btn:hover { background: var(--surface-well); }
+    .act-pill-btn:hover { background: var(--surface-well); border-color: #94A3B8; }
     .act-pill-btn.is-active {
       background: linear-gradient(180deg, #EFF7F8 0%, #DFEFF1 100%);
       border-color: rgba(14, 124, 134, 0.28);
@@ -491,31 +522,31 @@
       color: var(--ink);
       border-radius: 22px;
       padding: 18px 20px;
-      border: 1px solid rgba(14, 124, 134, 0.12);
+      border: 1px solid rgba(14, 124, 134, 0.14);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 20px rgba(15, 23, 42, 0.04);
     }
     .cal-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
     .cal-kpi-box {
       position: relative;
       background: #FFFFFF;
-      border: 1px solid rgba(15, 23, 42, 0.05);
+      border: 1px solid rgba(15, 23, 42, 0.06);
       border-radius: 15px;
-      padding: 11px 13px;
+      padding: 12px 14px;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
     }
-    .cal-kpi-lbl { font-size: 10.5px; color: var(--ink-muted); margin: 0; font-weight: 500; }
-    .cal-kpi-val { font-size: 17px; font-weight: 700; color: var(--ink); margin: 4px 0 0; line-height: 1.15; }
+    .cal-kpi-lbl { font-size: 10.5px; font-weight: 600; color: var(--ink-muted); margin: 0; }
+    .cal-kpi-val { font-size: 20px; font-weight: 700; color: var(--ink); margin: 4px 0 0; line-height: 1.1; }
 
     .field-shell {
       display: flex; align-items: center; gap: 8px;
-      background: var(--surface-well); border: 1px solid #E2E8F0; border-radius: 14px;
-      padding: 4px 14px 4px 4px;
+      background: var(--surface-well); border: 1px solid #CBD5E1; border-radius: 14px;
+      padding: 4px 14px 4px 6px;
       transition: border-color 0.2s ease, background 0.2s ease;
     }
     .field-shell:focus-within { border-color: var(--teal); background: #FFFFFF; box-shadow: 0 0 0 3px rgba(14, 124, 134, 0.10); }
     .cal-input {
       width: 100%; background: transparent; border: none; border-radius: 10px;
-      padding: 9px 10px; font-size: 14px; font-weight: 600; color: var(--ink); outline: none;
+      padding: 8px 10px; font-size: 16px; font-weight: 700; color: var(--ink); outline: none;
     }
     .field-unit { font-size: 11px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; }
     .field-hint { font-size: 11px; color: var(--ink-muted); margin: 5px 0 0; }
@@ -677,17 +708,17 @@
 
             <div class="float-metric-card" style="top:25%;left:1%;min-width:116px;">
               <p class="float-lbl">Getaran</p>
-              <p id="hero-vib" class="float-val mono">0.0 Hz</p>
+              <p id="hero-vib" class="float-val">0.0 Hz</p>
             </div>
 
             <div class="float-metric-card" style="top:11%;right:8%;min-width:108px;">
               <p class="float-lbl">Tinggi Air</p>
-              <p id="hero-water" class="float-val mono">0.0 cm</p>
+              <p id="hero-water" class="float-val">0.0 cm</p>
             </div>
 
             <div class="float-metric-card" style="bottom:7%;left:4%;min-width:124px;">
               <p class="float-lbl">Jarak HC-SR04</p>
-              <p id="hero-dist" class="float-val mono">21.5 cm</p>
+              <p id="hero-dist" class="float-val">21.5 cm</p>
             </div>
 
             <div class="glass-date-card">
@@ -744,10 +775,10 @@
 
               <div id="chart-container" class="chart-panel">
                 <div id="chart-tooltip" class="chart-tooltip" style="left:52%;bottom:48%;">
-                  <p id="tooltip-time" class="mono" style="font-size:8.5px;color:var(--ink-muted);margin:0;white-space:nowrap;">--:--:--</p>
+                  <p id="tooltip-time" class="mono" style="font-size:9.5px;color:var(--ink-muted);margin:0;white-space:nowrap;">--:--:--</p>
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px;">
-                    <p id="tooltip-val" class="mono" style="font-size:8.5px;font-weight:700;color:var(--ink);margin:0;white-space:nowrap;">Air : 0.0 cm</p>
-                    <span style="width:5px;height:5px;border-radius:9999px;background:var(--teal);display:inline-block;"></span>
+                    <p id="tooltip-val" class="kpi-num" style="font-size:12px;font-weight:700;color:var(--ink);margin:0;white-space:nowrap;">Air : 0.0 cm</p>
+                    <span style="width:6px;height:6px;border-radius:9999px;background:var(--teal);display:inline-block;"></span>
                   </div>
                 </div>
               </div>
@@ -758,33 +789,33 @@
             <div class="bento-card control-card">
               <div>
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-                  <h2 style="font-size:11px;font-weight:700;color:var(--ink-2);margin:0;">Kontrol Simulasi</h2>
-                  <span class="meta-pill" style="font-weight:600;">
+                  <h2 style="font-size:12px;font-weight:700;color:var(--ink);margin:0;">Kontrol Simulasi</h2>
+                  <span class="meta-pill" style="font-weight:700;">
                     <span id="relay-dot" style="width:6px;height:6px;border-radius:9999px;background:var(--emerald);display:inline-block;"></span>
                     <span id="relay-text">Getar: ON</span>
                   </span>
                 </div>
 
-                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
-                  <span id="pill-wifi" class="meta-pill mono">IP: --</span>
-                  <span id="pill-buzzer" onclick="sendCmd('buzzer_toggle')" class="meta-pill mono" style="cursor:pointer;">Buzzer: OFF</span>
+                <div class="telemetry-strip">
+                  <span id="pill-wifi" class="mono" style="font-size:10px;color:var(--ink-2);">WiFi: --</span>
+                  <button id="pill-buzzer" onclick="sendCmd('buzzer_toggle')" class="mono" style="background:#FFFFFF;border:1px solid #CBD5E1;border-radius:9999px;padding:2px 9px;font-size:10px;color:var(--ink);cursor:pointer;">Buzzer: OFF</button>
                 </div>
 
                 <div class="mode-grid">
                   <button id="btn-small" onclick="sendCmd('small')" class="mode-btn">
-                    <span style="font-size:9px;color:var(--teal);">WASPADA</span>
-                    <span>Kecil</span>
-                    <span class="mono" style="font-size:9px;color:var(--ink-muted);">8 cm</span>
+                    <span style="font-size:9.5px;font-weight:700;color:var(--teal);">WASPADA</span>
+                    <span style="font-size:13px;">Kecil</span>
+                    <span class="kpi-num" style="font-size:10.5px;color:var(--ink-muted);">8 cm</span>
                   </button>
                   <button id="btn-medium" onclick="sendCmd('medium')" class="mode-btn">
-                    <span style="font-size:9px;color:var(--amber);">BAHAYA</span>
-                    <span>Sedang</span>
-                    <span class="mono" style="font-size:9px;color:var(--ink-muted);">12 cm</span>
+                    <span style="font-size:9.5px;font-weight:700;color:var(--amber);">BAHAYA</span>
+                    <span style="font-size:13px;">Sedang</span>
+                    <span class="kpi-num" style="font-size:10.5px;color:var(--ink-muted);">12 cm</span>
                   </button>
                   <button id="btn-large" onclick="sendCmd('large')" class="mode-btn">
-                    <span style="font-size:9px;color:var(--crimson);">DARURAT</span>
-                    <span>Besar</span>
-                    <span class="mono" style="font-size:9px;color:var(--ink-muted);">15 cm</span>
+                    <span style="font-size:9.5px;font-weight:700;color:var(--crimson);">DARURAT</span>
+                    <span style="font-size:13px;">Besar</span>
+                    <span class="kpi-num" style="font-size:10.5px;color:var(--ink-muted);">15 cm</span>
                   </button>
                 </div>
 
@@ -798,29 +829,33 @@
                   </div>
                 </div>
               </div>
-              <p id="sim-lock-hint" style="font-size:10px;color:var(--ink-muted);margin:8px 0 0;line-height:1.35;">
+              <p id="sim-lock-hint" style="font-size:10.5px;font-weight:600;color:var(--ink-muted);margin:8px 0 0;line-height:1.35;">
                 Tekan RESET agar papan ke posisi HOME (D4) sebelum memulai mode.
               </p>
             </div>
 
             <div class="bento-card volume-card">
               <div>
-                <h2 style="font-size:11px;font-weight:700;color:var(--ink-2);margin:0 0 8px;">Kapasitas Air Tangki</h2>
-                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
-                  <span id="pill-empty" class="meta-pill mono">Kosong: 21.5 cm</span>
-                  <span id="pill-max" class="meta-pill mono">100%: 18.0 cm</span>
+                <h2 style="font-size:12px;font-weight:700;color:var(--ink);margin:0 0 8px;">Kapasitas Air Tangki</h2>
+                <div class="tank-stat-grid">
+                  <div class="tank-stat-cell">
+                    <span class="tank-stat-lbl">Dasar Tangki (0%)</span>
+                    <span id="pill-empty" class="tank-stat-val">21.5 cm</span>
+                  </div>
+                  <div class="tank-stat-cell">
+                    <span class="tank-stat-lbl">Batas Penuh (100%)</span>
+                    <span id="pill-max" class="tank-stat-val">18.0 cm</span>
+                  </div>
                 </div>
-                <div>
-                  <span id="pill-mpu-acc" class="meta-pill mono">Acc X: 0.00 | Z: 1.00 g</span>
-                </div>
+                <p id="pill-mpu-acc" class="mono" style="font-size:10px;color:var(--ink-muted);margin:7px 0 0;">Acc X: 0.00 | Z: 1.00 g</p>
               </div>
 
-              <div style="margin-top:10px;display:flex;justify-content:center;align-items:flex-end;position:relative;width:100%;">
+              <div style="margin-top:8px;display:flex;justify-content:center;align-items:flex-end;position:relative;width:100%;">
                 <svg viewBox="0 0 220 112" style="width:216px;max-width:100%;height:auto;display:block;">
                   <path d="M 26 112 A 84 84 0 0 1 194 112" fill="none" stroke="#E2E8F0" stroke-width="26" stroke-linecap="butt" />
                   <path id="volume-arc-path" d="M 26 112 A 84 84 0 0 1 194 112" fill="none" stroke="#0E7C86" stroke-width="26" stroke-linecap="butt" stroke-dasharray="0 264" style="transition: stroke-dasharray 0.55s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;" />
                 </svg>
-                <span id="volume-percent-text" class="mono" style="position:absolute;bottom:10px;font-size:34px;font-weight:700;color:var(--teal);line-height:1;">0%</span>
+                <span id="volume-percent-text" class="kpi-num" style="position:absolute;bottom:10px;font-size:36px;font-weight:700;color:var(--teal);line-height:1;">0%</span>
               </div>
             </div>
           </div>
@@ -860,12 +895,12 @@
 
             <div class="speed-tray">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-                <span style="font-size:12.5px;font-weight:700;color:#18181B;">Kecepatan Motor Katrol</span>
-                <span id="cal-pwm-label" class="mono" style="font-size:13px;font-weight:700;color:#0E7C86;">PWM 200 (78%)</span>
+                <span style="font-size:12.5px;font-weight:700;color:var(--ink);">Kecepatan Motor Katrol</span>
+                <span id="cal-pwm-label" class="kpi-num" style="font-size:14px;font-weight:700;color:var(--teal);">PWM 200 (78%)</span>
               </div>
               <input id="cal-slider-katrol" type="range" min="80" max="255" step="5" value="200" class="katrol-range" oninput="previewPwmLabel(this.value)" onchange="commitMotorPwm(this.value)" />
               <div class="pwm-preset-row">
-                <span style="font-size:10.5px;color:#64748B;">Preset cepat:</span>
+                <span style="font-size:11px;font-weight:600;color:var(--ink-muted);">Preset cepat:</span>
                 <div style="display:flex;gap:6px;">
                   <button type="button" data-pwm="110" onclick="commitMotorPwm(110)" class="pwm-chip">Halus 110</button>
                   <button type="button" data-pwm="200" onclick="commitMotorPwm(200)" class="pwm-chip is-active">Standar 200</button>
@@ -880,7 +915,7 @@
               <div class="act-row">
                 <div>
                   <p style="font-size:13px;font-weight:700;color:var(--ink);margin:0;">Aerator 5V (D33) &amp; Motor Getar (D23)</p>
-                  <p style="font-size:11.5px;color:#64748B;margin:2px 0 0;">Menyala otomatis saat aktif / simulasi</p>
+                  <p style="font-size:11.5px;color:var(--ink-muted);margin:2px 0 0;">Menyala otomatis saat aktif / simulasi</p>
                 </div>
                 <div style="background:#F1F5F9;padding:4px;border-radius:9999px;display:inline-flex;gap:4px;">
                   <button id="cal-relay-on" onclick="sendCmd('relay_on')" class="seg-btn is-on" style="min-height:30px;padding:4px 14px;font-size:11px;">Nyalakan</button>
@@ -890,16 +925,16 @@
 
               <div class="act-row">
                 <div>
-                  <p style="font-size:13px;font-weight:700;color:#18181B;margin:0;">Buzzer Alarm (GPIO 5)</p>
-                  <p style="font-size:11.5px;color:#64748B;margin:2px 0 0;">Uji bunyi pola peringatan 5 detik</p>
+                  <p style="font-size:13px;font-weight:700;color:var(--ink);margin:0;">Buzzer Alarm (GPIO 5)</p>
+                  <p style="font-size:11.5px;color:var(--ink-muted);margin:2px 0 0;">Uji bunyi pola peringatan 5 detik</p>
                 </div>
                 <button onclick="sendCmd('buzzer_toggle')" id="cal-buzzer-btn" class="act-pill-btn">Test Buzzer</button>
               </div>
 
               <div class="act-row">
                 <div>
-                  <p style="font-size:13px;font-weight:700;color:#18181B;margin:0;">Auto-Homing Pasca Simulasi</p>
-                  <p style="font-size:11.5px;color:#64748B;margin:2px 0 0;">Kembali ke sensor D4 setelah simulasi selesai</p>
+                  <p style="font-size:13px;font-weight:700;color:var(--ink);margin:0;">Auto-Homing Pasca Simulasi</p>
+                  <p style="font-size:11.5px;color:var(--ink-muted);margin:2px 0 0;">Kembali ke sensor D4 setelah simulasi selesai</p>
                 </div>
                 <button onclick="sendCmd('auto_home_toggle')" id="cal-autohome-btn" class="act-pill-btn">OFF</button>
               </div>
@@ -913,22 +948,22 @@
             <div style="display:flex;align-items:center;justify-content:space-between;">
               <div style="display:flex;align-items:center;gap:8px;">
                 <span style="width:7px;height:7px;border-radius:9999px;background:var(--emerald);display:inline-block;"></span>
-                <span style="font-size:12px;font-weight:700;color:var(--ink);">Pembacaan Sensor Langsung</span>
+                <span style="font-size:12.5px;font-weight:700;color:var(--ink);">Pembacaan Sensor Langsung</span>
               </div>
               <span id="cal-live-state" class="mono" style="font-size:10px;font-weight:700;color:var(--teal);background:#FFFFFF;border:1px solid rgba(14,124,134,0.18);padding:3px 10px;border-radius:9999px;box-shadow:0 2px 6px rgba(14,124,134,0.06);">NEED_HOME</span>
             </div>
             <div class="cal-kpi-grid">
               <div class="cal-kpi-box">
                 <p class="cal-kpi-lbl">Jarak HC-SR04</p>
-                <p id="cal-live-dist" class="cal-kpi-val mono">21.5 cm</p>
+                <p id="cal-live-dist" class="cal-kpi-val">21.5 cm</p>
               </div>
               <div class="cal-kpi-box">
                 <p class="cal-kpi-lbl">Tinggi Air</p>
-                <p id="cal-live-water" class="cal-kpi-val mono">0.0 cm</p>
+                <p id="cal-live-water" class="cal-kpi-val">0.0 cm</p>
               </div>
               <div class="cal-kpi-box">
                 <p class="cal-kpi-lbl">Getaran</p>
-                <p id="cal-live-vib" class="cal-kpi-val mono">0.0 Hz</p>
+                <p id="cal-live-vib" class="cal-kpi-val">0.0 Hz</p>
               </div>
             </div>
           </div>
@@ -940,9 +975,9 @@
 
               <div style="display:flex;flex-direction:column;gap:16px;margin-top:20px;">
                 <div>
-                  <label for="inp-mspercm" style="display:block;font-size:12px;font-weight:700;color:#18181B;margin-bottom:6px;">Kalibrasi Motor Katrol (MS_PER_CM)</label>
+                  <label for="inp-mspercm" style="display:block;font-size:12px;font-weight:700;color:var(--ink);margin-bottom:6px;">Kalibrasi Motor Katrol (MS_PER_CM)</label>
                   <div class="field-shell">
-                    <input id="inp-mspercm" type="number" step="5" value="320" class="cal-input mono" />
+                    <input id="inp-mspercm" type="number" step="5" value="320" class="cal-input" />
                     <span class="field-unit mono">ms / cm</span>
                   </div>
                   <p class="field-hint">Durasi putaran motor untuk mengangkat papan sejauh 1 cm.</p>
@@ -950,16 +985,16 @@
 
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
                   <div>
-                    <label for="inp-empty" style="display:block;font-size:12px;font-weight:700;color:#18181B;margin-bottom:6px;">Jarak Kosong (0%)</label>
+                    <label for="inp-empty" style="display:block;font-size:12px;font-weight:700;color:var(--ink);margin-bottom:6px;">Jarak Kosong (0%)</label>
                     <div class="field-shell">
-                      <input id="inp-empty" type="number" step="0.1" value="21.5" class="cal-input mono" />
+                      <input id="inp-empty" type="number" step="0.1" value="21.5" class="cal-input" />
                       <span class="field-unit mono">cm</span>
                     </div>
                   </div>
                   <div>
-                    <label for="inp-max" style="display:block;font-size:12px;font-weight:700;color:#18181B;margin-bottom:6px;">Tinggi Air (100%)</label>
+                    <label for="inp-max" style="display:block;font-size:12px;font-weight:700;color:var(--ink);margin-bottom:6px;">Tinggi Air (100%)</label>
                     <div class="field-shell">
-                      <input id="inp-max" type="number" step="0.1" value="18.0" class="cal-input mono" />
+                      <input id="inp-max" type="number" step="0.1" value="18.0" class="cal-input" />
                       <span class="field-unit mono">cm</span>
                     </div>
                   </div>
@@ -981,8 +1016,8 @@
       <div class="bento-card" style="padding:28px;flex:1;display:flex;flex-direction:column;">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;">
           <div>
-            <h2 style="font-size:18px;font-weight:700;margin:0;">Rekaman Data Sensor (Live Log)</h2>
-            <p style="font-size:12.5px;color:#666666;margin:3px 0 0;">Menyimpan 50 pembacaan terbaru untuk dokumentasi &amp; ekspor CSV.</p>
+            <h2 style="font-size:20px;font-weight:700;color:var(--ink);margin:0;">Rekaman Data Sensor (Live Log)</h2>
+            <p style="font-size:12.5px;color:var(--ink-muted);margin:3px 0 0;">Menyimpan 50 pembacaan terbaru untuk dokumentasi &amp; ekspor CSV.</p>
           </div>
           <button onclick="exportCSV()" class="btn-primary">Download CSV</button>
         </div>
@@ -1213,8 +1248,8 @@
       document.getElementById('volume-percent-text').textContent = `${pct}%`;
       document.getElementById('volume-percent-text').style.color = arcColor;
 
-      document.getElementById('pill-empty').textContent = `Kosong: ${Number(d.emptyDistCm).toFixed(1)} cm`;
-      document.getElementById('pill-max').textContent = `100%: ${Number(d.maxWaterCm).toFixed(1)} cm`;
+      document.getElementById('pill-empty').textContent = `${Number(d.emptyDistCm).toFixed(1)} cm`;
+      document.getElementById('pill-max').textContent = `${Number(d.maxWaterCm).toFixed(1)} cm`;
       document.getElementById('pill-mpu-acc').textContent = `Acc X: ${Number(d.accX).toFixed(2)} | Z: ${Number(d.accZ).toFixed(2)} g`;
 
       if (!calInitialized) {
