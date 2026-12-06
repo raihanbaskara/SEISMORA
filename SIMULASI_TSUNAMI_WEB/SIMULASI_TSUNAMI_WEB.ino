@@ -105,6 +105,7 @@ String temporaryWarning = "";
 unsigned long temporaryWarningUntil = 0;
 
 unsigned long motionStartedAt = 0, motionDurationMs = 0, buzzerUntil = 0, jogStartedAt = 0;
+bool calTestActive = false;
 unsigned long lastLcdUpdate = 0, lastLcdPage = 0, lastScrollUpdate = 0;
 unsigned long lastMpuSample = 0, lastCrossing = 0, lastCrossingSeen = 0;
 int lcdPage = 0, scrollOffset = 0;
@@ -404,6 +405,7 @@ void updateBuzzer() {
 
 void enterReady() {
   motorStop();
+  calTestActive = false;
   setRelay(true); // Default relay tetap nyala saat standby
   stopBuzzer();
   runState = READY;
@@ -418,6 +420,7 @@ void enterReady() {
 
 void startHoming() {
   stopBuzzer();
+  calTestActive = false;
   activeMode = "RESET / HOMING";
   activeWarning = "Reset: kembali ke HOME";
   temporaryWarning = "";
@@ -433,7 +436,8 @@ void startHoming() {
 
 void startMode(int m) {
   if (runState != READY) return;
-  float target = (m == 1) ? 5.0f : (m == 2) ? 10.0f : 15.0f;
+  calTestActive = false;
+  float target = (m == 1) ? 4.0f : (m == 2) ? 8.0f : 12.0f;
   activeMode = (m == 1) ? "KECIL" : (m == 2) ? "SEDANG" : "BESAR";
   activeWarning = severityFor(m);
   temporaryWarning = "";
@@ -451,6 +455,13 @@ void startMode(int m) {
 
 void finishUp() {
   motorStop();
+  if (calTestActive) {
+    calTestActive = false;
+    runState = NEED_HOME;
+    activeMode = "UKUR JARAK";
+    activeWarning = "Ukur cm lalu isi di Web";
+    return;
+  }
   runState = SIMULATION_ACTIVE;
   unsigned long alarm = (activeMode == "KECIL") ? 5000UL : (activeMode == "SEDANG") ? 10000UL : 15000UL;
   startBuzzer(alarm);
@@ -458,6 +469,7 @@ void finishUp() {
 
 void emergencyStop() {
   motorStop();
+  calTestActive = false;
   setRelay(false);
   stopBuzzer();
   runState = NEED_HOME;
@@ -566,12 +578,30 @@ String executeCommand(const String& act, int val, bool hasVal) {
     }
   } else if (act == "jog_stop") {
     motorStop();
+    calTestActive = false;
     if (runState == MANUAL) {
       runState = sensorActive(HOME_SENSOR_PIN) ? READY : NEED_HOME;
       activeMode = (runState == READY) ? "Siap" : "Belum siap";
       activeWarning = (runState == READY) ? "SEISMORA STANDBY" : "Tekan RESET untuk homing";
     }
     msg = "Patahan berhenti";
+  } else if (act == "cal_test_1s") {
+    if (runState != READY) {
+      msg = "Tekan RESET dulu sampai HOME (D4)!";
+    } else {
+      calTestActive = true;
+      runState = MOVING_UP;
+      activeMode = "UJI 1 DETIK";
+      activeWarning = "Ukur tinggi naik (cm)";
+      temporaryWarning = "";
+      scrollOffset = 0;
+      setRelay(false);
+      stopBuzzer();
+      motionDurationMs = 1000UL;
+      motionStartedAt = millis();
+      motorUp();
+      msg = "Uji naik 1 detik dimulai — ukur pakai penggaris";
+    }
   } else {
     msg = "Perintah tidak dikenal";
   }

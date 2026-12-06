@@ -673,6 +673,14 @@
     .clearance-pill.is-warn {
       color: #92400E; background: #FEF3C7; border-color: rgba(217, 119, 6, 0.28);
     }
+    .cal-test-chip {
+      border-radius: 9999px; font-size: 10px; font-weight: 700; font-family: inherit;
+      padding: 2px 9px; background: var(--teal-soft); color: #0B5F68;
+      border: 1px solid rgba(14, 124, 134, 0.24); cursor: pointer; white-space: nowrap;
+      transition: all 0.24s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .cal-test-chip:hover { background: #D4ECEF; border-color: rgba(14, 124, 134, 0.40); }
+    .cal-test-chip:active { transform: scale(0.96); }
 
     .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .btn-primary {
@@ -981,17 +989,17 @@
                   <button id="btn-small" onclick="sendCmd('small')" class="mode-btn">
                     <span style="font-size:9.5px;font-weight:700;color:var(--teal);">WASPADA</span>
                     <span style="font-size:13px;">Kecil</span>
-                    <span class="kpi-num" style="font-size:10.5px;color:var(--ink-muted);">5 cm</span>
+                    <span class="kpi-num" style="font-size:10.5px;color:var(--ink-muted);">4 cm</span>
                   </button>
                   <button id="btn-medium" onclick="sendCmd('medium')" class="mode-btn">
                     <span style="font-size:9.5px;font-weight:700;color:var(--amber);">BAHAYA</span>
                     <span style="font-size:13px;">Sedang</span>
-                    <span class="kpi-num" style="font-size:10.5px;color:var(--ink-muted);">10 cm</span>
+                    <span class="kpi-num" style="font-size:10.5px;color:var(--ink-muted);">8 cm</span>
                   </button>
                   <button id="btn-large" onclick="sendCmd('large')" class="mode-btn">
                     <span style="font-size:9.5px;font-weight:700;color:var(--crimson);">DARURAT</span>
                     <span style="font-size:13px;">Besar</span>
-                    <span class="kpi-num" style="font-size:10.5px;color:var(--ink-muted);">15 cm</span>
+                    <span class="kpi-num" style="font-size:10.5px;color:var(--ink-muted);">12 cm</span>
                   </button>
                 </div>
 
@@ -1161,11 +1169,23 @@
               </div>
 
               <div style="display:flex;flex-direction:column;gap:12px;margin-top:14px;">
-                <div>
-                  <label for="inp-mspercm" style="display:block;font-size:12px;font-weight:700;color:var(--ink);margin-bottom:6px;">Kalibrasi Motor Katrol (MS_PER_CM)</label>
-                  <div class="field-shell">
-                    <input id="inp-mspercm" type="number" step="5" value="320" oninput="updateCalPreview()" class="cal-input" />
-                    <span class="field-unit mono">ms / cm</span>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                  <div>
+                    <label for="inp-mspercm" style="display:block;font-size:12px;font-weight:700;color:var(--ink);margin-bottom:6px;">Katrol (MS_PER_CM)</label>
+                    <div class="field-shell">
+                      <input id="inp-mspercm" type="number" step="5" value="320" oninput="updateCalPreview()" class="cal-input" />
+                      <span class="field-unit mono">ms/cm</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;">
+                      <label for="inp-test-cm" style="font-size:12px;font-weight:700;color:var(--ink);">Ukur Naik 1 dtk</label>
+                      <button id="cal-test-btn" type="button" onclick="sendCmd('cal_test_1s')" class="cal-test-chip">Uji 1 dtk</button>
+                    </div>
+                    <div class="field-shell">
+                      <input id="inp-test-cm" type="number" step="0.1" min="0.5" max="20" placeholder="cth: 4.5" oninput="applyMeasuredCm(this.value)" class="cal-input" />
+                      <span class="field-unit mono">cm</span>
+                    </div>
                   </div>
                 </div>
 
@@ -1199,16 +1219,16 @@
                 </div>
                 <div class="cal-est-grid">
                   <div class="cal-est-chip">
-                    <span class="cal-est-lbl">Kecil (5 cm)</span>
-                    <span id="est-small" class="cal-est-val mono">1.6 s</span>
+                    <span class="cal-est-lbl">Kecil (4 cm)</span>
+                    <span id="est-small" class="cal-est-val mono">1.3 s</span>
                   </div>
                   <div class="cal-est-chip">
-                    <span class="cal-est-lbl">Sedang (10 cm)</span>
-                    <span id="est-medium" class="cal-est-val mono">3.2 s</span>
+                    <span class="cal-est-lbl">Sedang (8 cm)</span>
+                    <span id="est-medium" class="cal-est-val mono">2.6 s</span>
                   </div>
                   <div class="cal-est-chip">
-                    <span class="cal-est-lbl">Besar (15 cm)</span>
-                    <span id="est-large" class="cal-est-val mono">4.8 s</span>
+                    <span class="cal-est-lbl">Besar (12 cm)</span>
+                    <span id="est-large" class="cal-est-val mono">3.8 s</span>
                   </div>
                 </div>
               </div>
@@ -1822,7 +1842,7 @@
         }, 1200);
       } else if (action === 'small' || action === 'medium' || action === 'large') {
         if (mock.state !== 'READY') { showToast('Tekan RESET dulu sampai HOME!'); return; }
-        const map = { small: ['KECIL', 5, 'WASPADA'], medium: ['SEDANG', 10, 'BAHAYA'], large: ['BESAR', 15, 'SANGAT BAHAYA'] };
+        const map = { small: ['KECIL', 4, 'WASPADA'], medium: ['SEDANG', 8, 'BAHAYA'], large: ['BESAR', 12, 'SANGAT BAHAYA'] };
         const [mName, target, sev] = map[action];
         mock.state = 'MOVING_UP'; mock.mode = mName; mock.warning = sev; mock.relayOn = true; mock.homeActive = false;
         showToast(`Mode ${mName} (${target} cm) dimulai!`);
@@ -1855,7 +1875,28 @@
           mock.mode = mock.homeActive ? 'Siap' : 'Belum siap';
         }
         showToast('Patahan berhenti');
+      } else if (action === 'cal_test_1s') {
+        if (mock.state !== 'READY') { showToast('Tekan RESET dulu sampai HOME!'); return; }
+        mock.state = 'MOVING_UP'; mock.mode = 'UJI 1 DETIK'; mock.warning = 'Ukur tinggi naik (cm)';
+        mock.relayOn = false; mock.homeActive = false;
+        showToast('Uji naik 1 detik dimulai — ukur pakai penggaris');
+        mock.timer = setTimeout(() => {
+          mock.state = 'NEED_HOME'; mock.mode = 'UKUR JARAK'; mock.warning = 'Ukur cm lalu isi di Web';
+          mock.waterLevelCm = 4.5; mock.distanceCm = mock.emptyDistCm - 4.5;
+          mock.waterPercent = Math.round((4.5 / mock.maxWaterCm) * 100);
+          applyTelemetry(mock);
+          showToast('Uji 1 detik selesai — ketik hasil cm');
+        }, 1000);
       } else { showToast(`Preview perintah: ${action}`); }
+    }
+
+    function applyMeasuredCm(val) {
+      const cm = parseFloat(val);
+      if (!isFinite(cm) || cm < 0.4) return;
+      const calcMs = Math.max(50, Math.min(3000, Math.round(1000 / cm)));
+      const inp = document.getElementById('inp-mspercm');
+      if (inp) inp.value = calcMs;
+      updateCalPreview();
     }
 
     function updateCalPreview() {
@@ -1865,9 +1906,9 @@
       const smallEl = document.getElementById('est-small');
       const medEl = document.getElementById('est-medium');
       const largeEl = document.getElementById('est-large');
-      if (smallEl) smallEl.textContent = `${((5 * ms) / 1000).toFixed(1)} s`;
-      if (medEl) medEl.textContent = `${((10 * ms) / 1000).toFixed(1)} s`;
-      if (largeEl) largeEl.textContent = `${((15 * ms) / 1000).toFixed(1)} s`;
+      if (smallEl) smallEl.textContent = `${((4 * ms) / 1000).toFixed(1)} s`;
+      if (medEl) medEl.textContent = `${((8 * ms) / 1000).toFixed(1)} s`;
+      if (largeEl) largeEl.textContent = `${((12 * ms) / 1000).toFixed(1)} s`;
 
       const clearance = emp - mx;
       const badge = document.getElementById('cal-clearance-badge');
