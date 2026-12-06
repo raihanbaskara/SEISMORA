@@ -29,7 +29,7 @@ const int PB_RESET   = 27;
 const int MOTOR_RPWM      = 26; // BTS7960 RPWM
 const int MOTOR_LPWM      = 25; // BTS7960 LPWM
 const int MOTOR_TEST_PWM  = 180; // 0..255
-const bool INVERT_MOTOR_DIRECTION = true;
+const bool INVERT_MOTOR_DIRECTION = false;
 
 const int BUZZER_PIN      = 5;
 const int LED_ESP_PIN     = 2;  // LED biru onboard ESP32 DevKit V1
@@ -92,16 +92,19 @@ void motorStop() {
   analogWrite(MOTOR_RPWM, 0);
   analogWrite(MOTOR_LPWM, 0);
 }
-void motorUp() {
-  bool a = !INVERT_MOTOR_DIRECTION;
-  analogWrite(MOTOR_RPWM, a ? MOTOR_TEST_PWM : 0);
-  analogWrite(MOTOR_LPWM, a ? 0 : MOTOR_TEST_PWM);
+void drivePulley(bool up) {
+  bool useRpwm = (up != INVERT_MOTOR_DIRECTION);
+  if (useRpwm) {
+    analogWrite(MOTOR_LPWM, 0);
+    analogWrite(MOTOR_RPWM, MOTOR_TEST_PWM);
+  } else {
+    analogWrite(MOTOR_RPWM, 0);
+    analogWrite(MOTOR_LPWM, MOTOR_TEST_PWM);
+  }
 }
-void motorDown() {
-  bool a = !INVERT_MOTOR_DIRECTION;
-  analogWrite(MOTOR_RPWM, a ? 0 : MOTOR_TEST_PWM);
-  analogWrite(MOTOR_LPWM, a ? MOTOR_TEST_PWM : 0);
-}
+
+void motorUp()   { drivePulley(true); }
+void motorDown() { drivePulley(false); }
 
 // Variabel HC-SR04
 const int MEDIAN_SAMPLES = 5;

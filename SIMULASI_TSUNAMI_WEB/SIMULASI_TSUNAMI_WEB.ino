@@ -63,7 +63,7 @@ bool autoHome     = false;
 
 const unsigned long HOME_TIMEOUT_MS = 20000;
 const unsigned long JOG_SAFETY_MS   = 5000;
-const bool INVERT_MOTOR_DIRECTION   = true;
+const bool INVERT_MOTOR_DIRECTION   = false;
 
 // ================= OBJEK HARDWARE =================
 WebServer server(80);
@@ -152,19 +152,21 @@ void motorStop() {
   analogWrite(MOTOR_LPWM, 0);
 }
 
-void motorUp(int pwm = -1) {
+void drivePulley(bool up, int pwm = -1) {
   int p = (pwm < 0) ? motorPwm : constrain(pwm, 80, 255);
-  bool a = !INVERT_MOTOR_DIRECTION;
-  analogWrite(MOTOR_RPWM, a ? p : 0);
-  analogWrite(MOTOR_LPWM, a ? 0 : p);
+  bool useRpwm = (up != INVERT_MOTOR_DIRECTION);
+  if (useRpwm) {
+    analogWrite(MOTOR_LPWM, 0);
+    analogWrite(MOTOR_RPWM, p);
+  } else {
+    analogWrite(MOTOR_RPWM, 0);
+    analogWrite(MOTOR_LPWM, p);
+  }
 }
 
-void motorDown(int pwm = -1) {
-  int p = (pwm < 0) ? motorPwm : constrain(pwm, 80, 255);
-  bool a = !INVERT_MOTOR_DIRECTION;
-  analogWrite(MOTOR_RPWM, a ? 0 : p);
-  analogWrite(MOTOR_LPWM, a ? p : 0);
-}
+void motorUp(int pwm = -1) { drivePulley(true, pwm); }
+
+void motorDown(int pwm = -1) { drivePulley(false, pwm); }
 
 unsigned long lcdRecoverAt = 0;
 String lastLcdLine[2] = {"", ""};
