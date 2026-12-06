@@ -57,7 +57,7 @@ const int HOME_SENSOR_PIN = 4;  // D4 — Sensor batas bawah (aktif LOW)
 // ================= PARAMETER DEFAULT =================
 float emptyDistCm = 21.5f; // jarak kosong 0%
 float maxWaterCm  = 18.0f; // tinggi air 100%
-float msPerCm     = 80.0f;
+float msPerCm     = 160.0f;
 int motorPwm      = 200;   // kecepatan motor katrol (80..255)
 bool autoHome     = false;
 
@@ -406,7 +406,7 @@ void updateBuzzer() {
 void enterReady() {
   motorStop();
   calTestActive = false;
-  setRelay(true); // Default relay tetap nyala saat standby
+  setRelay(false); // Default getar & aerator mati saat standby
   stopBuzzer();
   runState = READY;
   activeMode = "Siap";
@@ -420,6 +420,7 @@ void enterReady() {
 
 void startHoming() {
   stopBuzzer();
+  setRelay(false);
   calTestActive = false;
   activeMode = "RESET / HOMING";
   activeWarning = "Reset: kembali ke HOME";
@@ -942,7 +943,7 @@ void setup() {
   pinMode(MOTOR_LPWM, OUTPUT);
   pinMode(RELAY_VIBE_PIN, OUTPUT);
   pinMode(VIBE_MOTOR_PIN, OUTPUT);
-  setRelay(true); // Default aerator & motor getar menyala saat alat hidup
+  setRelay(false); // Default aerator & motor getar mati saat alat hidup
   pinMode(BUZZER_PIN, OUTPUT);
   stopBuzzer();
   pinMode(LED_ESP_PIN, OUTPUT);
@@ -958,7 +959,7 @@ void setup() {
 
   // Muat kalibrasi tersimpan
   prefs.begin("tsunami", true);
-  msPerCm     = prefs.getFloat("msPerCm", 80.0f);
+  msPerCm     = prefs.getFloat("msPerCm", 160.0f);
   emptyDistCm = prefs.getFloat("emptyDistCm", 21.5f);
   maxWaterCm  = prefs.getFloat("maxWaterCm", 18.0f);
   motorPwm    = constrain(prefs.getInt("motorPwm", 200), 80, 255);
