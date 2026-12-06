@@ -406,7 +406,7 @@ void updateBuzzer() {
 void enterReady() {
   motorStop();
   calTestActive = false;
-  setRelay(false); // Default getar & aerator mati saat standby
+  setRelay(true); // Default relay tetap nyala saat standby
   stopBuzzer();
   runState = READY;
   activeMode = "Siap";
@@ -420,7 +420,6 @@ void enterReady() {
 
 void startHoming() {
   stopBuzzer();
-  setRelay(false);
   calTestActive = false;
   activeMode = "RESET / HOMING";
   activeWarning = "Reset: kembali ke HOME";
@@ -943,7 +942,7 @@ void setup() {
   pinMode(MOTOR_LPWM, OUTPUT);
   pinMode(RELAY_VIBE_PIN, OUTPUT);
   pinMode(VIBE_MOTOR_PIN, OUTPUT);
-  setRelay(false); // Default aerator & motor getar mati saat alat hidup
+  setRelay(true); // Default aerator & motor getar menyala saat alat hidup
   pinMode(BUZZER_PIN, OUTPUT);
   stopBuzzer();
   pinMode(LED_ESP_PIN, OUTPUT);

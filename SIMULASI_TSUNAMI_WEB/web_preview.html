@@ -975,8 +975,8 @@
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
                   <h2 style="font-size:12px;font-weight:700;color:var(--ink);margin:0;">Kontrol Simulasi</h2>
                   <span class="meta-pill" style="font-weight:700;">
-                    <span id="relay-dot" style="width:6px;height:6px;border-radius:9999px;background:#94A3B8;display:inline-block;"></span>
-                    <span id="relay-text">Getar: OFF</span>
+                    <span id="relay-dot" style="width:6px;height:6px;border-radius:9999px;background:var(--emerald);display:inline-block;"></span>
+                    <span id="relay-text">Getar: ON</span>
                   </span>
                 </div>
 
@@ -1007,8 +1007,8 @@
                 <div class="bezel-tray">
                   <div class="bezel-core">
                     <div class="seg-grid">
-                      <button id="btn-relay-on" onclick="sendCmd('relay_on')" aria-pressed="false" class="seg-btn">Nyalakan Getar</button>
-                      <button id="btn-relay-off" onclick="sendCmd('relay_off')" aria-pressed="true" class="seg-btn is-off">Matikan Getar</button>
+                      <button id="btn-relay-on" onclick="sendCmd('relay_on')" aria-pressed="true" class="seg-btn is-on">Nyalakan Getar</button>
+                      <button id="btn-relay-off" onclick="sendCmd('relay_off')" aria-pressed="false" class="seg-btn">Matikan Getar</button>
                     </div>
                   </div>
                 </div>
@@ -1108,8 +1108,8 @@
                       <p class="act-row-title">Simulasi Getaran Gempa</p>
                     </div>
                     <div style="background:#F1F5F9;padding:4px;border-radius:9999px;display:inline-flex;gap:4px;">
-                      <button id="cal-relay-on" onclick="sendCmd('relay_on')" aria-pressed="false" class="seg-btn" style="min-height:30px;padding:4px 14px;font-size:11px;">Nyalakan</button>
-                      <button id="cal-relay-off" onclick="sendCmd('relay_off')" aria-pressed="true" class="seg-btn is-off" style="min-height:30px;padding:4px 14px;font-size:11px;">Matikan</button>
+                      <button id="cal-relay-on" onclick="sendCmd('relay_on')" aria-pressed="true" class="seg-btn is-on" style="min-height:30px;padding:4px 14px;font-size:11px;">Nyalakan</button>
+                      <button id="cal-relay-off" onclick="sendCmd('relay_off')" aria-pressed="false" class="seg-btn" style="min-height:30px;padding:4px 14px;font-size:11px;">Matikan</button>
                     </div>
                   </div>
 
@@ -1349,7 +1349,7 @@
       state: 'NEED_HOME', mode: 'Belum siap', warning: 'Tekan RESET untuk homing ke D4',
       distanceCm: 21.5, waterLevelCm: 0.0, waterPercent: 0,
       vibrationHz: 0.0, accX: 0.01, accZ: 1.00,
-      homeActive: false, relayOn: false, buzzerOn: false,
+      homeActive: false, relayOn: true, buzzerOn: false,
       wifiConnected: false, staIp: 'Preview Mode', mqttBroker: 'broker.emqx.io',
       msPerCm: 160, emptyDistCm: 21.5, maxWaterCm: 18.0, motorPwm: 200, autoHome: false, timer: null
     };
@@ -1836,7 +1836,7 @@
         mock.buzzerOn = false; mock.homeActive = false;
         showToast('Preview: Homing ke sensor D4...');
         mock.timer = setTimeout(() => {
-          mock.state = 'READY'; mock.mode = 'Siap'; mock.homeActive = true; mock.relayOn = false;
+          mock.state = 'READY'; mock.mode = 'Siap'; mock.homeActive = true; mock.relayOn = true;
           mock.warning = 'STANDBY menunggu perintah'; mock.waterLevelCm = 0; mock.distanceCm = mock.emptyDistCm; mock.waterPercent = 0;
           applyTelemetry(mock); showToast('Papan tiba di HOME (D4) — READY!');
         }, 1200);
