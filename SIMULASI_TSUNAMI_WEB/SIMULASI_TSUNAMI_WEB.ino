@@ -57,7 +57,7 @@ const int HOME_SENSOR_PIN = 4;  // D4 — Sensor batas bawah (aktif LOW)
 // ================= PARAMETER DEFAULT =================
 float emptyDistCm = 21.5f; // jarak kosong 0%
 float maxWaterCm  = 18.0f; // tinggi air 100%
-float msPerCm     = 320.0f;
+float msPerCm     = 160.0f;
 int motorPwm      = 200;   // kecepatan motor katrol (80..255)
 bool autoHome     = false;
 
@@ -958,7 +958,7 @@ void setup() {
 
   // Muat kalibrasi tersimpan
   prefs.begin("tsunami", true);
-  msPerCm     = prefs.getFloat("msPerCm", 320.0f);
+  msPerCm     = prefs.getFloat("msPerCm", 160.0f);
   emptyDistCm = prefs.getFloat("emptyDistCm", 21.5f);
   maxWaterCm  = prefs.getFloat("maxWaterCm", 18.0f);
   motorPwm    = constrain(prefs.getInt("motorPwm", 200), 80, 255);
